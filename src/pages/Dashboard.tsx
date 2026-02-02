@@ -49,7 +49,7 @@ const Dashboard = () => {
           <p className="text-xl text-muted-foreground max-w-xl mx-auto mb-8">
             Validate the environmental impact of your product redesigns with LCA-based analysis by calculating material, manufacturing, and coatings to quantify carbon savings and justify design pivots to stakeholders.
           </p>
-          <CreateProjectDialog />
+          <CreateProjectDialog onProjectCreated={(id) => setSelectedProjectId(id)} />
         </div>
         
         <div className="flex items-center gap-3 mb-8">
@@ -117,6 +117,7 @@ const Dashboard = () => {
               {/* CTA */}
               <div className="text-center">
                 <CreateProjectDialog 
+                  onProjectCreated={(id) => setSelectedProjectId(id)}
                   trigger={
                     <Button size="lg" className="px-10 py-7 text-lg font-semibold rounded-2xl gradient-sage text-primary-foreground hover:opacity-90 transition-opacity">
                       <Plus className="h-6 w-6 mr-3" />
