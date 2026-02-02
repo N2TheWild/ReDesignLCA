@@ -60,21 +60,27 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          legacy_image_url: string | null
           name: string
+          proposed_image_url: string | null
           updated_at: string
         }
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
+          legacy_image_url?: string | null
           name: string
+          proposed_image_url?: string | null
           updated_at?: string
         }
         Update: {
           created_at?: string
           description?: string | null
           id?: string
+          legacy_image_url?: string | null
           name?: string
+          proposed_image_url?: string | null
           updated_at?: string
         }
         Relationships: []
