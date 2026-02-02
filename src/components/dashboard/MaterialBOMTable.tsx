@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Trash2, Edit2, Check, X } from 'lucide-react';
+import { Plus, Trash2, Edit2, Check, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -10,8 +10,19 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
+import { ProcessSelector } from '@/components/calculator/ProcessSelector';
 import { getMaterialById } from '@/data/materials';
+import {
+  calculateTotalProcessImpact,
+  getEffectiveWeight,
+  getProcessById,
+} from '@/data/manufacturing';
 import {
   ProjectMaterial,
   useAddProjectMaterial,
@@ -27,6 +38,37 @@ interface MaterialBOMTableProps {
   isLoading: boolean;
 }
 
+// Calculate full impact including processes and waste factor
+export const calculateFullImpact = (pm: ProjectMaterial) => {
+  const material = getMaterialById(pm.material_id);
+  if (!material) return { gwp: 0, energy: 0, water: 0, toxicity: 0, processEnergy: 0, processGwp: 0 };
+
+  // Check if any process has waste factor (CNC)
+  const hasCNC = pm.processes?.some(p => p.processId === 'cnc-machining');
+  const effectiveWeight = hasCNC && pm.waste_factor > 0 
+    ? getEffectiveWeight(pm.weight, pm.waste_factor)
+    : pm.weight;
+
+  // Material impact (using effective weight for material calculation)
+  const materialImpact = {
+    gwp: material.gwp * effectiveWeight,
+    energy: material.energy * effectiveWeight,
+    water: material.water * effectiveWeight,
+    toxicity: material.toxicity * effectiveWeight,
+  };
+
+  // Process impact (based on final part weight, not stock)
+  const processImpact = calculateTotalProcessImpact(pm.processes || [], pm.weight);
+
+  return {
+    ...materialImpact,
+    gwp: materialImpact.gwp + processImpact.gwp,
+    energy: materialImpact.energy + processImpact.energy,
+    processEnergy: processImpact.energy,
+    processGwp: processImpact.gwp,
+  };
+};
+
 export const MaterialBOMTable = ({
   projectId,
   tabType,
@@ -38,10 +80,21 @@ export const MaterialBOMTable = ({
   const [newWeight, setNewWeight] = useState(1);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editWeight, setEditWeight] = useState(1);
+  const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
 
   const addMaterial = useAddProjectMaterial();
   const updateMaterial = useUpdateProjectMaterial();
   const deleteMaterial = useDeleteProjectMaterial();
+
+  const toggleRow = (id: string) => {
+    const newExpanded = new Set(expandedRows);
+    if (newExpanded.has(id)) {
+      newExpanded.delete(id);
+    } else {
+      newExpanded.add(id);
+    }
+    setExpandedRows(newExpanded);
+  };
 
   const handleAdd = async () => {
     if (!newMaterialId) {
@@ -80,6 +133,32 @@ export const MaterialBOMTable = ({
     }
   };
 
+  const handleProcessChange = async (pm: ProjectMaterial, processes: { processId: string }[]) => {
+    try {
+      await updateMaterial.mutateAsync({
+        id: pm.id,
+        project_id: projectId,
+        tab_type: tabType,
+        processes,
+      });
+    } catch (error) {
+      toast.error('Failed to update processes');
+    }
+  };
+
+  const handleWasteFactorChange = async (pm: ProjectMaterial, waste_factor: number) => {
+    try {
+      await updateMaterial.mutateAsync({
+        id: pm.id,
+        project_id: projectId,
+        tab_type: tabType,
+        waste_factor,
+      });
+    } catch (error) {
+      toast.error('Failed to update waste factor');
+    }
+  };
+
   const handleDelete = async (id: string) => {
     try {
       await deleteMaterial.mutateAsync({ id, project_id: projectId, tab_type: tabType });
@@ -92,16 +171,16 @@ export const MaterialBOMTable = ({
   const calculateTotals = () => {
     return materials.reduce(
       (acc, pm) => {
-        const material = getMaterialById(pm.material_id);
-        if (material) {
-          acc.gwp += material.gwp * pm.weight;
-          acc.energy += material.energy * pm.weight;
-          acc.water += material.water * pm.weight;
-          acc.toxicity += material.toxicity * pm.weight;
-        }
+        const impact = calculateFullImpact(pm);
+        acc.gwp += impact.gwp;
+        acc.energy += impact.energy;
+        acc.water += impact.water;
+        acc.toxicity += impact.toxicity;
+        acc.processEnergy += impact.processEnergy;
+        acc.processGwp += impact.processGwp;
         return acc;
       },
-      { gwp: 0, energy: 0, water: 0, toxicity: 0 }
+      { gwp: 0, energy: 0, water: 0, toxicity: 0, processEnergy: 0, processGwp: 0 }
     );
   };
 
@@ -124,6 +203,7 @@ export const MaterialBOMTable = ({
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/50">
+              <TableHead className="w-8"></TableHead>
               <TableHead className="font-semibold">Material</TableHead>
               <TableHead className="text-right font-semibold">Weight (kg)</TableHead>
               <TableHead className="text-right font-semibold">GWP (kg CO₂e)</TableHead>
@@ -137,91 +217,147 @@ export const MaterialBOMTable = ({
             {materials.map((pm) => {
               const material = getMaterialById(pm.material_id);
               const isEditing = editingId === pm.id;
+              const isExpanded = expandedRows.has(pm.id);
+              const impact = calculateFullImpact(pm);
+              const hasProcesses = pm.processes && pm.processes.length > 0;
 
               return (
-                <TableRow key={pm.id}>
-                  <TableCell className="font-medium">
-                    {material?.name || pm.material_id}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {isEditing ? (
-                      <Input
-                        type="number"
-                        value={editWeight}
-                        onChange={(e) => setEditWeight(Number(e.target.value))}
-                        className="w-20 h-8 text-right ml-auto"
-                        min={0.01}
-                        step={0.1}
-                      />
-                    ) : (
-                      pm.weight
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {material ? formatValue(material.gwp * pm.weight) : '-'}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {material ? formatValue(material.energy * pm.weight) : '-'}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {material ? formatValue(material.water * pm.weight) : '-'}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {material ? formatValue(material.toxicity * pm.weight, true) : '-'}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-1 justify-end">
+                <>
+                  <TableRow key={pm.id} className={hasProcesses ? 'border-b-0' : ''}>
+                    <TableCell className="w-8 p-2">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6"
+                        onClick={() => toggleRow(pm.id)}
+                      >
+                        {isExpanded ? (
+                          <ChevronDown className="h-4 w-4" />
+                        ) : (
+                          <ChevronRight className="h-4 w-4" />
+                        )}
+                      </Button>
+                    </TableCell>
+                    <TableCell className="font-medium">
+                      <div>
+                        {material?.name || pm.material_id}
+                        {hasProcesses && (
+                          <span className="ml-2 text-xs text-muted-foreground">
+                            +{pm.processes.length} process{pm.processes.length > 1 ? 'es' : ''}
+                          </span>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right">
                       {isEditing ? (
-                        <>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
-                            onClick={() => handleUpdate(pm.id)}
-                          >
-                            <Check className="h-4 w-4 text-primary" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
-                            onClick={() => setEditingId(null)}
-                          >
-                            <X className="h-4 w-4" />
-                          </Button>
-                        </>
+                        <Input
+                          type="number"
+                          value={editWeight}
+                          onChange={(e) => setEditWeight(Number(e.target.value))}
+                          className="w-20 h-8 text-right ml-auto"
+                          min={0.01}
+                          step={0.1}
+                        />
                       ) : (
-                        <>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
-                            onClick={() => {
-                              setEditingId(pm.id);
-                              setEditWeight(pm.weight);
-                            }}
-                          >
-                            <Edit2 className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
-                            onClick={() => handleDelete(pm.id)}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
-                        </>
+                        pm.weight
                       )}
-                    </div>
-                  </TableCell>
-                </TableRow>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {formatValue(impact.gwp)}
+                      {impact.processGwp > 0 && (
+                        <span className="block text-xs text-muted-foreground">
+                          (+{formatValue(impact.processGwp)} mfg)
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {formatValue(impact.energy)}
+                      {impact.processEnergy > 0 && (
+                        <span className="block text-xs text-muted-foreground">
+                          (+{formatValue(impact.processEnergy)} mfg)
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {formatValue(impact.water)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {formatValue(impact.toxicity, true)}
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1 justify-end">
+                        {isEditing ? (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7"
+                              onClick={() => handleUpdate(pm.id)}
+                            >
+                              <Check className="h-4 w-4 text-primary" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7"
+                              onClick={() => setEditingId(null)}
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
+                          </>
+                        ) : (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7"
+                              onClick={() => {
+                                setEditingId(pm.id);
+                                setEditWeight(pm.weight);
+                              }}
+                            >
+                              <Edit2 className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7"
+                              onClick={() => handleDelete(pm.id)}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                  {/* Expanded row for processes */}
+                  {isExpanded && (
+                    <TableRow key={`${pm.id}-processes`} className="bg-muted/20">
+                      <TableCell></TableCell>
+                      <TableCell colSpan={7} className="py-3">
+                        <div className="pl-2 border-l-2 border-primary/30">
+                          <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
+                            Manufacturing Processes
+                          </p>
+                          <ProcessSelector
+                            processes={pm.processes || []}
+                            wasteFactor={pm.waste_factor || 0}
+                            onProcessesChange={(processes) => handleProcessChange(pm, processes)}
+                            onWasteFactorChange={(wf) => handleWasteFactorChange(pm, wf)}
+                          />
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </>
               );
             })}
 
             {/* Add new row */}
             {isAdding && (
               <TableRow>
+                <TableCell></TableCell>
                 <TableCell>
                   <MaterialSelector
                     value={newMaterialId}
@@ -270,6 +406,7 @@ export const MaterialBOMTable = ({
             {/* Totals row */}
             {materials.length > 0 && (
               <TableRow className="bg-muted/30 font-semibold">
+                <TableCell></TableCell>
                 <TableCell>Total</TableCell>
                 <TableCell className="text-right">
                   {materials.reduce((sum, pm) => sum + pm.weight, 0).toFixed(2)}

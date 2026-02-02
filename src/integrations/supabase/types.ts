@@ -20,9 +20,11 @@ export type Database = {
           id: string
           material_id: string
           notes: string | null
+          processes: Json | null
           project_id: string
           tab_type: string
           updated_at: string
+          waste_factor: number | null
           weight: number
         }
         Insert: {
@@ -30,9 +32,11 @@ export type Database = {
           id?: string
           material_id: string
           notes?: string | null
+          processes?: Json | null
           project_id: string
           tab_type: string
           updated_at?: string
+          waste_factor?: number | null
           weight?: number
         }
         Update: {
@@ -40,9 +44,11 @@ export type Database = {
           id?: string
           material_id?: string
           notes?: string | null
+          processes?: Json | null
           project_id?: string
           tab_type?: string
           updated_at?: string
+          waste_factor?: number | null
           weight?: number
         }
         Relationships: [
