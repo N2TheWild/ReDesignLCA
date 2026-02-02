@@ -19,10 +19,7 @@ const Dashboard = () => {
               <div className="rounded-lg gradient-sage p-2">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
-              <div>
-                <h1 className="text-lg font-semibold text-foreground">LCA Validation Tool</h1>
-                <p className="text-xs text-muted-foreground">Material Impact Analysis</p>
-              </div>
+              <h1 className="text-xl font-bold text-foreground tracking-tight">RedesignLab</h1>
             </div>
           </div>
         </header>
@@ -47,10 +44,7 @@ const Dashboard = () => {
               <div className="rounded-lg gradient-sage p-2">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
-              <div>
-                <h1 className="text-lg font-semibold text-foreground">LCA Validation Tool</h1>
-                <p className="text-xs text-muted-foreground">Material Impact Analysis</p>
-              </div>
+              <h1 className="text-xl font-bold text-foreground tracking-tight">RedesignLab</h1>
             </div>
             <CreateProjectDialog />
           </div>
@@ -59,9 +53,12 @@ const Dashboard = () => {
 
       {/* Main Content */}
       <main className="container max-w-6xl mx-auto px-4 py-8">
+        <h2 className="text-3xl font-bold text-foreground tracking-tight mb-2">RedesignLab</h2>
+        <p className="text-muted-foreground mb-8">Validate the environmental impact of your product redesigns</p>
+        
         <div className="flex items-center gap-3 mb-6">
           <LayoutDashboard className="h-5 w-5 text-muted-foreground" />
-          <h2 className="text-lg font-semibold text-foreground">Your Projects</h2>
+          <h3 className="text-lg font-semibold text-foreground">Your Projects</h3>
         </div>
 
         {isLoading ? (
