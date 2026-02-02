@@ -325,20 +325,33 @@ export const ValidationReport = ({
         })}
       </div>
 
-      {/* Side-by-Side Bar Chart */}
+      {/* Side-by-Side Stacked Bar Chart */}
       <Card>
         <CardHeader>
           <CardTitle className="text-sm font-semibold uppercase tracking-wide">
-            Legacy vs. Proposed Redesign Comparison
+            Legacy vs. Proposed Redesign — Material & Manufacturing Breakdown
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
-                data={chartData}
+                data={[
+                  {
+                    name: 'Legacy',
+                    Material: legacyTotals.materialEnergy,
+                    Manufacturing: legacyTotals.processEnergy,
+                    total: legacyTotals.energy,
+                  },
+                  {
+                    name: 'Redesign',
+                    Material: proposedTotals.materialEnergy,
+                    Manufacturing: proposedTotals.processEnergy,
+                    total: proposedTotals.energy,
+                  },
+                ]}
                 margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                barCategoryGap="20%"
+                barCategoryGap="30%"
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis 
@@ -350,32 +363,81 @@ export const ValidationReport = ({
                   tickFormatter={(v) => formatValue(v)}
                   tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
                   axisLine={{ stroke: 'hsl(var(--border))' }}
+                  label={{ value: 'Energy (MJ)', angle: -90, position: 'insideLeft', style: { fill: 'hsl(var(--muted-foreground))', fontSize: 11 } }}
                 />
-                <Tooltip content={<CustomTooltip />} />
+                <Tooltip 
+                  content={({ active, payload, label }) => {
+                    if (active && payload && payload.length) {
+                      const total = payload.reduce((sum, p) => sum + (p.value as number || 0), 0);
+                      return (
+                        <div className="bg-card border border-border rounded-lg p-3 shadow-lg">
+                          <p className="font-semibold text-foreground mb-2">{label}</p>
+                          {payload.map((entry: any, index: number) => (
+                            <p key={index} className="text-sm" style={{ color: entry.color }}>
+                              {entry.name}: {formatValue(entry.value)} MJ
+                            </p>
+                          ))}
+                          <p className="text-sm font-medium mt-2 text-foreground border-t border-border pt-2">
+                            Total: {formatValue(total)} MJ
+                          </p>
+                        </div>
+                      );
+                    }
+                    return null;
+                  }}
+                />
                 <Legend 
                   wrapperStyle={{ paddingTop: '20px' }}
                   formatter={(value) => <span className="text-foreground text-sm">{value}</span>}
                 />
                 <Bar 
-                  dataKey="Legacy" 
-                  fill="hsl(var(--muted-foreground))" 
-                  radius={[4, 4, 0, 0]}
-                  name="Legacy Product"
-                />
-                <Bar 
-                  dataKey="Proposed" 
-                  radius={[4, 4, 0, 0]}
-                  name="Proposed Redesign"
+                  dataKey="Material" 
+                  stackId="stack"
+                  radius={[0, 0, 0, 0]}
+                  name="Material"
                 >
-                  {chartData.map((entry, index) => (
+                  {[0, 1].map((index) => (
                     <Cell 
-                      key={`cell-${index}`}
-                      fill={entry.improvement > 0 ? 'hsl(var(--primary))' : 'hsl(var(--destructive))'}
+                      key={`material-${index}`}
+                      fill={index === 0 ? 'hsl(var(--muted-foreground))' : 'hsl(var(--primary))'}
+                      fillOpacity={0.7}
+                    />
+                  ))}
+                </Bar>
+                <Bar 
+                  dataKey="Manufacturing" 
+                  stackId="stack"
+                  radius={[4, 4, 0, 0]}
+                  name="Manufacturing"
+                >
+                  {[0, 1].map((index) => (
+                    <Cell 
+                      key={`mfg-${index}`}
+                      fill={index === 0 ? 'hsl(var(--muted-foreground))' : 'hsl(var(--primary))'}
+                      fillOpacity={1}
                     />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+          </div>
+          <div className="flex justify-center gap-6 mt-4 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded bg-muted-foreground" />
+              <span>Legacy (Grey)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded bg-primary" />
+              <span>Redesign (Green)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded opacity-70 bg-foreground" />
+              <span>Material (lighter)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded bg-foreground" />
+              <span>Manufacturing (solid)</span>
+            </div>
           </div>
         </CardContent>
       </Card>
