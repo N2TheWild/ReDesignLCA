@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import Index from "./pages/Index";
 import Sources from "./pages/Sources";
 import Pricing from "./pages/Pricing";
+import MaterialLibrary from "./pages/MaterialLibrary";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
@@ -54,6 +55,11 @@ const AppRoutes = () => (
     <Route path="/" element={
       <ProtectedRoute>
         <Dashboard />
+      </ProtectedRoute>
+    } />
+    <Route path="/library" element={
+      <ProtectedRoute>
+        <MaterialLibrary />
       </ProtectedRoute>
     } />
     <Route path="/calculator" element={
