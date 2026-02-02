@@ -210,3 +210,51 @@ export const useDeleteProjectMaterial = () => {
     },
   });
 };
+
+export const useCloneMaterialsToProposed = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (projectId: string) => {
+      // First, get all legacy materials
+      const { data: legacyMaterials, error: fetchError } = await supabase
+        .from('project_materials')
+        .select('*')
+        .eq('project_id', projectId)
+        .eq('tab_type', 'legacy');
+      
+      if (fetchError) throw fetchError;
+      if (!legacyMaterials || legacyMaterials.length === 0) {
+        throw new Error('No legacy materials to clone');
+      }
+
+      // Delete existing proposed materials
+      const { error: deleteError } = await supabase
+        .from('project_materials')
+        .delete()
+        .eq('project_id', projectId)
+        .eq('tab_type', 'proposed');
+      
+      if (deleteError) throw deleteError;
+
+      // Insert cloned materials as proposed
+      const clonedMaterials = legacyMaterials.map(({ id, created_at, updated_at, tab_type, ...rest }) => ({
+        ...rest,
+        tab_type: 'proposed' as const,
+      }));
+
+      const { data, error: insertError } = await supabase
+        .from('project_materials')
+        .insert(clonedMaterials)
+        .select();
+      
+      if (insertError) throw insertError;
+      return data;
+    },
+    onSuccess: (_, projectId) => {
+      queryClient.invalidateQueries({ 
+        queryKey: ['project-materials', projectId, 'proposed'] 
+      });
+    },
+  });
+};
