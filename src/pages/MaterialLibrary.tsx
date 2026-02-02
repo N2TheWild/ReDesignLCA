@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
-import { Search, Leaf, Droplets, Zap, Filter, X } from 'lucide-react';
+import { Search, Leaf, Droplets, Zap, Filter, X, ChevronDown, Layers, CircuitBoard, Trees, FlaskConical, Cpu } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Sheet,
   SheetContent,
@@ -17,8 +16,22 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { materials, Material, categoryLabels } from '@/data/materials';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { materials, Material, categoryLabels, categoryOrder, MaterialCategory } from '@/data/materials';
 import { cn } from '@/lib/utils';
+
+// Category icons mapping
+const categoryIcons: Record<MaterialCategory, React.ElementType> = {
+  'metals': Layers,
+  'plastics': FlaskConical,
+  'bio-based': Trees,
+  'ceramics-glass': CircuitBoard,
+  'electronics': Cpu,
+};
 
 // Define characteristics based on material properties
 const getCharacteristics = (material: Material): string[] => {
@@ -520,17 +533,61 @@ export default function MaterialLibrary() {
         </p>
       </div>
       
-      {/* Material Grid */}
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredMaterials.map((material) => (
-            <MaterialCard
-              key={material.id}
-              material={material}
-              onClick={() => handleCardClick(material)}
-            />
-          ))}
-        </div>
+      {/* Category Collapsibles */}
+      <div className="max-w-7xl mx-auto space-y-4">
+        {categoryOrder.map((category) => {
+          const categoryMaterials = filteredMaterials.filter(m => m.category === category);
+          const CategoryIcon = categoryIcons[category];
+          
+          // Don't show empty categories when filtering
+          if (categoryMaterials.length === 0) return null;
+          
+          return (
+            <Collapsible
+              key={category}
+              defaultOpen={searchQuery !== '' || selectedCharacteristics.length > 0}
+              className="group"
+            >
+              <CollapsibleTrigger asChild>
+                <button
+                  className={cn(
+                    "w-full flex items-center justify-between p-4 rounded-2xl",
+                    "bg-card/50 border border-border/50 backdrop-blur-sm",
+                    "transition-all duration-300 hover:border-primary/50 hover:bg-card/80",
+                    "focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  )}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20">
+                      <CategoryIcon className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="text-left">
+                      <h2 className="text-lg font-semibold text-foreground">
+                        {categoryLabels[category]}
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        {categoryMaterials.length} material{categoryMaterials.length !== 1 ? 's' : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                </button>
+              </CollapsibleTrigger>
+              
+              <CollapsibleContent className="pt-4 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {categoryMaterials.map((material) => (
+                    <MaterialCard
+                      key={material.id}
+                      material={material}
+                      onClick={() => handleCardClick(material)}
+                    />
+                  ))}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+          );
+        })}
         
         {filteredMaterials.length === 0 && (
           <div className="text-center py-12">
