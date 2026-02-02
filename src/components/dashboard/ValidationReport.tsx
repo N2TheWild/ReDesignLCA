@@ -131,7 +131,11 @@ export const ValidationReport = ({
 
   return (
     <div className="space-y-6">
-      {/* Proof of Improvement Card */}
+      {/* Report Header */}
+      <div className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-foreground tracking-tight">RedesignLab</h1>
+        <p className="text-muted-foreground mt-1">Sustainability Validation Report</p>
+      </div>
       <Card className={`border-2 ${isValidated ? 'border-primary bg-primary/5' : 'border-destructive/50 bg-destructive/5'}`}>
         <CardHeader className="pb-3">
           <div className="flex items-center gap-3">

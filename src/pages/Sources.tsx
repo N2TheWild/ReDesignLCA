@@ -38,7 +38,9 @@ const Sources = () => {
           </Button>
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-primary" />
-            <h1 className="text-lg font-semibold">Sources & Methodology</h1>
+            <h1 className="text-xl font-bold tracking-tight">RedesignLab</h1>
+            <span className="text-muted-foreground">|</span>
+            <span className="text-sm text-muted-foreground">Sources & Methodology</span>
           </div>
         </div>
       </header>
