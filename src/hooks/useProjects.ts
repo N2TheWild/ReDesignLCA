@@ -1,0 +1,212 @@
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+
+export interface Project {
+  id: string;
+  name: string;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProjectMaterial {
+  id: string;
+  project_id: string;
+  material_id: string;
+  weight: number;
+  tab_type: 'legacy' | 'proposed';
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export const useProjects = () => {
+  return useQuery({
+    queryKey: ['projects'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('*')
+        .order('created_at', { ascending: false });
+      
+      if (error) throw error;
+      return data as Project[];
+    },
+  });
+};
+
+export const useProject = (id: string | undefined) => {
+  return useQuery({
+    queryKey: ['project', id],
+    queryFn: async () => {
+      if (!id) return null;
+      const { data, error } = await supabase
+        .from('projects')
+        .select('*')
+        .eq('id', id)
+        .maybeSingle();
+      
+      if (error) throw error;
+      return data as Project | null;
+    },
+    enabled: !!id,
+  });
+};
+
+export const useProjectMaterials = (projectId: string | undefined, tabType: 'legacy' | 'proposed') => {
+  return useQuery({
+    queryKey: ['project-materials', projectId, tabType],
+    queryFn: async () => {
+      if (!projectId) return [];
+      const { data, error } = await supabase
+        .from('project_materials')
+        .select('*')
+        .eq('project_id', projectId)
+        .eq('tab_type', tabType)
+        .order('created_at', { ascending: true });
+      
+      if (error) throw error;
+      return data as ProjectMaterial[];
+    },
+    enabled: !!projectId,
+  });
+};
+
+export const useCreateProject = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (project: { name: string; description?: string }) => {
+      const { data, error } = await supabase
+        .from('projects')
+        .insert(project)
+        .select()
+        .single();
+      
+      if (error) throw error;
+      return data as Project;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+};
+
+export const useUpdateProject = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async ({ id, ...updates }: Partial<Project> & { id: string }) => {
+      const { data, error } = await supabase
+        .from('projects')
+        .update(updates)
+        .eq('id', id)
+        .select()
+        .single();
+      
+      if (error) throw error;
+      return data as Project;
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+      queryClient.invalidateQueries({ queryKey: ['project', variables.id] });
+    },
+  });
+};
+
+export const useDeleteProject = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from('projects')
+        .delete()
+        .eq('id', id);
+      
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+};
+
+export const useAddProjectMaterial = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (material: {
+      project_id: string;
+      material_id: string;
+      weight: number;
+      tab_type: 'legacy' | 'proposed';
+      notes?: string;
+    }) => {
+      const { data, error } = await supabase
+        .from('project_materials')
+        .insert(material)
+        .select()
+        .single();
+      
+      if (error) throw error;
+      return data as ProjectMaterial;
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ 
+        queryKey: ['project-materials', variables.project_id, variables.tab_type] 
+      });
+    },
+  });
+};
+
+export const useUpdateProjectMaterial = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async ({ id, project_id, tab_type, ...updates }: Partial<ProjectMaterial> & { 
+      id: string; 
+      project_id: string; 
+      tab_type: 'legacy' | 'proposed';
+    }) => {
+      const { data, error } = await supabase
+        .from('project_materials')
+        .update(updates)
+        .eq('id', id)
+        .select()
+        .single();
+      
+      if (error) throw error;
+      return data as ProjectMaterial;
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ 
+        queryKey: ['project-materials', variables.project_id, variables.tab_type] 
+      });
+    },
+  });
+};
+
+export const useDeleteProjectMaterial = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async ({ id, project_id, tab_type }: { 
+      id: string; 
+      project_id: string; 
+      tab_type: 'legacy' | 'proposed';
+    }) => {
+      const { error } = await supabase
+        .from('project_materials')
+        .delete()
+        .eq('id', id);
+      
+      if (error) throw error;
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ 
+        queryKey: ['project-materials', variables.project_id, variables.tab_type] 
+      });
+    },
+  });
+};
