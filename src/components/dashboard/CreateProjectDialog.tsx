@@ -30,7 +30,7 @@ export const CreateProjectDialog = ({ trigger }: CreateProjectDialogProps) => {
   
   const createProject = useCreateProject();
   const { data: projects = [] } = useProjects();
-  const isPremium = useUserStore((state) => state.isPremium);
+  const isPremium = useUserStore((state) => state.isPremium());
 
   const handleTriggerClick = () => {
     if (!isPremium && projects.length >= 1) {

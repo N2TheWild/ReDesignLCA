@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Crown, Sparkles, Check } from 'lucide-react';
 import {
   Dialog,
@@ -22,6 +23,13 @@ const features = [
 ];
 
 export const PremiumUpgradeModal = ({ open, onOpenChange }: PremiumUpgradeModalProps) => {
+  const navigate = useNavigate();
+
+  const handleUpgrade = () => {
+    onOpenChange(false);
+    navigate('/pricing');
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[450px] rounded-3xl">
@@ -38,7 +46,7 @@ export const PremiumUpgradeModal = ({ open, onOpenChange }: PremiumUpgradeModalP
         <div className="py-6">
           <div className="bento-box bg-muted/30 border-primary/20">
             <div className="flex items-baseline gap-2 mb-4">
-              <span className="text-4xl font-bold text-foreground">$19</span>
+              <span className="text-4xl font-bold text-foreground">$20</span>
               <span className="text-muted-foreground">/month</span>
             </div>
             <ul className="space-y-3">
@@ -55,9 +63,12 @@ export const PremiumUpgradeModal = ({ open, onOpenChange }: PremiumUpgradeModalP
         </div>
 
         <div className="flex flex-col gap-3">
-          <Button className="w-full gradient-sage text-primary-foreground py-6 text-lg font-semibold rounded-2xl">
+          <Button 
+            className="w-full gradient-sage text-primary-foreground py-6 text-lg font-semibold rounded-2xl"
+            onClick={handleUpgrade}
+          >
             <Sparkles className="h-5 w-5 mr-2" />
-            Upgrade Now
+            View Pricing
           </Button>
           <Button 
             variant="ghost" 
