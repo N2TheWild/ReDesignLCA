@@ -20,9 +20,10 @@ import { toast } from 'sonner';
 
 interface CreateProjectDialogProps {
   trigger?: React.ReactNode;
+  onProjectCreated?: (projectId: string) => void;
 }
 
-export const CreateProjectDialog = ({ trigger }: CreateProjectDialogProps) => {
+export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProjectDialogProps) => {
   const [open, setOpen] = useState(false);
   const [premiumModalOpen, setPremiumModalOpen] = useState(false);
   const [name, setName] = useState('');
@@ -49,7 +50,7 @@ export const CreateProjectDialog = ({ trigger }: CreateProjectDialogProps) => {
     }
 
     try {
-      await createProject.mutateAsync({
+      const newProject = await createProject.mutateAsync({
         name: name.trim(),
         description: description.trim() || undefined,
       });
@@ -58,6 +59,11 @@ export const CreateProjectDialog = ({ trigger }: CreateProjectDialogProps) => {
       setOpen(false);
       setName('');
       setDescription('');
+      
+      // Navigate to the new project
+      if (onProjectCreated && newProject?.id) {
+        onProjectCreated(newProject.id);
+      }
     } catch (error) {
       toast.error('Failed to create project');
     }
