@@ -22,6 +22,7 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import { materials, Material, categoryLabels, categoryOrder, MaterialCategory } from '@/data/materials';
+import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
 
 // Category icons mapping
@@ -174,6 +175,7 @@ interface MaterialCardProps {
 function MaterialCard({ material, onClick }: MaterialCardProps) {
   const characteristics = getCharacteristics(material);
   const useCases = getUseCases(material);
+  const materialImage = getMaterialImage(material.id);
   
   const impactColor = {
     'low-impact': 'text-success',
@@ -185,21 +187,34 @@ function MaterialCard({ material, onClick }: MaterialCardProps) {
     <button
       onClick={onClick}
       className={cn(
-        "w-full text-left p-5 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm",
+        "w-full text-left rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden",
         "transition-all duration-300 hover:border-primary/50 hover:bg-card/80 hover:shadow-lg hover:shadow-primary/5",
         "focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background",
         "group"
       )}
     >
-      {/* Header */}
-      <div className="mb-4">
-        <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-          {material.name}
-        </h3>
-        <p className="text-xs text-muted-foreground mt-1">
-          {categoryLabels[material.category]}
-        </p>
-      </div>
+      {/* Material Image */}
+      {materialImage && (
+        <div className="relative h-32 w-full overflow-hidden">
+          <img 
+            src={materialImage} 
+            alt={material.name}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
+        </div>
+      )}
+      
+      <div className="p-5">
+        {/* Header */}
+        <div className="mb-4">
+          <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+            {material.name}
+          </h3>
+          <p className="text-xs text-muted-foreground mt-1">
+            {categoryLabels[material.category]}
+          </p>
+        </div>
       
       {/* Eco-Indicators Grid */}
       <div className="grid grid-cols-3 gap-2 mb-4">
@@ -251,6 +266,7 @@ function MaterialCard({ material, onClick }: MaterialCardProps) {
       <p className="text-xs text-muted-foreground line-clamp-2">
         {useCases}
       </p>
+      </div>
     </button>
   );
 }
