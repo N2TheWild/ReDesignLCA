@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Recycle, LayoutDashboard } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Recycle, LayoutDashboard, BookOpen } from 'lucide-react';
 import { useProjects } from '@/hooks/useProjects';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';
@@ -91,9 +92,19 @@ const Dashboard = () => {
       {/* Footer */}
       <footer className="border-t border-border bg-card/50 mt-auto">
         <div className="container max-w-6xl mx-auto px-4 py-6">
-          <p className="text-xs text-center text-muted-foreground">
-            Built for sustainable product design decisions • Data from ICE & IDEMAT 2026
-          </p>
+          <div className="flex items-center justify-center gap-6">
+            <Link 
+              to="/sources" 
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              <BookOpen className="h-4 w-4" />
+              Sources & Methodology
+            </Link>
+            <span className="text-muted-foreground/30">•</span>
+            <p className="text-xs text-muted-foreground">
+              Data from ICE & IDEMAT 2026
+            </p>
+          </div>
         </div>
       </footer>
     </div>
