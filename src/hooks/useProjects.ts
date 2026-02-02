@@ -7,6 +7,7 @@ export interface Project {
   description: string | null;
   legacy_image_url: string | null;
   proposed_image_url: string | null;
+  user_id: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -81,9 +82,16 @@ export const useCreateProject = () => {
   
   return useMutation({
     mutationFn: async (project: { name: string; description?: string }) => {
+      // Get the current user's ID for ownership
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error('User must be authenticated to create a project');
+      
       const { data, error } = await supabase
         .from('projects')
-        .insert(project)
+        .insert({
+          ...project,
+          user_id: user.id,
+        })
         .select()
         .single();
       
