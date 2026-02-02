@@ -196,7 +196,7 @@ export const ValidationReport = ({
                           {metric.label}
                         </span>
                       </div>
-                      <p className="text-3xl font-bold text-foreground">
+                      <p className="text-2xl font-bold text-foreground">
                         {formatValue(value, metric.key === 'toxicity')}
                       </p>
                     </div>
@@ -258,7 +258,7 @@ export const ValidationReport = ({
                           {metric.label}
                         </span>
                       </div>
-                      <p className={`text-3xl font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
+                      <p className={`text-2xl font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
                         {formatValue(value, metric.key === 'toxicity')}
                       </p>
                     </div>
