@@ -1,4 +1,4 @@
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, ImageIcon } from 'lucide-react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, ImageIcon, Wrench, Package } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   BarChart,
@@ -10,6 +10,8 @@ import {
   Legend,
   ResponsiveContainer,
   Cell,
+  PieChart,
+  Pie,
 } from 'recharts';
 
 interface ValidationReportProps {
@@ -18,12 +20,20 @@ interface ValidationReportProps {
     energy: number;
     water: number;
     toxicity: number;
+    processEnergy: number;
+    processGwp: number;
+    materialEnergy: number;
+    materialGwp: number;
   };
   proposedTotals: {
     gwp: number;
     energy: number;
     water: number;
     toxicity: number;
+    processEnergy: number;
+    processGwp: number;
+    materialEnergy: number;
+    materialGwp: number;
   };
   legacyImageUrl?: string | null;
   proposedImageUrl?: string | null;
@@ -370,6 +380,114 @@ export const ValidationReport = ({
         </CardContent>
       </Card>
 
+      {/* Process vs Material Breakdown Chart */}
+      {(legacyTotals.processEnergy > 0 || proposedTotals.processEnergy > 0) && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm font-semibold uppercase tracking-wide">
+              Process vs. Material Impact Breakdown
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {/* Legacy Breakdown */}
+              <div>
+                <p className="text-sm font-medium text-center mb-4 text-muted-foreground">Legacy Product</p>
+                <div className="h-48">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Material', value: legacyTotals.materialEnergy, fill: 'hsl(var(--muted-foreground))' },
+                          { name: 'Manufacturing', value: legacyTotals.processEnergy, fill: 'hsl(var(--primary))' },
+                        ].filter(d => d.value > 0)}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        outerRadius={70}
+                        label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                        labelLine={false}
+                      />
+                      <Tooltip 
+                        formatter={(value: number) => [`${formatValue(value)} MJ`, '']}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex justify-center gap-4 mt-2">
+                  <div className="flex items-center gap-2 text-xs">
+                    <Package className="h-3 w-3 text-muted-foreground" />
+                    <span>Material: {formatValue(legacyTotals.materialEnergy)} MJ</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs">
+                    <Wrench className="h-3 w-3 text-primary" />
+                    <span>Mfg: {formatValue(legacyTotals.processEnergy)} MJ</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Proposed Breakdown */}
+              <div>
+                <p className="text-sm font-medium text-center mb-4 text-muted-foreground">Proposed Redesign</p>
+                <div className="h-48">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Material', value: proposedTotals.materialEnergy, fill: 'hsl(var(--muted-foreground))' },
+                          { name: 'Manufacturing', value: proposedTotals.processEnergy, fill: 'hsl(var(--primary))' },
+                        ].filter(d => d.value > 0)}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        outerRadius={70}
+                        label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                        labelLine={false}
+                      />
+                      <Tooltip 
+                        formatter={(value: number) => [`${formatValue(value)} MJ`, '']}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex justify-center gap-4 mt-2">
+                  <div className="flex items-center gap-2 text-xs">
+                    <Package className="h-3 w-3 text-muted-foreground" />
+                    <span>Material: {formatValue(proposedTotals.materialEnergy)} MJ</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs">
+                    <Wrench className="h-3 w-3 text-primary" />
+                    <span>Mfg: {formatValue(proposedTotals.processEnergy)} MJ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Insight */}
+            {legacyTotals.energy > 0 && proposedTotals.energy > 0 && (
+              <div className="mt-6 p-3 rounded-lg bg-muted/30 text-center">
+                <p className="text-sm text-muted-foreground">
+                  {legacyTotals.processEnergy / legacyTotals.energy > proposedTotals.processEnergy / proposedTotals.energy ? (
+                    <>
+                      Manufacturing accounts for <strong>{((proposedTotals.processEnergy / proposedTotals.energy) * 100).toFixed(0)}%</strong> of proposed energy vs <strong>{((legacyTotals.processEnergy / legacyTotals.energy) * 100).toFixed(0)}%</strong> in legacy — 
+                      <span className="text-primary font-medium"> cleaner production!</span>
+                    </>
+                  ) : proposedTotals.processEnergy > 0 ? (
+                    <>
+                      Manufacturing accounts for <strong>{((proposedTotals.processEnergy / proposedTotals.energy) * 100).toFixed(0)}%</strong> of proposed energy — consider optimizing processes.
+                    </>
+                  ) : (
+                    <>No manufacturing processes added to the proposed design yet.</>
+                  )}
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       {/* Formula Explanation */}
       <div className="rounded-lg border border-border bg-muted/30 p-4">
         <p className="text-xs text-muted-foreground">
@@ -377,6 +495,9 @@ export const ValidationReport = ({
         </p>
         <p className="text-xs text-muted-foreground mt-1">
           Positive values indicate environmental improvement; negative values indicate increased impact.
+        </p>
+        <p className="text-xs text-muted-foreground mt-1">
+          <span className="font-medium">Total Impact:</span> Material Impact + Σ(Process Impacts). CNC waste factor increases material consumption.
         </p>
       </div>
     </div>

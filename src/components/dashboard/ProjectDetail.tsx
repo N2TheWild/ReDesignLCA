@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useProject, useProjectMaterials, useCloneMaterialsToProposed } from '@/hooks/useProjects';
-import { MaterialBOMTable } from './MaterialBOMTable';
+import { useProject, useProjectMaterials, useCloneMaterialsToProposed, ProjectMaterial } from '@/hooks/useProjects';
+import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
 import { ValidationReport } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
 import { getMaterialById } from '@/data/materials';
@@ -38,19 +38,30 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const currentLegacyImage = legacyImage ?? project?.legacy_image_url ?? null;
   const currentProposedImage = proposedImage ?? project?.proposed_image_url ?? null;
 
-  const calculateTotals = (materials: typeof legacyMaterials) => {
+  const calculateTotals = (materials: ProjectMaterial[]) => {
     return materials.reduce(
       (acc, pm) => {
+        const impact = calculateFullImpact(pm);
+        acc.gwp += impact.gwp;
+        acc.energy += impact.energy;
+        acc.water += impact.water;
+        acc.toxicity += impact.toxicity;
+        acc.processEnergy += impact.processEnergy;
+        acc.processGwp += impact.processGwp;
+        
+        // Also calculate material-only for breakdown
         const material = getMaterialById(pm.material_id);
         if (material) {
-          acc.gwp += material.gwp * pm.weight;
-          acc.energy += material.energy * pm.weight;
-          acc.water += material.water * pm.weight;
-          acc.toxicity += material.toxicity * pm.weight;
+          const hasCNC = pm.processes?.some(p => p.processId === 'cnc-machining');
+          const effectiveWeight = hasCNC && pm.waste_factor > 0 
+            ? pm.weight / (1 - pm.waste_factor / 100)
+            : pm.weight;
+          acc.materialEnergy += material.energy * effectiveWeight;
+          acc.materialGwp += material.gwp * effectiveWeight;
         }
         return acc;
       },
-      { gwp: 0, energy: 0, water: 0, toxicity: 0 }
+      { gwp: 0, energy: 0, water: 0, toxicity: 0, processEnergy: 0, processGwp: 0, materialEnergy: 0, materialGwp: 0 }
     );
   };
 
