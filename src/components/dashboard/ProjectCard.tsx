@@ -1,5 +1,5 @@
 import { formatDistanceToNow, format } from 'date-fns';
-import { Folder, ChevronRight, Trash2, ImageIcon, Calendar } from 'lucide-react';
+import { ChevronRight, Trash2, ImageIcon, Calendar } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Project, useDeleteProject } from '@/hooks/useProjects';
@@ -61,16 +61,11 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
       
       {/* Content */}
       <div className="flex items-start justify-between">
-        <div className="flex items-center gap-3" onClick={() => onSelect(project.id)}>
-          <div className="rounded-xl bg-primary/20 p-2.5">
-            <Folder className="h-5 w-5 text-primary" strokeWidth={1.5} />
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
-            <p className="text-sm text-muted-foreground">
-              Updated {formatDistanceToNow(new Date(project.updated_at), { addSuffix: true })}
-            </p>
-          </div>
+        <div onClick={() => onSelect(project.id)}>
+          <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
+          <p className="text-sm text-muted-foreground">
+            Updated {formatDistanceToNow(new Date(project.updated_at), { addSuffix: true })}
+          </p>
         </div>
         <AlertDialog>
           <AlertDialogTrigger asChild>
