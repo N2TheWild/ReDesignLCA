@@ -1,9 +1,21 @@
-import { ArrowLeft, FileText, Lightbulb } from 'lucide-react';
+import { ArrowLeft, FileText, Lightbulb, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useProject, useProjectMaterials } from '@/hooks/useProjects';
+import { useProject, useProjectMaterials, useCloneMaterialsToProposed } from '@/hooks/useProjects';
 import { MaterialBOMTable } from './MaterialBOMTable';
 import { getMaterialById } from '@/data/materials';
+import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 interface ProjectDetailProps {
   projectId: string;
@@ -14,6 +26,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const { data: project, isLoading: projectLoading } = useProject(projectId);
   const { data: legacyMaterials = [], isLoading: legacyLoading } = useProjectMaterials(projectId, 'legacy');
   const { data: proposedMaterials = [], isLoading: proposedLoading } = useProjectMaterials(projectId, 'proposed');
+  const cloneMaterials = useCloneMaterialsToProposed();
 
   const calculateTotals = (materials: typeof legacyMaterials) => {
     return materials.reduce(
@@ -37,6 +50,19 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const calculateSavings = (legacy: number, proposed: number) => {
     if (legacy === 0) return 0;
     return ((legacy - proposed) / Math.abs(legacy)) * 100;
+  };
+
+  const handleCloneToRedesign = async () => {
+    try {
+      await cloneMaterials.mutateAsync(projectId);
+      toast.success('Materials cloned to Proposed Redesign tab');
+    } catch (error) {
+      if (error instanceof Error && error.message === 'No legacy materials to clone') {
+        toast.error('Add materials to Legacy Product first');
+      } else {
+        toast.error('Failed to clone materials');
+      }
+    }
   };
 
   if (projectLoading) {
@@ -98,6 +124,40 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   Current material composition and environmental impact
                 </p>
               </div>
+              {legacyMaterials.length > 0 && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      disabled={cloneMaterials.isPending}
+                    >
+                      <Copy className="h-4 w-4 mr-2" />
+                      Clone to Redesign
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Clone to Proposed Redesign?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will copy all {legacyMaterials.length} material{legacyMaterials.length !== 1 ? 's' : ''} from
+                        the Legacy Product to the Proposed Redesign tab.
+                        {proposedMaterials.length > 0 && (
+                          <span className="block mt-2 text-destructive">
+                            Warning: This will replace the {proposedMaterials.length} existing material{proposedMaterials.length !== 1 ? 's' : ''} in the Proposed Redesign tab.
+                          </span>
+                        )}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={handleCloneToRedesign}>
+                        {cloneMaterials.isPending ? 'Cloning...' : 'Clone Materials'}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
             </div>
             <MaterialBOMTable
               projectId={projectId}
