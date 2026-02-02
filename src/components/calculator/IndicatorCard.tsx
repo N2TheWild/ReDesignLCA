@@ -8,13 +8,21 @@ interface IndicatorCardProps {
   icon: LucideIcon;
   variant: 'gwp' | 'energy' | 'water' | 'toxicity';
   isNegative?: boolean;
+  size?: 'default' | 'large';
 }
 
 const variantStyles = {
-  gwp: 'border-l-impact-gwp bg-impact-gwp/5',
-  energy: 'border-l-impact-energy bg-impact-energy/5',
-  water: 'border-l-impact-water bg-impact-water/5',
-  toxicity: 'border-l-impact-toxicity bg-impact-toxicity/5',
+  gwp: 'bg-impact-gwp/10 border-impact-gwp/30',
+  energy: 'bg-impact-energy/10 border-impact-energy/30',
+  water: 'bg-impact-water/10 border-impact-water/30',
+  toxicity: 'bg-impact-toxicity/10 border-impact-toxicity/30',
+};
+
+const valueColors = {
+  gwp: 'text-impact-gwp',
+  energy: 'text-impact-energy',
+  water: 'text-impact-water',
+  toxicity: 'text-impact-toxicity',
 };
 
 const iconStyles = {
@@ -62,32 +70,45 @@ export function IndicatorCard({
   icon: Icon,
   variant,
   isNegative = false,
+  size = 'default',
 }: IndicatorCardProps) {
   const formattedValue = formatValue(value, variant);
 
   return (
     <div
       className={cn(
-        'relative rounded-lg border-l-4 bg-card p-5 shadow-card transition-card hover:shadow-card-hover',
+        'relative rounded-3xl border bg-card p-6 transition-card hover:shadow-card-hover',
         variantStyles[variant]
       )}
     >
-      <div className="flex items-start justify-between">
-        <div className="space-y-1 min-w-0 flex-1">
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-semibold tracking-tight text-foreground animate-fade-in font-mono">
+      <div className="flex flex-col h-full">
+        {/* Icon and Title */}
+        <div className="flex items-center gap-3 mb-4">
+          <div className={cn(
+            'rounded-xl p-2.5',
+            `bg-${variant === 'gwp' ? 'impact-gwp' : variant === 'energy' ? 'impact-energy' : variant === 'water' ? 'impact-water' : 'impact-toxicity'}/20`
+          )}>
+            <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
+          </div>
+          <p className="text-sm font-medium text-muted-foreground uppercase tracking-wide">{title}</p>
+        </div>
+        
+        {/* Hero Number */}
+        <div className="flex-1 flex flex-col justify-end">
+          <div className="flex items-baseline gap-2">
+            <span className={cn(
+              'font-bold tracking-tight animate-fade-in font-mono',
+              valueColors[variant],
+              size === 'large' ? 'text-5xl md:text-6xl' : 'text-3xl md:text-4xl'
+            )}>
               {isNegative && value !== 0 && '-'}
               {formattedValue}
             </span>
-            <span className="text-sm text-muted-foreground">{unit}</span>
+            <span className="text-sm text-muted-foreground font-medium">{unit}</span>
           </div>
           {isNegative && value !== 0 && (
-            <p className="text-xs font-medium text-success">Carbon Negative ↓</p>
+            <p className="text-sm font-semibold text-success mt-2">Carbon Negative ↓</p>
           )}
-        </div>
-        <div className={cn('rounded-lg p-2.5 flex-shrink-0', `bg-${variant === 'gwp' ? 'impact-gwp' : variant === 'energy' ? 'impact-energy' : variant === 'water' ? 'impact-water' : 'impact-toxicity'}/10`)}>
-          <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
         </div>
       </div>
     </div>

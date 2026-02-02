@@ -2,84 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Material LCA Calculator Design System
-   Industrial Design Aesthetic with Sage Green & Slate Gray
+/* RedesignLab Premium Dark Mode Bento Design System
+   Dark charcoal background with pastel accent colors
 */
 
 @layer base {
   :root {
-    /* Sage Green & Slate Gray Industrial Palette */
-    --background: 120 8% 97%;
-    --foreground: 215 25% 27%;
+    /* Premium Dark Mode - Deep Charcoal Foundation */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 215 25% 27%;
+    /* Card surfaces - slightly lighter than background */
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 27%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 95%;
 
-    /* Sage Green - Primary brand color */
-    --primary: 135 22% 50%;
-    --primary-foreground: 0 0% 100%;
+    /* Sage Green - Primary accent (pastel) */
+    --primary: 145 35% 55%;
+    --primary-foreground: 0 0% 7%;
 
-    /* Light sage for secondary elements */
-    --secondary: 135 15% 92%;
-    --secondary-foreground: 135 22% 35%;
+    /* Muted Blue-Grey for secondary elements */
+    --secondary: 210 15% 20%;
+    --secondary-foreground: 210 15% 80%;
 
-    /* Slate Gray for muted elements */
-    --muted: 210 15% 94%;
-    --muted-foreground: 215 15% 45%;
+    /* Dark muted surfaces */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
 
-    /* Accent - Deeper sage */
-    --accent: 135 20% 45%;
+    /* Accent - Soft teal */
+    --accent: 175 30% 45%;
     --accent-foreground: 0 0% 100%;
 
-    /* Warning/High impact - Warm amber */
-    --destructive: 25 90% 55%;
+    /* Dusty Rose for warnings/high impact */
+    --destructive: 350 50% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Success/Low impact - Fresh green */
-    --success: 145 55% 42%;
-    --success-foreground: 0 0% 100%;
+    /* Sage Green for success/low impact */
+    --success: 145 45% 55%;
+    --success-foreground: 0 0% 7%;
 
-    /* Info - Cool blue-gray */
-    --info: 205 35% 50%;
+    /* Muted Blue for info */
+    --info: 210 40% 55%;
     --info-foreground: 0 0% 100%;
 
-    /* Warning - Warm yellow */
-    --warning: 40 90% 50%;
-    --warning-foreground: 215 25% 15%;
+    /* Soft amber for warnings */
+    --warning: 40 65% 55%;
+    --warning-foreground: 0 0% 7%;
 
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 135 22% 50%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 145 35% 55%;
 
-    --radius: 0.625rem;
+    --radius: 1.5rem;
 
-    /* Impact indicator colors */
-    --impact-gwp: 145 55% 42%;
-    --impact-energy: 40 90% 50%;
-    --impact-water: 205 70% 55%;
-    --impact-toxicity: 280 45% 55%;
+    /* Impact indicator colors - Pastel palette */
+    --impact-gwp: 145 45% 55%;
+    --impact-energy: 40 65% 55%;
+    --impact-water: 210 50% 60%;
+    --impact-toxicity: 280 35% 60%;
 
-    /* Chart colors */
-    --chart-primary: 135 22% 50%;
-    --chart-secondary: 215 20% 60%;
-    --chart-accent: 145 55% 42%;
+    /* Chart colors - Muted pastels */
+    --chart-primary: 145 45% 55%;
+    --chart-secondary: 210 30% 50%;
+    --chart-accent: 175 30% 50%;
+    --chart-rose: 350 50% 60%;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(215 25% 27% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(215 25% 27% / 0.08), 0 2px 4px -2px hsl(215 25% 27% / 0.05);
-    --shadow-lg: 0 10px 15px -3px hsl(215 25% 27% / 0.08), 0 4px 6px -4px hsl(215 25% 27% / 0.05);
+    /* Shadows for dark mode */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 40px -10px hsl(145 45% 55% / 0.3);
 
-    --sidebar-background: 120 8% 97%;
-    --sidebar-foreground: 215 25% 27%;
-    --sidebar-primary: 135 22% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 135 15% 92%;
-    --sidebar-accent-foreground: 135 22% 35%;
-    --sidebar-border: 210 20% 88%;
-    --sidebar-ring: 135 22% 50%;
+    /* Sidebar */
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 145 35% 55%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 80%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 145 35% 55%;
   }
 }
 
@@ -100,11 +104,11 @@
   }
 
   .shadow-card-hover {
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
   }
 
   .transition-card {
-    @apply transition-all duration-200 ease-out;
+    @apply transition-all duration-300 ease-out;
   }
 
   .indicator-pulse {
@@ -120,11 +124,61 @@
     }
   }
 
-  .gradient-sage {
-    background: linear-gradient(135deg, hsl(135 22% 50%) 0%, hsl(145 30% 45%) 100%);
+  /* Premium glassmorphism effect */
+  .glass {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
   }
 
-  .gradient-industrial {
-    background: linear-gradient(180deg, hsl(120 8% 97%) 0%, hsl(210 15% 94%) 100%);
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-card/90 border border-border/30;
+  }
+
+  /* Bento box styling */
+  .bento-box {
+    @apply rounded-3xl bg-card border border-border/50 p-6 transition-card hover:shadow-card-hover;
+  }
+
+  .bento-box-lg {
+    @apply rounded-3xl bg-card border border-border/50 p-8 transition-card hover:shadow-card-hover;
+  }
+
+  /* Hero number styling */
+  .hero-number {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
+  }
+
+  .hero-number-xl {
+    @apply text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-sage {
+    background: linear-gradient(135deg, hsl(145 35% 55%) 0%, hsl(145 45% 45%) 100%);
+  }
+
+  .gradient-dark {
+    background: linear-gradient(180deg, hsl(0 0% 7%) 0%, hsl(0 0% 11%) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, hsl(0 0% 13%) 0%, hsl(0 0% 11%) 100%);
+  }
+
+  /* Text gradients */
+  .text-gradient-sage {
+    @apply bg-gradient-to-r from-[hsl(145,45%,55%)] to-[hsl(175,35%,55%)] bg-clip-text text-transparent;
+  }
+
+  /* Subtle glow effects */
+  .glow-sage {
+    box-shadow: 0 0 60px -15px hsl(145 45% 55% / 0.4);
+  }
+
+  .glow-rose {
+    box-shadow: 0 0 60px -15px hsl(350 50% 60% / 0.4);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 60px -15px hsl(210 50% 60% / 0.4);
   }
 }
