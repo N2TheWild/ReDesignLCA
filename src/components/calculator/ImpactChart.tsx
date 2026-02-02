@@ -5,7 +5,6 @@ import {
   Bar,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   Legend,
   ResponsiveContainer,
@@ -98,11 +97,12 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
     },
   ];
 
+  // Pastel colors for dark mode
   const getBarColor = (value: number, baselineValue: number, isNegative?: boolean) => {
-    if (isNegative) return 'hsl(145, 55%, 42%)';
-    if (value <= baselineValue * 0.5) return 'hsl(145, 55%, 42%)';
-    if (value <= baselineValue) return 'hsl(135, 22%, 50%)';
-    return 'hsl(25, 90%, 55%)';
+    if (isNegative) return 'hsl(var(--impact-gwp))';
+    if (value <= baselineValue * 0.5) return 'hsl(var(--impact-gwp))';
+    if (value <= baselineValue) return 'hsl(var(--primary))';
+    return 'hsl(var(--destructive))';
   };
 
   // Calculate energy savings for the insight label
@@ -115,15 +115,15 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
     : null;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-6 shadow-card">
-      <div className="flex items-start justify-between mb-4">
+    <div className="bento-box">
+      <div className="flex items-start justify-between mb-6">
         <div>
-          <h3 className="font-semibold text-foreground">Impact Comparison</h3>
+          <h3 className="text-lg font-bold text-foreground">Impact Comparison</h3>
           <p className="text-sm text-muted-foreground">
             Your material vs. {baseline.label}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Switch
             id="show-baseline"
             checked={showBaseline}
@@ -137,13 +137,13 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
 
       {/* Insight Label */}
       {comparisonMaterial && energySavingsPercent !== null && energySavingsPercent > 0 && (
-        <div className="flex items-center gap-2 mb-4 p-3 rounded-lg bg-success/10 border border-success/20">
-          <TrendingDown className="h-4 w-4 text-success flex-shrink-0" />
-          <p className="text-sm text-foreground">
+        <div className="flex items-center gap-3 mb-6 p-4 rounded-2xl bg-primary/10 border border-primary/20">
+          <TrendingDown className="h-5 w-5 text-primary flex-shrink-0" />
+          <p className="text-foreground">
             <span className="font-semibold">{material.name}</span> saves{' '}
-            <span className="font-bold text-success">{energySavingsPercent}%</span> more energy
+            <span className="font-bold text-primary">{energySavingsPercent}%</span> more energy
             {gwpSavingsPercent !== null && gwpSavingsPercent > 0 && (
-              <> and <span className="font-bold text-success">{gwpSavingsPercent}%</span> less CO₂</>
+              <> and <span className="font-bold text-primary">{gwpSavingsPercent}%</span> less CO₂</>
             )}{' '}
             than {comparisonMaterial.name}.
           </p>
@@ -153,30 +153,27 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" barCategoryGap="20%">
-            <CartesianGrid 
-              strokeDasharray="3 3" 
-              stroke="hsl(210, 20%, 88%)" 
-              horizontal={true} 
-              vertical={false} 
-            />
+            {/* No grid lines for cleaner look */}
             <XAxis 
               type="number" 
-              tick={{ fontSize: 11, fill: 'hsl(215, 15%, 45%)' }}
-              axisLine={{ stroke: 'hsl(210, 20%, 88%)' }}
+              tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }}
+              axisLine={false}
+              tickLine={false}
               tickFormatter={formatLargeNumber}
             />
             <YAxis 
               type="category" 
               dataKey="name" 
-              tick={{ fontSize: 11, fill: 'hsl(215, 15%, 45%)' }}
-              axisLine={{ stroke: 'hsl(210, 20%, 88%)' }}
-              width={90}
+              tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
+              axisLine={false}
+              tickLine={false}
+              width={100}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: 'hsl(0, 0%, 100%)',
-                border: '1px solid hsl(210, 20%, 88%)',
-                borderRadius: '8px',
+                backgroundColor: 'hsl(var(--card))',
+                border: '1px solid hsl(var(--border))',
+                borderRadius: '16px',
                 fontSize: '12px',
               }}
               formatter={(value: number, name: string) => [
@@ -187,11 +184,11 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
             <Legend 
               wrapperStyle={{ fontSize: '12px' }}
               iconType="circle"
-              formatter={(value) => value === 'Baseline' ? baseline.label : value}
+              formatter={(value) => <span className="text-foreground">{value === 'Baseline' ? baseline.label : value}</span>}
             />
             <Bar 
               dataKey="Your Material" 
-              radius={[0, 4, 4, 0]}
+              radius={[0, 8, 8, 0]}
             >
               {data.map((entry, index) => (
                 <Cell 
@@ -203,26 +200,26 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
             {showBaseline && (
               <Bar 
                 dataKey="Baseline" 
-                fill="hsl(215, 20%, 75%)" 
-                radius={[0, 4, 4, 0]}
-                opacity={0.7}
+                fill="hsl(var(--muted-foreground))" 
+                radius={[0, 8, 8, 0]}
+                opacity={0.5}
               />
             )}
           </BarChart>
         </ResponsiveContainer>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-6 text-xs">
+      <div className="mt-6 flex items-center justify-center gap-8 text-sm">
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-success" />
+          <div className="h-4 w-4 rounded-md bg-success" />
           <span className="text-muted-foreground">&lt;50% of baseline</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-primary" />
+          <div className="h-4 w-4 rounded-md bg-primary" />
           <span className="text-muted-foreground">At baseline</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-destructive" />
+          <div className="h-4 w-4 rounded-md bg-destructive" />
           <span className="text-muted-foreground">&gt; baseline</span>
         </div>
       </div>

@@ -26,22 +26,22 @@ const Index = () => {
   const impact = calculateImpact(selectedMaterial);
 
   return (
-    <div className="min-h-screen gradient-industrial">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="container max-w-6xl mx-auto px-4 py-4">
+      <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
+        <div className="container max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg gradient-sage p-2">
+              <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-foreground">Material LCA Calculator</h1>
+                <h1 className="text-lg font-bold text-foreground">Material LCA Calculator</h1>
                 <p className="text-xs text-muted-foreground">Life Cycle Assessment for Product Designers</p>
               </div>
             </div>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground bg-secondary/50 px-3 py-1.5 rounded-full">
-              <span className="font-medium">{materials.length}</span>
+            <div className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-2xl">
+              <span className="font-bold text-foreground">{materials.length}</span>
               <span>materials</span>
             </div>
           </div>
@@ -49,12 +49,12 @@ const Index = () => {
       </header>
 
       {/* Main Content */}
-      <main className="container max-w-6xl mx-auto px-4 py-8">
-        <div className="grid gap-8 lg:grid-cols-3">
-          {/* Input Section */}
-          <div className="lg:col-span-1 space-y-6">
-            <div className="rounded-xl border border-border bg-card p-6 shadow-card">
-              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-6">
+      <main className="container max-w-7xl mx-auto px-4 py-8">
+        <div className="grid gap-6 lg:grid-cols-12">
+          {/* Input Section - Glassmorphism Sidebar */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="bento-box glass-strong">
+              <h2 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
                 Material Input
               </h2>
               <div className="space-y-6">
@@ -67,19 +67,19 @@ const Index = () => {
             </div>
 
             {/* Data Source */}
-            <div className="rounded-lg border border-border bg-muted/30 p-4">
-              <p className="text-xs text-muted-foreground">
-                <span className="font-medium">Data Sources:</span> ICE Database & IDEMAT 2026
+            <div className="bento-box bg-muted/20">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">Data Sources:</span> ICE Database & IDEMAT 2026
               </p>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-sm text-muted-foreground mt-2">
                 All values per 1kg of material
               </p>
             </div>
           </div>
 
           {/* Results Section */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Indicator Cards */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Indicator Cards - Bento Grid */}
             <div className="grid gap-4 sm:grid-cols-2">
               <IndicatorCard
                 title="Global Warming Potential"
@@ -88,6 +88,7 @@ const Index = () => {
                 icon={Leaf}
                 variant="gwp"
                 isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
+                size="large"
               />
               <IndicatorCard
                 title="Energy Consumption"
@@ -95,6 +96,7 @@ const Index = () => {
                 unit="MJ"
                 icon={Zap}
                 variant="energy"
+                size="large"
               />
               <IndicatorCard
                 title="Water Usage"
@@ -124,12 +126,14 @@ const Index = () => {
 
             {/* Empty State */}
             {!selectedMaterial && (
-              <div className="rounded-xl border border-dashed border-border bg-muted/20 p-12 text-center">
-                <Recycle className="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" strokeWidth={1} />
-                <p className="text-muted-foreground">
+              <div className="bento-box-lg text-center py-16">
+                <div className="rounded-2xl bg-primary/20 p-5 inline-flex mb-6">
+                  <Recycle className="h-12 w-12 text-primary" strokeWidth={1} />
+                </div>
+                <p className="text-xl text-muted-foreground mb-2">
                   Select a material to see its environmental impact
                 </p>
-                <p className="text-sm text-muted-foreground/70 mt-1">
+                <p className="text-muted-foreground">
                   Choose from {materials.length} materials across 5 categories
                 </p>
               </div>
@@ -139,9 +143,9 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-card/50 mt-auto">
-        <div className="container max-w-6xl mx-auto px-4 py-6">
-          <p className="text-xs text-center text-muted-foreground">
+      <footer className="border-t border-border/50 bg-card/30 mt-auto">
+        <div className="container max-w-7xl mx-auto px-4 py-6">
+          <p className="text-sm text-center text-muted-foreground">
             Built for sustainable product design decisions • Data from ICE & IDEMAT 2026
           </p>
         </div>

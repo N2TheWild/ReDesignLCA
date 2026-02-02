@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { ArrowLeft, BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle, Recycle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useNavigate } from 'react-router-dom';
 import katex from 'katex';
@@ -30,269 +29,252 @@ const Sources = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-14 items-center px-4">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/')} className="mr-4">
+      <header className="sticky top-0 z-50 border-b border-border/50 bg-card/50 backdrop-blur-xl">
+        <div className="container max-w-5xl flex h-16 items-center px-4">
+          <Button variant="ghost" size="sm" onClick={() => navigate('/')} className="mr-4 rounded-xl">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Dashboard
           </Button>
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-bold tracking-tight">RedesignLab</h1>
-            <span className="text-muted-foreground">|</span>
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl gradient-sage p-2">
+              <Recycle className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+            </div>
+            <h1 className="text-lg font-bold tracking-tight text-foreground">RedesignLab</h1>
+            <span className="text-muted-foreground/50">|</span>
             <span className="text-sm text-muted-foreground">Sources & Methodology</span>
           </div>
         </div>
       </header>
 
-      <main className="container max-w-4xl px-4 py-8 space-y-8">
+      <main className="container max-w-5xl px-4 py-12 space-y-10 animate-fade-in">
         {/* Methodology Overview */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="rounded-full bg-primary/10 p-2">
-              <Scale className="h-6 w-6 text-primary" />
+        <section className="space-y-6">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-primary/20 p-3">
+              <Scale className="h-7 w-7 text-primary" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground">About the Calculations & Methodology</h2>
+            <h2 className="text-3xl font-bold text-foreground">About the Calculations & Methodology</h2>
           </div>
           
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Methodology Overview</CardTitle>
-            </CardHeader>
-            <CardContent className="prose prose-sm dark:prose-invert max-w-none">
-              <p className="text-muted-foreground leading-relaxed">
-                This tool utilizes <strong>Life Cycle Assessment (LCA)</strong> principles to quantify the 
-                environmental footprint of product designs. Our calculation framework is aligned with the{' '}
-                <strong>ISO 14040:2006</strong> and <strong>ISO 14044:2006</strong> international standards, 
-                which govern the principles, requirements, and guidelines for conducting a rigorous LCA.
-              </p>
-            </CardContent>
-          </Card>
+          <div className="bento-box">
+            <h3 className="text-xl font-bold text-foreground mb-4">Methodology Overview</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              This tool utilizes <strong className="text-foreground">Life Cycle Assessment (LCA)</strong> principles to quantify the 
+              environmental footprint of product designs. Our calculation framework is aligned with the{' '}
+              <strong className="text-foreground">ISO 14040:2006</strong> and <strong className="text-foreground">ISO 14044:2006</strong> international standards, 
+              which govern the principles, requirements, and guidelines for conducting a rigorous LCA.
+            </p>
+          </div>
         </section>
 
         {/* The Calculation Formula */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="rounded-full bg-primary/10 p-2">
-              <FlaskConical className="h-6 w-6 text-primary" />
+        <section className="space-y-6">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-info/20 p-3">
+              <FlaskConical className="h-7 w-7 text-info" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground">The Calculation Formula</h2>
+            <h2 className="text-3xl font-bold text-foreground">The Calculation Formula</h2>
           </div>
 
-          <Card>
-            <CardContent className="pt-6">
-              <p className="text-muted-foreground mb-6">
-                To ensure accuracy, every component is analyzed through three distinct layers of impact:
-              </p>
+          <div className="bento-box">
+            <p className="text-muted-foreground mb-8">
+              To ensure accuracy, every component is analyzed through three distinct layers of impact:
+            </p>
 
-              {/* Main Formula */}
-              <div className="rounded-xl bg-muted/50 border border-border p-6 my-6">
-                <div className="text-center overflow-x-auto">
-                  <LaTeX 
-                    formula="I_{total} = \left( I_{material} + I_{manufacturing} + I_{finishing} \right) \times \left( 1 + W_{factor} \right)"
-                  />
+            {/* Main Formula */}
+            <div className="rounded-2xl bg-muted/30 border border-border/50 p-8 my-8">
+              <div className="text-center overflow-x-auto text-foreground">
+                <LaTeX 
+                  formula="I_{total} = \left( I_{material} + I_{manufacturing} + I_{finishing} \right) \times \left( 1 + W_{factor} \right)"
+                />
+              </div>
+            </div>
+
+            <Separator className="my-8 bg-border/50" />
+
+            {/* Breakdown of each term */}
+            <div className="grid gap-4 md:grid-cols-2">
+              {/* Material Impact */}
+              <div className="bento-box bg-impact-gwp/5 border-impact-gwp/20">
+                <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-impact-gwp" />
+                  Material Impact
+                </h4>
+                <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                  <LaTeX formula="I_{material} = W_{part} \times F_{material}" />
                 </div>
+                <p className="text-sm text-muted-foreground">
+                  Calculated by multiplying the <strong className="text-foreground">net weight</strong> of the part by the raw material's
+                  <em> cradle-to-gate</em> factor (GWP, Energy, Water, or Toxicity).
+                </p>
               </div>
 
-              <Separator className="my-6" />
-
-              {/* Breakdown of each term */}
-              <div className="space-y-6">
-                {/* Material Impact */}
-                <div className="rounded-lg border border-border p-4 bg-card">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-green-500" />
-                    Material Impact
-                  </h4>
-                  <div className="pl-4 border-l-2 border-green-500/30">
-                    <div className="bg-muted/30 rounded-lg p-3 mb-3 overflow-x-auto">
-                      <LaTeX formula="I_{material} = W_{part} \times F_{material}" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Calculated by multiplying the <strong>net weight</strong> of the part by the raw material's 
-                      <em> cradle-to-gate</em> factor (GWP, Energy, Water, or Toxicity).
-                    </p>
-                  </div>
+              {/* Manufacturing Impact */}
+              <div className="bento-box bg-impact-energy/5 border-impact-energy/20">
+                <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-impact-energy" />
+                  Manufacturing Impact
+                </h4>
+                <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                  <LaTeX formula="I_{mfg} = \sum W \times E \times C" />
                 </div>
-
-                {/* Manufacturing Impact */}
-                <div className="rounded-lg border border-border p-4 bg-card">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
-                    Manufacturing Impact
-                  </h4>
-                  <div className="pl-4 border-l-2 border-amber-500/30">
-                    <div className="bg-muted/30 rounded-lg p-3 mb-3 overflow-x-auto">
-                      <LaTeX formula="I_{manufacturing} = \sum_{i=1}^{n} \left( W_{part} \times E_{process_i} \times C_{energy} \right)" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Sum of all energy-intensive processes (e.g., Injection Molding, CNC Machining, Die Casting) 
-                      required to shape the material. Each process contributes energy consumption converted to carbon emissions.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Waste Factor */}
-                <div className="rounded-lg border border-border p-4 bg-card">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-red-500" />
-                    Waste Factor
-                  </h4>
-                  <div className="pl-4 border-l-2 border-red-500/30">
-                    <div className="bg-muted/30 rounded-lg p-3 mb-3 overflow-x-auto">
-                      <LaTeX formula="W_{factor} = \frac{\text{Material Removed}}{\text{Final Part Weight}}" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Accounts for <strong>subtractive processes</strong> (like CNC machining) where material is removed. 
-                      For example, a 50% waste factor calculates the carbon cost of <strong>1.5 kg</strong> of raw material 
-                      to produce a <strong>1 kg</strong> finished part.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Validation Delta */}
-                <div className="rounded-lg border border-border p-4 bg-card">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-500" />
-                    Validation Delta
-                  </h4>
-                  <div className="pl-4 border-l-2 border-blue-500/30">
-                    <div className="bg-muted/30 rounded-lg p-3 mb-3 overflow-x-auto">
-                      <LaTeX formula="\Delta\% = \frac{I_{legacy} - I_{redesign}}{I_{legacy}} \times 100" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      The percentage improvement (or regression) when comparing the legacy product to the proposed redesign. 
-                      Positive values indicate <strong>environmental improvement</strong>.
-                    </p>
-                  </div>
-                </div>
+                <p className="text-sm text-muted-foreground">
+                  Sum of all energy-intensive processes (e.g., Injection Molding, CNC Machining) 
+                  required to shape the material.
+                </p>
               </div>
-            </CardContent>
-          </Card>
+
+              {/* Waste Factor */}
+              <div className="bento-box bg-destructive/5 border-destructive/20">
+                <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-destructive" />
+                  Waste Factor
+                </h4>
+                <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                  <LaTeX formula="W_{factor} = \frac{Removed}{Final}" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Accounts for <strong className="text-foreground">subtractive processes</strong> where material is removed. 
+                  A 50% waste factor means 1.5 kg raw material for 1 kg finished part.
+                </p>
+              </div>
+
+              {/* Validation Delta */}
+              <div className="bento-box bg-info/5 border-info/20">
+                <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-info" />
+                  Validation Delta
+                </h4>
+                <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                  <LaTeX formula="\Delta\% = \frac{I_{legacy} - I_{new}}{I_{legacy}} \times 100" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  The percentage improvement when comparing the legacy product to the proposed redesign. 
+                  Positive values indicate <strong className="text-foreground">environmental improvement</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Data Sources */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="rounded-full bg-primary/10 p-2">
-              <Database className="h-6 w-6 text-primary" />
+        <section className="space-y-6">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-impact-toxicity/20 p-3">
+              <Database className="h-7 w-7 text-impact-toxicity" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground">Data Sources & References</h2>
+            <h2 className="text-3xl font-bold text-foreground">Data Sources & References</h2>
           </div>
 
-          <p className="text-muted-foreground">
+          <p className="text-lg text-muted-foreground">
             Our environmental indicators are synthesized from the most recognized and scientifically vetted 
             databases in the sustainability industry.
           </p>
 
           {/* Primary Material Data */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <span className="text-xl">📦</span>
-                Primary Material Data
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="rounded-lg border border-border p-4 hover:bg-muted/30 transition-colors">
-                <div className="flex items-start justify-between">
+          <div className="bento-box">
+            <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
+              <span className="text-2xl">📦</span>
+              Primary Material Data
+            </h3>
+            <div className="grid gap-4">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
                   <div>
-                    <h4 className="font-semibold text-foreground">ICE Database</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <h4 className="text-lg font-bold text-foreground">ICE Database</h4>
+                    <p className="text-sm text-muted-foreground">
                       <em>Inventory of Carbon and Energy</em>
                     </p>
                   </div>
-                  <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">v3.0</span>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">v3.0</span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Sourced from the <strong>University of Bath</strong>. This provides the industry-standard 
+                <p className="text-muted-foreground">
+                  Sourced from the <strong className="text-foreground">University of Bath</strong>. This provides the industry-standard 
                   "Embodied Carbon" and "Embodied Energy" factors for metals, plastics, and construction materials.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-border p-4 hover:bg-muted/30 transition-colors">
-                <div className="flex items-start justify-between">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
                   <div>
-                    <h4 className="font-semibold text-foreground">IDEMAT</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <h4 className="text-lg font-bold text-foreground">IDEMAT</h4>
+                    <p className="text-sm text-muted-foreground">
                       <em>Industrial Design & Engineering Material Database</em>
                     </p>
                   </div>
-                  <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">2026</span>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">2026</span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Developed by <strong>Delft University of Technology</strong>. Used for specialized industrial materials, 
+                <p className="text-muted-foreground">
+                  Developed by <strong className="text-foreground">Delft University of Technology</strong>. Used for specialized industrial materials, 
                   human toxicity (CTUh), and water consumption indicators.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-border p-4 hover:bg-muted/30 transition-colors">
-                <div className="flex items-start justify-between">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
                   <div>
-                    <h4 className="font-semibold text-foreground">Ecoinvent</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <h4 className="text-lg font-bold text-foreground">Ecoinvent</h4>
+                    <p className="text-sm text-muted-foreground">
                       <em>Global Life Cycle Inventory Database</em>
                     </p>
                   </div>
-                  <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">v3.10</span>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">v3.10</span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2">
+                <p className="text-muted-foreground">
                   A global leader in life cycle inventory data. Used to verify Global Warming Potential (GWP) 
                   and energy demand for complex polymers and electronics.
                 </p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           {/* Manufacturing Process Data */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <span className="text-xl">⚙️</span>
-                Manufacturing Process Data
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="rounded-lg border border-border p-4 hover:bg-muted/30 transition-colors">
-                <h4 className="font-semibold text-foreground">CES Selector (Granta Design)</h4>
-                <p className="text-sm text-muted-foreground mt-2">
+          <div className="bento-box">
+            <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
+              <span className="text-2xl">⚙️</span>
+              Manufacturing Process Data
+            </h3>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <h4 className="text-lg font-bold text-foreground mb-2">CES Selector (Granta Design)</h4>
+                <p className="text-muted-foreground">
                   Provides the energy-intensity ranges for industrial shaping and finishing processes.
                 </p>
               </div>
 
-              <div className="rounded-lg border border-border p-4 hover:bg-muted/30 transition-colors">
-                <h4 className="font-semibold text-foreground">USEtox® Model</h4>
-                <p className="text-sm text-muted-foreground mt-2">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <h4 className="text-lg font-bold text-foreground mb-2">USEtox® Model</h4>
+                <p className="text-muted-foreground">
                   The scientific basis for our Human Toxicity calculations, representing the global standard 
                   for characterization of toxic impacts.
                 </p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </section>
 
         {/* Disclaimer */}
-        <Card className="border-amber-500/50 bg-amber-500/5">
-          <CardContent className="pt-6">
-            <div className="flex gap-4">
-              <AlertTriangle className="h-6 w-6 text-amber-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-semibold text-foreground mb-2">Disclaimer</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  This tool is intended for <strong>comparative design validation</strong> and "What-If" scenario modeling. 
-                  While we utilize industry-standard factors, results should be used to identify environmental "hotspots" 
-                  rather than as a final certified <strong>Environmental Product Declaration (EPD)</strong>.
-                </p>
-              </div>
+        <div className="bento-box border-warning/30 bg-warning/5">
+          <div className="flex gap-4">
+            <div className="rounded-xl bg-warning/20 p-3 h-fit">
+              <AlertTriangle className="h-6 w-6 text-warning" />
             </div>
-          </CardContent>
-        </Card>
+            <div>
+              <h4 className="text-lg font-bold text-foreground mb-2">Disclaimer</h4>
+              <p className="text-muted-foreground leading-relaxed">
+                This tool is intended for <strong className="text-foreground">comparative design validation</strong> and "What-If" scenario modeling. 
+                While we utilize industry-standard factors, results should be used to identify environmental "hotspots" 
+                rather than as a final certified <strong className="text-foreground">Environmental Product Declaration (EPD)</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
 
         {/* Footer */}
-        <div className="text-center text-sm text-muted-foreground pt-4">
+        <div className="text-center text-muted-foreground pt-4">
           <p>
             Questions about our methodology?{' '}
-            <a href="#" className="text-primary hover:underline inline-flex items-center gap-1">
+            <a href="#" className="text-primary hover:underline inline-flex items-center gap-1 font-medium">
               Contact our team <ExternalLink className="h-3 w-3" />
             </a>
           </p>

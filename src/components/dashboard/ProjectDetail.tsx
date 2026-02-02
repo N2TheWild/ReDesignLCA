@@ -88,7 +88,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
   if (projectLoading) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
+      <div className="bento-box text-center py-12 text-muted-foreground animate-pulse">
         Loading project...
       </div>
     );
@@ -96,9 +96,9 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
   if (!project) {
     return (
-      <div className="text-center py-12">
+      <div className="bento-box text-center py-12">
         <p className="text-muted-foreground">Project not found</p>
-        <Button variant="outline" onClick={onBack} className="mt-4">
+        <Button variant="outline" onClick={onBack} className="mt-4 rounded-xl">
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Dashboard
         </Button>
@@ -107,14 +107,14 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       {/* Header */}
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={onBack}>
+        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl">
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div>
-          <h1 className="text-xl font-semibold text-foreground">{project.name}</h1>
+          <h1 className="text-2xl font-bold text-foreground">{project.name}</h1>
           {project.description && (
             <p className="text-sm text-muted-foreground">{project.description}</p>
           )}
@@ -123,18 +123,18 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
       {/* Tabs */}
       <Tabs defaultValue="legacy" className="w-full">
-        <TabsList className="grid w-full max-w-lg grid-cols-3">
-          <TabsTrigger value="legacy" className="flex items-center gap-2">
+        <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
+          <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
             <FileText className="h-4 w-4" />
             Legacy Product
           </TabsTrigger>
-          <TabsTrigger value="proposed" className="flex items-center gap-2">
+          <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
             <Lightbulb className="h-4 w-4" />
             Proposed Redesign
           </TabsTrigger>
           <TabsTrigger 
             value="validation" 
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
             disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
           >
             <ClipboardCheck className="h-4 w-4" />
@@ -143,13 +143,13 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         </TabsList>
 
         <TabsContent value="legacy" className="mt-6">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">
+                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
                   Legacy Product BOM
                 </h2>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   Current material composition and environmental impact
                 </p>
               </div>
@@ -160,12 +160,13 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                       variant="outline" 
                       size="sm"
                       disabled={cloneMaterials.isPending}
+                      className="rounded-xl"
                     >
                       <Copy className="h-4 w-4 mr-2" />
                       Clone to Redesign
                     </Button>
                   </AlertDialogTrigger>
-                  <AlertDialogContent>
+                  <AlertDialogContent className="rounded-3xl">
                     <AlertDialogHeader>
                       <AlertDialogTitle>Clone to Proposed Redesign?</AlertDialogTitle>
                       <AlertDialogDescription>
@@ -179,8 +180,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={handleCloneToRedesign}>
+                      <AlertDialogCancel className="rounded-xl">Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={handleCloneToRedesign} className="rounded-xl">
                         {cloneMaterials.isPending ? 'Cloning...' : 'Clone Materials'}
                       </AlertDialogAction>
                     </AlertDialogFooter>
@@ -195,7 +196,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               isLoading={legacyLoading}
             />
             
-            <div className="mt-6 pt-6 border-t border-border">
+            <div className="mt-6 pt-6 border-t border-border/50">
               <DesignImageUploader
                 projectId={projectId}
                 tabType="legacy"
@@ -210,13 +211,13 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         </TabsContent>
 
         <TabsContent value="proposed" className="mt-6">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">
+                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
                   Proposed Redesign BOM
                 </h2>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   New material choices and projected improvements
                 </p>
               </div>
@@ -228,7 +229,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               isLoading={proposedLoading}
             />
             
-            <div className="mt-6 pt-6 border-t border-border">
+            <div className="mt-6 pt-6 border-t border-border/50">
               <DesignImageUploader
                 projectId={projectId}
                 tabType="proposed"

@@ -13,11 +13,11 @@ const Dashboard = () => {
 
   if (selectedProjectId) {
     return (
-      <div className="min-h-screen gradient-industrial">
-        <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-          <div className="container max-w-6xl mx-auto px-4 py-4">
+      <div className="min-h-screen bg-background">
+        <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
+          <div className="container max-w-7xl mx-auto px-4 py-4">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg gradient-sage p-2">
+              <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
               <h1 className="text-xl font-bold text-foreground tracking-tight">RedesignLab</h1>
@@ -25,7 +25,7 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <main className="container max-w-6xl mx-auto px-4 py-8">
+        <main className="container max-w-7xl mx-auto px-4 py-8">
           <ProjectDetail
             projectId={selectedProjectId}
             onBack={() => setSelectedProjectId(null)}
@@ -36,13 +36,13 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen gradient-industrial">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="container max-w-6xl mx-auto px-4 py-4">
+      <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
+        <div className="container max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg gradient-sage p-2">
+              <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
               <h1 className="text-xl font-bold text-foreground tracking-tight">RedesignLab</h1>
@@ -53,67 +53,72 @@ const Dashboard = () => {
       </header>
 
       {/* Main Content */}
-      <main className="container max-w-6xl mx-auto px-4 py-8">
-        <h2 className="text-3xl font-bold text-foreground tracking-tight mb-2">RedesignLab</h2>
-        <p className="text-muted-foreground mb-8">Validate the environmental impact of your product redesigns</p>
+      <main className="container max-w-7xl mx-auto px-4 py-12">
+        {/* Hero Section */}
+        <div className="mb-12 animate-fade-in">
+          <h2 className="hero-number text-gradient-sage mb-4">RedesignLab</h2>
+          <p className="text-xl text-muted-foreground max-w-xl">
+            Validate the environmental impact of your product redesigns with LCA-based analysis
+          </p>
+        </div>
         
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-8">
           <LayoutDashboard className="h-5 w-5 text-muted-foreground" />
           <h3 className="text-lg font-semibold text-foreground">Your Projects</h3>
         </div>
 
         {isLoading ? (
-          <div className="text-center py-12 text-muted-foreground">
+          <div className="bento-box text-center py-12 text-muted-foreground animate-pulse">
             Loading projects...
           </div>
         ) : projects.length === 0 ? (
-          <div className="animate-fade-in">
-            {/* Welcome Card */}
-            <div className="rounded-2xl border-2 border-primary/50 bg-card p-8 md:p-10 shadow-sm">
+          <div className="animate-fade-in-up">
+            {/* Welcome Card - Bento Layout */}
+            <div className="bento-box-lg glow-sage">
               {/* Header */}
-              <div className="text-center mb-10">
-                <div className="inline-flex items-center justify-center rounded-full bg-primary/10 p-3 mb-4">
-                  <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
+              <div className="text-center mb-12">
+                <div className="inline-flex items-center justify-center rounded-2xl bg-primary/20 p-4 mb-6">
+                  <Recycle className="h-10 w-10 text-primary" strokeWidth={1.5} />
                 </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight mb-2">
+                <h3 className="hero-number text-foreground mb-4">
                   Validate Your Design's Impact.
                 </h3>
-                <p className="text-muted-foreground max-w-lg mx-auto">
+                <p className="text-lg text-muted-foreground max-w-lg mx-auto">
                   Transform your sustainable design decisions into data-backed validation reports.
                 </p>
               </div>
 
-              {/* 3-Column Layout */}
-              <div className="grid gap-6 md:grid-cols-3 mb-10">
-                {/* Column 1: Why */}
-                <div className="rounded-xl border border-border bg-muted/30 p-6 text-center md:text-left">
-                  <div className="inline-flex items-center justify-center rounded-lg bg-primary/10 p-2 mb-4">
-                    <Target className="h-5 w-5 text-primary" />
+              {/* 3-Column Bento Grid */}
+              <div className="grid gap-4 md:grid-cols-3 mb-12">
+                {/* Column 1: Why - Large */}
+                <div className="bento-box bg-impact-gwp/5 border-impact-gwp/20">
+                  <div className="inline-flex items-center justify-center rounded-xl bg-impact-gwp/20 p-3 mb-4">
+                    <Target className="h-6 w-6 text-impact-gwp" />
                   </div>
-                  <h4 className="font-semibold text-foreground mb-2">Data-Driven Design.</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <h4 className="text-2xl font-bold text-foreground mb-3">Data-Driven Design.</h4>
+                  <p className="text-muted-foreground leading-relaxed">
                     Stop guessing. Use vetted LCA data to justify your material choices to stakeholders and clients.
                   </p>
                 </div>
 
                 {/* Column 2: How */}
-                <div className="rounded-xl border border-border bg-muted/30 p-6 text-center md:text-left">
-                  <div className="inline-flex items-center justify-center rounded-lg bg-primary/10 p-2 mb-4">
-                    <RefreshCw className="h-5 w-5 text-primary" />
+                <div className="bento-box bg-info/5 border-info/20">
+                  <div className="inline-flex items-center justify-center rounded-xl bg-info/20 p-3 mb-4">
+                    <RefreshCw className="h-6 w-6 text-info" />
                   </div>
-                  <h4 className="font-semibold text-foreground mb-2">The Validation Loop.</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <h4 className="text-2xl font-bold text-foreground mb-3">The Validation Loop.</h4>
+                  <p className="text-muted-foreground leading-relaxed">
                     Establish a legacy baseline, iterate your design in the lab, and generate a side-by-side comparison report.
                   </p>
                 </div>
 
                 {/* Column 3: What */}
-                <div className="rounded-xl border border-border bg-muted/30 p-6 text-center md:text-left">
-                  <div className="inline-flex items-center justify-center rounded-lg bg-primary/10 p-2 mb-4">
-                    <Database className="h-5 w-5 text-primary" />
+                <div className="bento-box bg-impact-toxicity/5 border-impact-toxicity/20">
+                  <div className="inline-flex items-center justify-center rounded-xl bg-impact-toxicity/20 p-3 mb-4">
+                    <Database className="h-6 w-6 text-impact-toxicity" />
                   </div>
-                  <h4 className="font-semibold text-foreground mb-2">Vetted Sources.</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <h4 className="text-2xl font-bold text-foreground mb-3">Vetted Sources.</h4>
+                  <p className="text-muted-foreground leading-relaxed">
                     Calculations are powered by ICE, IDEMAT, and Ecoinvent data, adhering to ISO 14040/44 standards.
                   </p>
                 </div>
@@ -123,8 +128,8 @@ const Dashboard = () => {
               <div className="text-center">
                 <CreateProjectDialog 
                   trigger={
-                    <Button size="lg" className="px-8 py-6 text-base font-semibold">
-                      <Plus className="h-5 w-5 mr-2" />
+                    <Button size="lg" className="px-10 py-7 text-lg font-semibold rounded-2xl gradient-sage text-primary-foreground hover:opacity-90 transition-opacity">
+                      <Plus className="h-6 w-6 mr-3" />
                       Create Your First Validation Project
                     </Button>
                   }
@@ -133,21 +138,26 @@ const Dashboard = () => {
             </div>
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={setSelectedProjectId}
-              />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, index) => (
+              <div 
+                key={project.id} 
+                className="animate-fade-in-up"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <ProjectCard
+                  project={project}
+                  onSelect={setSelectedProjectId}
+                />
+              </div>
             ))}
           </div>
         )}
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-card/50 mt-auto">
-        <div className="container max-w-6xl mx-auto px-4 py-6">
+      <footer className="border-t border-border/50 bg-card/30 mt-auto">
+        <div className="container max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-center gap-6">
             <Link 
               to="/sources" 
