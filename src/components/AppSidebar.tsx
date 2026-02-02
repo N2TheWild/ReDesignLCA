@@ -1,0 +1,106 @@
+import { Link, useLocation } from 'react-router-dom';
+import { Recycle, LayoutDashboard, Calculator, BookOpen, CreditCard, LogOut } from 'lucide-react';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarSeparator,
+} from '@/components/ui/sidebar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
+import { useUserStore } from '@/stores/userStore';
+
+const navItems = [
+  { title: 'Dashboard', url: '/', icon: LayoutDashboard },
+  { title: 'Calculator', url: '/calculator', icon: Calculator },
+  { title: 'Sources', url: '/sources', icon: BookOpen },
+  { title: 'Pricing', url: '/pricing', icon: CreditCard },
+];
+
+export function AppSidebar() {
+  const location = useLocation();
+  const { user, signOut } = useAuth();
+  const isPremium = useUserStore((state) => state.isPremium());
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
+
+  return (
+    <Sidebar className="border-r border-sidebar-border">
+      {/* Header with Logo */}
+      <SidebarHeader className="p-4">
+        <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <div className="rounded-2xl gradient-sage p-2.5">
+            <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
+          </div>
+          <span className="text-lg font-bold text-sidebar-foreground tracking-tight">ReDesign LCA</span>
+        </Link>
+      </SidebarHeader>
+
+      <SidebarSeparator />
+
+      {/* Navigation */}
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.url;
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild isActive={isActive}>
+                      <Link to={item.url} className="flex items-center gap-3">
+                        <item.icon className="h-4 w-4" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      {/* Footer with User Info & Sign Out */}
+      <SidebarFooter className="p-4">
+        <SidebarSeparator className="mb-4" />
+        
+        {/* User Info */}
+        {user && (
+          <div className="mb-4 px-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-sm text-sidebar-foreground truncate max-w-[140px]">
+                {user.email}
+              </span>
+              {isPremium && (
+                <Badge className="bg-[hsl(350,50%,60%)] text-white border-0 text-[10px] px-1.5 py-0 font-bold uppercase tracking-wide">
+                  PRO
+                </Badge>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Sign Out Button */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={handleSignOut}
+          className="w-full justify-start text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent"
+        >
+          <LogOut className="h-4 w-4 mr-2" />
+          Sign Out
+        </Button>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
