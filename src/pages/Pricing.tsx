@@ -1,20 +1,24 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Recycle, Check, Sparkles, Zap, Crown } from 'lucide-react';
+import { Recycle, Check, Sparkles, Zap, Crown, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { useUserStore, SubscriptionPlan } from '@/stores/userStore';
+import { useCheckout } from '@/hooks/useCheckout';
 import { toast } from 'sonner';
 
 const Pricing = () => {
   const [isAnnual, setIsAnnual] = useState(false);
-  const { subscriptionPlan, setSubscriptionPlan } = useUserStore();
+  const { subscriptionPlan } = useUserStore();
+  const { initiateCheckout, isLoading } = useCheckout();
 
-  const handleSelectPlan = (plan: SubscriptionPlan) => {
-    setSubscriptionPlan(plan);
-    const planNames = { free: 'Free', monthly: 'Monthly', annual: 'Annual' };
-    toast.success(`Switched to ${planNames[plan]} plan`);
+  const handleSelectPlan = async (plan: SubscriptionPlan) => {
+    if (plan === 'free') {
+      toast.info('You are already on the Free plan');
+      return;
+    }
+    await initiateCheckout(plan);
   };
 
   const plans = [
@@ -176,9 +180,12 @@ const Pricing = () => {
                     plan.popular ? 'gradient-sage text-primary-foreground' : ''
                   }`}
                   variant={plan.variant}
-                  disabled={isCurrentPlan}
+                  disabled={isCurrentPlan || (isLoading && plan.id !== 'free')}
                   onClick={() => handleSelectPlan(plan.id)}
                 >
+                  {isLoading && plan.id !== 'free' ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : null}
                   {plan.cta}
                 </Button>
               </div>

@@ -11,11 +11,11 @@ const supabaseAdmin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
 );
 
-// Map Stripe Price IDs to subscription plans
-const PRICE_TO_PLAN: Record<string, string> = {
-  // Add your actual Stripe Price IDs here
-  // "price_xxxxx": "monthly",
-  // "price_yyyyy": "annual",
+// Map Stripe Product IDs to subscription plans
+// The user provided partial price IDs - we'll match by product ID instead
+const PRODUCT_TO_PLAN: Record<string, string> = {
+  "prod_TuKgY9PWUwrqQR": "monthly",
+  "prod_TuKf419ov1gN2d": "annual",
 };
 
 serve(async (req) => {
@@ -52,10 +52,17 @@ serve(async (req) => {
         return new Response("No user ID", { status: 400 });
       }
 
-      // Determine subscription plan from price ID
+      // Determine subscription plan from product ID
       let subscriptionPlan = "monthly"; // default
-      if (priceId && PRICE_TO_PLAN[priceId]) {
-        subscriptionPlan = PRICE_TO_PLAN[priceId];
+      
+      // Get line items to find the product
+      const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
+      if (lineItems.data.length > 0) {
+        const productId = lineItems.data[0].price?.product as string;
+        if (productId && PRODUCT_TO_PLAN[productId]) {
+          subscriptionPlan = PRODUCT_TO_PLAN[productId];
+        }
+        console.log(`Product ID: ${productId}, Plan: ${subscriptionPlan}`);
       }
 
       // Calculate subscription end date (1 month or 1 year from now)

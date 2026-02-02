@@ -1,5 +1,4 @@
-import { useNavigate } from 'react-router-dom';
-import { Crown, Sparkles } from 'lucide-react';
+import { Crown, Sparkles, Loader2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -8,7 +7,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useUserStore } from '@/stores/userStore';
+import { useCheckout } from '@/hooks/useCheckout';
 
 interface PremiumUpgradeModalProps {
   open: boolean;
@@ -16,17 +15,14 @@ interface PremiumUpgradeModalProps {
 }
 
 export const PremiumUpgradeModal = ({ open, onOpenChange }: PremiumUpgradeModalProps) => {
-  const navigate = useNavigate();
-  const setSubscriptionPlan = useUserStore((state) => state.setSubscriptionPlan);
+  const { initiateCheckout, isLoading } = useCheckout();
 
-  const handleSelectMonthly = () => {
-    setSubscriptionPlan('monthly');
-    onOpenChange(false);
+  const handleSelectMonthly = async () => {
+    await initiateCheckout('monthly');
   };
 
-  const handleSelectAnnual = () => {
-    setSubscriptionPlan('annual');
-    onOpenChange(false);
+  const handleSelectAnnual = async () => {
+    await initiateCheckout('annual');
   };
 
   return (
@@ -75,15 +71,22 @@ export const PremiumUpgradeModal = ({ open, onOpenChange }: PremiumUpgradeModalP
           <Button 
             className="w-full gradient-sage text-primary-foreground py-6 text-base font-semibold rounded-2xl"
             onClick={handleSelectAnnual}
+            disabled={isLoading}
           >
-            <Sparkles className="h-5 w-5 mr-2" />
+            {isLoading ? (
+              <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+            ) : (
+              <Sparkles className="h-5 w-5 mr-2" />
+            )}
             Save with Annual ($160)
           </Button>
           <Button 
             variant="outline"
             className="w-full py-6 text-base rounded-2xl"
             onClick={handleSelectMonthly}
+            disabled={isLoading}
           >
+            {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
             Upgrade Monthly ($20)
           </Button>
         </div>
