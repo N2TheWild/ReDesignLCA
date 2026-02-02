@@ -1,8 +1,9 @@
-import { ArrowLeft, FileText, Lightbulb, Copy } from 'lucide-react';
+import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProject, useProjectMaterials, useCloneMaterialsToProposed } from '@/hooks/useProjects';
 import { MaterialBOMTable } from './MaterialBOMTable';
+import { ValidationReport } from './ValidationReport';
 import { getMaterialById } from '@/data/materials';
 import { toast } from 'sonner';
 import {
@@ -102,7 +103,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
       {/* Tabs */}
       <Tabs defaultValue="legacy" className="w-full">
-        <TabsList className="grid w-full max-w-md grid-cols-2">
+        <TabsList className="grid w-full max-w-lg grid-cols-3">
           <TabsTrigger value="legacy" className="flex items-center gap-2">
             <FileText className="h-4 w-4" />
             Legacy Product
@@ -110,6 +111,14 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
           <TabsTrigger value="proposed" className="flex items-center gap-2">
             <Lightbulb className="h-4 w-4" />
             Proposed Redesign
+          </TabsTrigger>
+          <TabsTrigger 
+            value="validation" 
+            className="flex items-center gap-2"
+            disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            Validation Report
           </TabsTrigger>
         </TabsList>
 
@@ -188,46 +197,14 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             />
           </div>
         </TabsContent>
+
+        <TabsContent value="validation" className="mt-6">
+          <ValidationReport
+            legacyTotals={legacyTotals}
+            proposedTotals={proposedTotals}
+          />
+        </TabsContent>
       </Tabs>
-
-      {/* Comparison Summary */}
-      {legacyMaterials.length > 0 && proposedMaterials.length > 0 && (
-        <div className="rounded-xl border border-border bg-card p-6">
-          <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-4">
-            Impact Comparison Summary
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: 'GWP', unit: 'kg CO₂e', legacy: legacyTotals.gwp, proposed: proposedTotals.gwp },
-              { label: 'Energy', unit: 'MJ', legacy: legacyTotals.energy, proposed: proposedTotals.energy },
-              { label: 'Water', unit: 'L', legacy: legacyTotals.water, proposed: proposedTotals.water },
-              { label: 'Toxicity', unit: 'CTUh', legacy: legacyTotals.toxicity, proposed: proposedTotals.toxicity },
-            ].map((metric) => {
-              const savings = calculateSavings(metric.legacy, metric.proposed);
-              const isImprovement = savings > 0;
-
-              return (
-                <div
-                  key={metric.label}
-                  className="rounded-lg border border-border bg-muted/20 p-4"
-                >
-                  <p className="text-xs font-medium text-muted-foreground uppercase">
-                    {metric.label}
-                  </p>
-                  <p className={`text-2xl font-bold mt-1 ${
-                    isImprovement ? 'text-primary' : savings < 0 ? 'text-destructive' : 'text-foreground'
-                  }`}>
-                    {isImprovement ? '↓' : savings < 0 ? '↑' : ''} {Math.abs(savings).toFixed(1)}%
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {metric.legacy.toFixed(2)} → {metric.proposed.toFixed(2)} {metric.unit}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 };
