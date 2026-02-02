@@ -1,15 +1,23 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Recycle, LayoutDashboard, BookOpen, Target, RefreshCw, Database, Plus } from 'lucide-react';
+import { Recycle, LayoutDashboard, BookOpen, Target, RefreshCw, Database, Plus, LogOut, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProjects } from '@/hooks/useProjects';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';
 import { ProjectDetail } from '@/components/dashboard/ProjectDetail';
+import { useAuth } from '@/contexts/AuthContext';
+import { useUserStore } from '@/stores/userStore';
 
 const Dashboard = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const { data: projects = [], isLoading } = useProjects();
+  const { user, signOut } = useAuth();
+  const subscriptionPlan = useUserStore((state) => state.subscriptionPlan);
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   if (selectedProjectId) {
     return (
@@ -43,12 +51,35 @@ const Dashboard = () => {
       {/* Header */}
       <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
         <div className="container max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
               <h1 className="text-xl font-bold text-foreground tracking-tight">ReDesign LCA</h1>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              {subscriptionPlan !== 'free' && (
+                <span className="text-xs px-2 py-1 rounded-full bg-primary/20 text-primary font-medium">
+                  {subscriptionPlan === 'annual' ? 'Annual' : 'Monthly'}
+                </span>
+              )}
+              <Link to="/pricing">
+                <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+                  <CreditCard className="h-4 w-4 mr-2" />
+                  Pricing
+                </Button>
+              </Link>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={handleSignOut}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                Sign Out
+              </Button>
             </div>
           </div>
         </div>
