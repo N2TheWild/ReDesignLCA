@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Crown, Sparkles, Check, Zap } from 'lucide-react';
+import { Crown, Sparkles } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -8,121 +8,91 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { useUserStore } from '@/stores/userStore';
 
 interface PremiumUpgradeModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-const monthlyFeatures = [
-  'Unlimited projects',
-  'PDF export reports',
-  'Full manufacturing data',
-];
-
-const annualFeatures = [
-  'Everything in Monthly',
-  'Early Access features',
-  'Save $80/year',
-];
-
 export const PremiumUpgradeModal = ({ open, onOpenChange }: PremiumUpgradeModalProps) => {
   const navigate = useNavigate();
+  const setSubscriptionPlan = useUserStore((state) => state.setSubscriptionPlan);
 
-  const handleUpgrade = () => {
+  const handleSelectMonthly = () => {
+    setSubscriptionPlan('monthly');
     onOpenChange(false);
-    navigate('/pricing');
+  };
+
+  const handleSelectAnnual = () => {
+    setSubscriptionPlan('annual');
+    onOpenChange(false);
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] rounded-3xl p-8">
-        <DialogHeader className="text-center mb-6">
-          <DialogTitle className="text-2xl font-bold">Upgrade to Pro</DialogTitle>
-          <DialogDescription className="text-base">
-            You've reached the free project limit. Choose a plan to continue.
+      <DialogContent className="sm:max-w-[480px] rounded-3xl p-8">
+        <DialogHeader className="text-center">
+          <div className="mx-auto mb-6 rounded-2xl bg-primary/20 p-5">
+            <Crown className="h-12 w-12 text-primary" strokeWidth={1.5} />
+          </div>
+          <DialogTitle className="text-3xl font-bold mb-3">Project Limit Reached</DialogTitle>
+          <DialogDescription className="text-lg text-muted-foreground leading-relaxed">
+            You've validated your first product! Upgrade to Pro to unlock unlimited redesigns and client reports.
           </DialogDescription>
         </DialogHeader>
         
-        {/* Two-Card Bento Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Monthly Card */}
-          <div className="bento-box bg-card/50 hover:bg-card/80 transition-colors cursor-pointer group">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="rounded-xl bg-muted/50 p-2">
-                <Zap className="h-5 w-5 text-muted-foreground" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground">Pro Monthly</h3>
-            </div>
-            
-            <div className="mb-6">
-              <span className="hero-number-xl text-foreground">$20</span>
-              <span className="text-muted-foreground ml-2">per month</span>
-            </div>
-
-            <ul className="space-y-2 mb-6">
-              {monthlyFeatures.map((feature) => (
-                <li key={feature} className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <Button 
-              variant="outline" 
-              className="w-full rounded-xl"
-              onClick={handleUpgrade}
-            >
-              Select Monthly
-            </Button>
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-2 gap-4 mt-8">
+          {/* Monthly Option */}
+          <div 
+            className="bento-box text-center cursor-pointer hover:border-muted-foreground/50 transition-colors"
+            onClick={handleSelectMonthly}
+          >
+            <p className="text-sm text-muted-foreground mb-2">Monthly</p>
+            <p className="hero-number text-foreground">$20</p>
+            <p className="text-xs text-muted-foreground mt-1">per month</p>
           </div>
 
-          {/* Annual Card */}
-          <div className="bento-box bg-card/50 hover:bg-card/80 transition-colors cursor-pointer group relative glow-sage border-primary/30">
-            {/* Best Value Badge */}
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-              <span className="gradient-sage text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg">
-                Best Value
+          {/* Annual Option */}
+          <div 
+            className="bento-box text-center cursor-pointer glow-sage border-primary/30 relative"
+            onClick={handleSelectAnnual}
+          >
+            <div className="absolute -top-2.5 left-1/2 -translate-x-1/2">
+              <span className="gradient-sage text-primary-foreground text-[10px] font-semibold px-2.5 py-1 rounded-full">
+                Save $80
               </span>
             </div>
-
-            <div className="flex items-center gap-2 mb-4 mt-2">
-              <div className="rounded-xl bg-primary/20 p-2">
-                <Crown className="h-5 w-5 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground">Pro Annual</h3>
-            </div>
-            
-            <div className="mb-6">
-              <span className="hero-number-xl text-gradient-sage">$160</span>
-              <span className="text-muted-foreground ml-2">per year</span>
-            </div>
-
-            <ul className="space-y-2 mb-6">
-              {annualFeatures.map((feature) => (
-                <li key={feature} className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span className="text-foreground">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <Button 
-              className="w-full rounded-xl gradient-sage text-primary-foreground"
-              onClick={handleUpgrade}
-            >
-              <Sparkles className="h-4 w-4 mr-2" />
-              Select Annual
-            </Button>
+            <p className="text-sm text-muted-foreground mb-2 mt-1">Annual</p>
+            <p className="hero-number text-gradient-sage">$160</p>
+            <p className="text-xs text-muted-foreground mt-1">per year</p>
           </div>
         </div>
 
+        {/* Action Buttons */}
+        <div className="flex flex-col gap-3 mt-6">
+          <Button 
+            className="w-full gradient-sage text-primary-foreground py-6 text-base font-semibold rounded-2xl"
+            onClick={handleSelectAnnual}
+          >
+            <Sparkles className="h-5 w-5 mr-2" />
+            Save with Annual ($160)
+          </Button>
+          <Button 
+            variant="outline"
+            className="w-full py-6 text-base rounded-2xl"
+            onClick={handleSelectMonthly}
+          >
+            Upgrade Monthly ($20)
+          </Button>
+        </div>
+
         {/* Maybe Later */}
-        <div className="text-center mt-6">
+        <div className="text-center mt-4">
           <Button 
             variant="ghost" 
-            className="text-muted-foreground"
+            className="text-muted-foreground text-sm"
             onClick={() => onOpenChange(false)}
           >
             Maybe later
