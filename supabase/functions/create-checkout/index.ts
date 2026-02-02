@@ -9,8 +9,8 @@ const corsHeaders = {
 
 // Price IDs from Stripe
 const PRICES = {
-  monthly: "price_1P", // prod_TuKgY9PWUwrqQR - Replace with full price ID
-  annual: "price_1P",  // prod_TuKf419ov1gN2d - Replace with full price ID
+  monthly: "price_1SwW0D703DIey8Yfp0SCDAiQ",
+  annual: "price_1SwW1D703DIey8Yfvg5b8sF2",
 };
 
 const logStep = (step: string, details?: Record<string, unknown>) => {
