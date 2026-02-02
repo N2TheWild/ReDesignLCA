@@ -20,7 +20,7 @@ const Dashboard = () => {
               <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
-              <h1 className="text-xl font-bold text-foreground tracking-tight">RedesignLab</h1>
+              <h1 className="text-xl font-bold text-foreground tracking-tight">ReDesign LCA</h1>
             </div>
           </div>
         </header>
@@ -45,7 +45,7 @@ const Dashboard = () => {
               <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
-              <h1 className="text-xl font-bold text-foreground tracking-tight">RedesignLab</h1>
+              <h1 className="text-xl font-bold text-foreground tracking-tight">ReDesign LCA</h1>
             </div>
             <CreateProjectDialog />
           </div>
@@ -56,7 +56,7 @@ const Dashboard = () => {
       <main className="container max-w-7xl mx-auto px-4 py-12">
         {/* Hero Section */}
         <div className="mb-12 animate-fade-in">
-          <h2 className="hero-number text-gradient-sage mb-4">RedesignLab</h2>
+          <h2 className="hero-number text-gradient-sage mb-4">ReDesign LCA</h2>
           <p className="text-xl text-muted-foreground max-w-xl">
             Validate the environmental impact of your product redesigns with LCA-based analysis
           </p>
