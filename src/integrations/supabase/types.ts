@@ -100,6 +100,7 @@ export type Database = {
           name: string
           proposed_image_url: string | null
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           created_at?: string
@@ -109,6 +110,7 @@ export type Database = {
           name: string
           proposed_image_url?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           created_at?: string
@@ -118,6 +120,7 @@ export type Database = {
           name?: string
           proposed_image_url?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -126,7 +129,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      user_owns_project: { Args: { project_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
