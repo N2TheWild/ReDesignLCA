@@ -1,14 +1,23 @@
 import { Material, getMaterialById } from '@/data/materials';
 import { ArrowRight, Lightbulb, TrendingDown } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 interface ComparisonPanelProps {
   selectedMaterial: Material;
   weight: number;
 }
 
+const formatValue = (value: number): string => {
+  if (value >= 1000000) {
+    return value.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+  }
+  if (value >= 1000) {
+    return value.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+  return value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+};
+
 export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelProps) {
-  if (!selectedMaterial.alternative || selectedMaterial.category !== 'high-impact') {
+  if (!selectedMaterial.alternative || selectedMaterial.impactLevel !== 'high-impact') {
     return null;
   }
 
@@ -17,7 +26,11 @@ export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelPro
 
   const currentGWP = selectedMaterial.gwp * weight;
   const alternativeGWP = alternative.gwp * weight;
-  const savings = ((currentGWP - alternativeGWP) / currentGWP) * 100;
+  
+  // Handle carbon negative alternatives
+  const gwpSavings = alternativeGWP < 0 
+    ? 100 + Math.abs(alternativeGWP / currentGWP) * 100
+    : ((currentGWP - alternativeGWP) / currentGWP) * 100;
 
   const currentEnergy = selectedMaterial.energy * weight;
   const alternativeEnergy = alternative.energy * weight;
@@ -40,12 +53,12 @@ export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelPro
       <div className="flex items-center gap-4 mb-6">
         <div className="flex-1 rounded-lg bg-destructive/10 p-4 text-center">
           <p className="text-xs text-muted-foreground mb-1">Current</p>
-          <p className="font-semibold text-destructive">{selectedMaterial.name}</p>
+          <p className="font-semibold text-destructive text-sm">{selectedMaterial.name}</p>
         </div>
         <ArrowRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
         <div className="flex-1 rounded-lg bg-success/10 p-4 text-center">
           <p className="text-xs text-muted-foreground mb-1">Alternative</p>
-          <p className="font-semibold text-success">{alternative.name}</p>
+          <p className="font-semibold text-success text-sm">{alternative.name}</p>
         </div>
       </div>
 
@@ -55,9 +68,9 @@ export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelPro
             <TrendingDown className="h-4 w-4 text-success" />
             <span className="text-xs font-medium text-muted-foreground">GHG Reduction</span>
           </div>
-          <p className="text-2xl font-bold text-success">{savings.toFixed(0)}%</p>
+          <p className="text-2xl font-bold text-success">{gwpSavings.toFixed(0)}%</p>
           <p className="text-xs text-muted-foreground mt-1">
-            {(currentGWP - alternativeGWP).toFixed(2)} kg CO₂e saved
+            {formatValue(currentGWP - alternativeGWP)} kg CO₂e saved
           </p>
         </div>
         <div className="rounded-lg bg-card p-4 shadow-sm">
@@ -67,7 +80,7 @@ export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelPro
           </div>
           <p className="text-2xl font-bold text-success">{energySavings.toFixed(0)}%</p>
           <p className="text-xs text-muted-foreground mt-1">
-            {(currentEnergy - alternativeEnergy).toFixed(1)} MJ saved
+            {formatValue(currentEnergy - alternativeEnergy)} MJ saved
           </p>
         </div>
       </div>
