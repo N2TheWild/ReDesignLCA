@@ -1,5 +1,5 @@
 import { formatDistanceToNow } from 'date-fns';
-import { Folder, ChevronRight, Trash2 } from 'lucide-react';
+import { Folder, ChevronRight, Trash2, ImageIcon } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Project, useDeleteProject } from '@/hooks/useProjects';
@@ -34,7 +34,31 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
   };
 
   return (
-    <Card className="group hover:shadow-md transition-all duration-200 cursor-pointer border-border hover:border-primary/30">
+    <Card className="group hover:shadow-md transition-all duration-200 cursor-pointer border-border hover:border-primary/30 overflow-hidden">
+      {/* Legacy Image Preview */}
+      {project.legacy_image_url ? (
+        <div 
+          className="h-32 bg-muted/20 overflow-hidden"
+          onClick={() => onSelect(project.id)}
+        >
+          <img
+            src={project.legacy_image_url}
+            alt={`${project.name} design`}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+      ) : (
+        <div 
+          className="h-32 bg-muted/20 flex items-center justify-center"
+          onClick={() => onSelect(project.id)}
+        >
+          <div className="text-center">
+            <ImageIcon className="h-8 w-8 text-muted-foreground/30 mx-auto mb-1" />
+            <span className="text-xs text-muted-foreground/50">No design image</span>
+          </div>
+        </div>
+      )}
+      
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
