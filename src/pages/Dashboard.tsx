@@ -16,7 +16,10 @@ const Dashboard = () => {
       <div className="min-h-screen bg-background">
         <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
           <div className="container max-w-7xl mx-auto px-4 py-4">
-            <div className="flex items-center gap-3">
+            <div 
+              className="flex items-center gap-3 justify-center cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={() => setSelectedProjectId(null)}
+            >
               <div className="rounded-2xl gradient-sage p-2.5">
                 <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
               </div>
