@@ -427,7 +427,7 @@ export const MaterialBOMTable = ({
           variant="outline"
           size="sm"
           onClick={() => setIsAdding(true)}
-          className="w-full border-dashed"
+          className="w-full border-dashed border-primary text-primary hover:bg-primary/10 hover:text-primary"
         >
           <Plus className="h-4 w-4 mr-2" />
           Add Material
