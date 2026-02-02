@@ -76,7 +76,7 @@ export function MaterialSelector({ value, onValueChange }: MaterialSelectorProps
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            className="w-full h-12 justify-between bg-card border-border hover:border-primary/50 transition-colors font-normal"
+            className="w-full h-12 justify-between bg-card border-primary text-foreground hover:border-primary hover:bg-primary/10 transition-colors font-normal"
           >
             {selectedMaterial ? (
               <div className="flex items-center gap-2.5">

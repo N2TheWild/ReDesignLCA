@@ -369,7 +369,7 @@ export const MaterialBOMTable = ({
                     type="number"
                     value={newWeight}
                     onChange={(e) => setNewWeight(Number(e.target.value))}
-                    className="w-20 h-8 text-right ml-auto"
+                    className="w-20 h-8 text-right ml-auto border-primary focus:border-primary focus:ring-primary"
                     min={0.01}
                     step={0.1}
                   />
