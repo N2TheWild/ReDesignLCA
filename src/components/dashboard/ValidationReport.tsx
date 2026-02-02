@@ -1,4 +1,4 @@
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award } from 'lucide-react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, ImageIcon } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   BarChart,
@@ -25,9 +25,16 @@ interface ValidationReportProps {
     water: number;
     toxicity: number;
   };
+  legacyImageUrl?: string | null;
+  proposedImageUrl?: string | null;
 }
 
-export const ValidationReport = ({ legacyTotals, proposedTotals }: ValidationReportProps) => {
+export const ValidationReport = ({ 
+  legacyTotals, 
+  proposedTotals,
+  legacyImageUrl,
+  proposedImageUrl,
+}: ValidationReportProps) => {
   // Calculate improvement percentages: ((Legacy - Redesign) / Legacy) * 100
   const calculateImprovement = (legacy: number, proposed: number) => {
     if (legacy === 0) return 0;
@@ -70,7 +77,10 @@ export const ValidationReport = ({ legacyTotals, proposedTotals }: ValidationRep
     },
   ];
 
-  const formatValue = (value: number) => {
+  const formatValue = (value: number, isToxicity = false) => {
+    if (isToxicity) {
+      return value < 0.01 ? value.toExponential(2) : value.toFixed(4);
+    }
     if (Math.abs(value) >= 1000000) {
       return (value / 1000000).toFixed(1) + 'M';
     }
@@ -101,6 +111,13 @@ export const ValidationReport = ({ legacyTotals, proposedTotals }: ValidationRep
     }
     return null;
   };
+
+  const metrics = [
+    { key: 'gwp', label: 'Carbon', unit: 'kg CO₂e', icon: Leaf, color: 'text-green-600' },
+    { key: 'energy', label: 'Energy', unit: 'MJ', icon: Zap, color: 'text-amber-500' },
+    { key: 'water', label: 'Water', unit: 'L', icon: Droplet, color: 'text-blue-500' },
+    { key: 'toxicity', label: 'Toxicity', unit: 'CTUh', icon: Skull, color: 'text-purple-500' },
+  ];
 
   return (
     <div className="space-y-6">
@@ -135,6 +152,120 @@ export const ValidationReport = ({ legacyTotals, proposedTotals }: ValidationRep
           </p>
         </CardContent>
       </Card>
+
+      {/* Side-by-Side Product Cards */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Legacy Product Card */}
+        <Card className="border-2 border-muted-foreground/30">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-semibold uppercase tracking-wide flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-muted-foreground" />
+              Legacy Product
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {/* Image */}
+            {legacyImageUrl ? (
+              <div className="rounded-lg overflow-hidden border border-border bg-muted/20">
+                <img
+                  src={legacyImageUrl}
+                  alt="Legacy product design"
+                  className="w-full h-40 object-contain bg-background"
+                />
+              </div>
+            ) : (
+              <div className="rounded-lg border border-dashed border-border bg-muted/10 h-40 flex items-center justify-center">
+                <div className="text-center">
+                  <ImageIcon className="h-8 w-8 text-muted-foreground/30 mx-auto mb-1" />
+                  <span className="text-xs text-muted-foreground/50">No image uploaded</span>
+                </div>
+              </div>
+            )}
+
+            {/* Eco-Indicators */}
+            <div className="grid grid-cols-2 gap-3">
+              {metrics.map((metric) => {
+                const value = legacyTotals[metric.key as keyof typeof legacyTotals];
+                const Icon = metric.icon;
+                return (
+                  <div key={metric.key} className="rounded-lg bg-muted/30 p-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Icon className={`h-4 w-4 ${metric.color}`} />
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {metric.label}
+                      </span>
+                    </div>
+                    <p className="text-lg font-bold text-foreground">
+                      {formatValue(value, metric.key === 'toxicity')}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Proposed Redesign Card */}
+        <Card className="border-2 border-primary/50">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-semibold uppercase tracking-wide flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-primary" />
+              Proposed Redesign
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {/* Image */}
+            {proposedImageUrl ? (
+              <div className="rounded-lg overflow-hidden border border-border bg-muted/20">
+                <img
+                  src={proposedImageUrl}
+                  alt="Proposed product design"
+                  className="w-full h-40 object-contain bg-background"
+                />
+              </div>
+            ) : (
+              <div className="rounded-lg border border-dashed border-border bg-muted/10 h-40 flex items-center justify-center">
+                <div className="text-center">
+                  <ImageIcon className="h-8 w-8 text-muted-foreground/30 mx-auto mb-1" />
+                  <span className="text-xs text-muted-foreground/50">No image uploaded</span>
+                </div>
+              </div>
+            )}
+
+            {/* Eco-Indicators with improvement badges */}
+            <div className="grid grid-cols-2 gap-3">
+              {metrics.map((metric) => {
+                const value = proposedTotals[metric.key as keyof typeof proposedTotals];
+                const improvement = improvements[metric.key as keyof typeof improvements];
+                const isPositive = improvement > 0;
+                const Icon = metric.icon;
+                return (
+                  <div key={metric.key} className="rounded-lg bg-muted/30 p-3 relative">
+                    {improvement !== 0 && (
+                      <div className={`absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                        isPositive ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+                      }`}>
+                        {isPositive ? '↓' : '↑'}{Math.abs(improvement).toFixed(0)}%
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2 mb-1">
+                      <Icon className={`h-4 w-4 ${metric.color}`} />
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {metric.label}
+                      </span>
+                    </div>
+                    <p className={`text-lg font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
+                      {formatValue(value, metric.key === 'toxicity')}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Metric Breakdown Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -202,7 +333,7 @@ export const ValidationReport = ({ legacyTotals, proposedTotals }: ValidationRep
                   axisLine={{ stroke: 'hsl(var(--border))' }}
                 />
                 <YAxis 
-                  tickFormatter={formatValue}
+                  tickFormatter={(v) => formatValue(v)}
                   tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
                   axisLine={{ stroke: 'hsl(var(--border))' }}
                 />

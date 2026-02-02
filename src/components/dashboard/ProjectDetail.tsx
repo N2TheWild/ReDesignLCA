@@ -235,6 +235,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
           <ValidationReport
             legacyTotals={legacyTotals}
             proposedTotals={proposedTotals}
+            legacyImageUrl={currentLegacyImage}
+            proposedImageUrl={currentProposedImage}
           />
         </TabsContent>
       </Tabs>
