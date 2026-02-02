@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProject, useProjectMaterials, useCloneMaterialsToProposed } from '@/hooks/useProjects';
 import { MaterialBOMTable } from './MaterialBOMTable';
 import { ValidationReport } from './ValidationReport';
+import { DesignImageUploader } from './DesignImageUploader';
 import { getMaterialById } from '@/data/materials';
 import { toast } from 'sonner';
 import {
@@ -24,10 +26,17 @@ interface ProjectDetailProps {
 }
 
 export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
-  const { data: project, isLoading: projectLoading } = useProject(projectId);
+  const { data: project, isLoading: projectLoading, refetch: refetchProject } = useProject(projectId);
   const { data: legacyMaterials = [], isLoading: legacyLoading } = useProjectMaterials(projectId, 'legacy');
   const { data: proposedMaterials = [], isLoading: proposedLoading } = useProjectMaterials(projectId, 'proposed');
   const cloneMaterials = useCloneMaterialsToProposed();
+  
+  const [legacyImage, setLegacyImage] = useState<string | null>(null);
+  const [proposedImage, setProposedImage] = useState<string | null>(null);
+
+  // Sync local state with project data
+  const currentLegacyImage = legacyImage ?? project?.legacy_image_url ?? null;
+  const currentProposedImage = proposedImage ?? project?.proposed_image_url ?? null;
 
   const calculateTotals = (materials: typeof legacyMaterials) => {
     return materials.reduce(
@@ -174,6 +183,18 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               materials={legacyMaterials}
               isLoading={legacyLoading}
             />
+            
+            <div className="mt-6 pt-6 border-t border-border">
+              <DesignImageUploader
+                projectId={projectId}
+                tabType="legacy"
+                currentImageUrl={currentLegacyImage}
+                onImageUpdate={(url) => {
+                  setLegacyImage(url);
+                  refetchProject();
+                }}
+              />
+            </div>
           </div>
         </TabsContent>
 
@@ -195,6 +216,18 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               materials={proposedMaterials}
               isLoading={proposedLoading}
             />
+            
+            <div className="mt-6 pt-6 border-t border-border">
+              <DesignImageUploader
+                projectId={projectId}
+                tabType="proposed"
+                currentImageUrl={currentProposedImage}
+                onImageUpdate={(url) => {
+                  setProposedImage(url);
+                  refetchProject();
+                }}
+              />
+            </div>
           </div>
         </TabsContent>
 

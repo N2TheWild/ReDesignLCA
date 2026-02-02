@@ -5,6 +5,8 @@ export interface Project {
   id: string;
   name: string;
   description: string | null;
+  legacy_image_url: string | null;
+  proposed_image_url: string | null;
   created_at: string;
   updated_at: string;
 }
