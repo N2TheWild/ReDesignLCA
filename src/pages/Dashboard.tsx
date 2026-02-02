@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Recycle, LayoutDashboard, BookOpen } from 'lucide-react';
+import { Recycle, LayoutDashboard, BookOpen, Target, RefreshCw, Database, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useProjects } from '@/hooks/useProjects';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';
@@ -66,12 +67,70 @@ const Dashboard = () => {
             Loading projects...
           </div>
         ) : projects.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border bg-muted/20 p-12 text-center">
-            <Recycle className="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" strokeWidth={1} />
-            <p className="text-muted-foreground">No projects yet</p>
-            <p className="text-sm text-muted-foreground/70 mt-1">
-              Create your first LCA validation project to get started
-            </p>
+          <div className="animate-fade-in">
+            {/* Welcome Card */}
+            <div className="rounded-2xl border-2 border-primary/50 bg-card p-8 md:p-10 shadow-sm">
+              {/* Header */}
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center justify-center rounded-full bg-primary/10 p-3 mb-4">
+                  <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight mb-2">
+                  Validate Your Design's Impact.
+                </h3>
+                <p className="text-muted-foreground max-w-lg mx-auto">
+                  Transform your sustainable design decisions into data-backed validation reports.
+                </p>
+              </div>
+
+              {/* 3-Column Layout */}
+              <div className="grid gap-6 md:grid-cols-3 mb-10">
+                {/* Column 1: Why */}
+                <div className="rounded-xl border border-border bg-muted/30 p-6 text-center md:text-left">
+                  <div className="inline-flex items-center justify-center rounded-lg bg-primary/10 p-2 mb-4">
+                    <Target className="h-5 w-5 text-primary" />
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Data-Driven Design.</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Stop guessing. Use vetted LCA data to justify your material choices to stakeholders and clients.
+                  </p>
+                </div>
+
+                {/* Column 2: How */}
+                <div className="rounded-xl border border-border bg-muted/30 p-6 text-center md:text-left">
+                  <div className="inline-flex items-center justify-center rounded-lg bg-primary/10 p-2 mb-4">
+                    <RefreshCw className="h-5 w-5 text-primary" />
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">The Validation Loop.</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Establish a legacy baseline, iterate your design in the lab, and generate a side-by-side comparison report.
+                  </p>
+                </div>
+
+                {/* Column 3: What */}
+                <div className="rounded-xl border border-border bg-muted/30 p-6 text-center md:text-left">
+                  <div className="inline-flex items-center justify-center rounded-lg bg-primary/10 p-2 mb-4">
+                    <Database className="h-5 w-5 text-primary" />
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Vetted Sources.</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Calculations are powered by ICE, IDEMAT, and Ecoinvent data, adhering to ISO 14040/44 standards.
+                  </p>
+                </div>
+              </div>
+
+              {/* CTA */}
+              <div className="text-center">
+                <CreateProjectDialog 
+                  trigger={
+                    <Button size="lg" className="px-8 py-6 text-base font-semibold">
+                      <Plus className="h-5 w-5 mr-2" />
+                      Create Your First Validation Project
+                    </Button>
+                  }
+                />
+              </div>
+            </div>
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

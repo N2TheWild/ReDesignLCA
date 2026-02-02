@@ -16,7 +16,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useCreateProject } from '@/hooks/useProjects';
 import { toast } from 'sonner';
 
-export const CreateProjectDialog = () => {
+interface CreateProjectDialogProps {
+  trigger?: React.ReactNode;
+}
+
+export const CreateProjectDialog = ({ trigger }: CreateProjectDialogProps) => {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -46,13 +50,17 @@ export const CreateProjectDialog = () => {
     }
   };
 
+  const defaultTrigger = (
+    <Button className="gradient-sage text-primary-foreground">
+      <Plus className="h-4 w-4 mr-2" />
+      New Project
+    </Button>
+  );
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="gradient-sage text-primary-foreground">
-          <Plus className="h-4 w-4 mr-2" />
-          New Project
-        </Button>
+        {trigger || defaultTrigger}
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
