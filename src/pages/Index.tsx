@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Leaf, Zap, Droplet, Skull, Recycle } from 'lucide-react';
-import { materials, getMaterialById, Material } from '@/data/materials';
+import { getMaterialById, Material, materials } from '@/data/materials';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { WeightInput } from '@/components/calculator/WeightInput';
 import { IndicatorCard } from '@/components/calculator/IndicatorCard';
@@ -30,13 +30,19 @@ const Index = () => {
       {/* Header */}
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container max-w-6xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <div className="rounded-lg gradient-sage p-2">
-              <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="rounded-lg gradient-sage p-2">
+                <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
+              </div>
+              <div>
+                <h1 className="text-lg font-semibold text-foreground">Material LCA Calculator</h1>
+                <p className="text-xs text-muted-foreground">Life Cycle Assessment for Product Designers</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-lg font-semibold text-foreground">Material LCA Calculator</h1>
-              <p className="text-xs text-muted-foreground">Life Cycle Assessment for Product Designers</p>
+            <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground bg-secondary/50 px-3 py-1.5 rounded-full">
+              <span className="font-medium">{materials.length}</span>
+              <span>materials</span>
             </div>
           </div>
         </div>
@@ -64,6 +70,9 @@ const Index = () => {
             <div className="rounded-lg border border-border bg-muted/30 p-4">
               <p className="text-xs text-muted-foreground">
                 <span className="font-medium">Data Sources:</span> ICE Database & IDEMAT 2026
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                All values per 1kg of material
               </p>
             </div>
           </div>
@@ -119,6 +128,9 @@ const Index = () => {
                 <Recycle className="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" strokeWidth={1} />
                 <p className="text-muted-foreground">
                   Select a material to see its environmental impact
+                </p>
+                <p className="text-sm text-muted-foreground/70 mt-1">
+                  Choose from {materials.length} materials across 5 categories
                 </p>
               </div>
             )}

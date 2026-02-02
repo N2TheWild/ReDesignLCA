@@ -1,12 +1,20 @@
+import { useState, useMemo } from 'react';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { materials, Material } from '@/data/materials';
-import { Leaf, AlertTriangle, Minus } from 'lucide-react';
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { Button } from '@/components/ui/button';
+import { materials, categoryLabels, categoryOrder, getMaterialById, MaterialCategory } from '@/data/materials';
+import { Leaf, AlertTriangle, Minus, ChevronsUpDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface MaterialSelectorProps {
@@ -14,56 +22,139 @@ interface MaterialSelectorProps {
   onValueChange: (value: string) => void;
 }
 
-const categoryIcons = {
+const impactIcons = {
   'high-impact': AlertTriangle,
   'low-impact': Leaf,
   'neutral': Minus,
 };
 
-const categoryStyles = {
+const impactStyles = {
   'high-impact': 'text-destructive',
   'low-impact': 'text-success',
   'neutral': 'text-muted-foreground',
 };
 
 export function MaterialSelector({ value, onValueChange }: MaterialSelectorProps) {
-  const selectedMaterial = materials.find((m) => m.id === value);
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState('');
+
+  const selectedMaterial = getMaterialById(value);
+
+  const groupedMaterials = useMemo(() => {
+    const filtered = search
+      ? materials.filter(m =>
+          m.name.toLowerCase().includes(search.toLowerCase()) ||
+          categoryLabels[m.category].toLowerCase().includes(search.toLowerCase())
+        )
+      : materials;
+
+    const groups: Record<MaterialCategory, typeof materials> = {
+      'metals': [],
+      'plastics': [],
+      'bio-based': [],
+      'ceramics-glass': [],
+      'electronics': [],
+    };
+
+    filtered.forEach(material => {
+      groups[material.category].push(material);
+    });
+
+    return groups;
+  }, [search]);
+
+  const hasResults = Object.values(groupedMaterials).some(group => group.length > 0);
 
   return (
     <div className="space-y-2">
       <label className="text-sm font-medium text-foreground">
         Select Material
       </label>
-      <Select value={value} onValueChange={onValueChange}>
-        <SelectTrigger className="h-12 bg-card border-border hover:border-primary/50 transition-colors">
-          <SelectValue placeholder="Choose a material..." />
-        </SelectTrigger>
-        <SelectContent className="bg-card border-border">
-          {materials.map((material) => {
-            const Icon = categoryIcons[material.category];
-            return (
-              <SelectItem
-                key={material.id}
-                value={material.id}
-                className="cursor-pointer focus:bg-secondary"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Icon
-                    className={cn('h-4 w-4', categoryStyles[material.category])}
-                    strokeWidth={1.5}
-                  />
-                  <span>{material.name}</span>
-                </div>
-              </SelectItem>
-            );
-          })}
-        </SelectContent>
-      </Select>
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            variant="outline"
+            role="combobox"
+            aria-expanded={open}
+            className="w-full h-12 justify-between bg-card border-border hover:border-primary/50 transition-colors font-normal"
+          >
+            {selectedMaterial ? (
+              <div className="flex items-center gap-2.5">
+                {(() => {
+                  const Icon = impactIcons[selectedMaterial.impactLevel];
+                  return (
+                    <Icon
+                      className={cn('h-4 w-4 flex-shrink-0', impactStyles[selectedMaterial.impactLevel])}
+                      strokeWidth={1.5}
+                    />
+                  );
+                })()}
+                <span className="truncate">{selectedMaterial.name}</span>
+              </div>
+            ) : (
+              <span className="text-muted-foreground">Search materials...</span>
+            )}
+            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-[400px] p-0 bg-card border-border" align="start">
+          <Command shouldFilter={false}>
+            <CommandInput
+              placeholder="Search 50 materials..."
+              value={search}
+              onValueChange={setSearch}
+              className="h-11"
+            />
+            <CommandList className="max-h-[300px]">
+              {!hasResults && (
+                <CommandEmpty>No materials found.</CommandEmpty>
+              )}
+              {categoryOrder.map(category => {
+                const categoryMaterials = groupedMaterials[category];
+                if (categoryMaterials.length === 0) return null;
+
+                return (
+                  <CommandGroup key={category} heading={categoryLabels[category]}>
+                    {categoryMaterials.map(material => {
+                      const Icon = impactIcons[material.impactLevel];
+                      return (
+                        <CommandItem
+                          key={material.id}
+                          value={material.id}
+                          onSelect={() => {
+                            onValueChange(material.id);
+                            setOpen(false);
+                            setSearch('');
+                          }}
+                          className="cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2.5 flex-1">
+                            <Icon
+                              className={cn('h-4 w-4 flex-shrink-0', impactStyles[material.impactLevel])}
+                              strokeWidth={1.5}
+                            />
+                            <span className="truncate">{material.name}</span>
+                          </div>
+                          {value === material.id && (
+                            <Check className="h-4 w-4 text-primary" />
+                          )}
+                        </CommandItem>
+                      );
+                    })}
+                  </CommandGroup>
+                );
+              })}
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
       {selectedMaterial && (
         <p className="text-xs text-muted-foreground">
-          {selectedMaterial.category === 'high-impact' && 'High environmental impact material'}
-          {selectedMaterial.category === 'low-impact' && 'Low environmental impact material'}
-          {selectedMaterial.category === 'neutral' && 'Moderate environmental impact'}
+          {selectedMaterial.impactLevel === 'high-impact' && 'High environmental impact material'}
+          {selectedMaterial.impactLevel === 'low-impact' && 'Low environmental impact material'}
+          {selectedMaterial.impactLevel === 'neutral' && 'Moderate environmental impact'}
+          <span className="mx-1">•</span>
+          <span className="capitalize">{categoryLabels[selectedMaterial.category]}</span>
         </p>
       )}
     </div>
