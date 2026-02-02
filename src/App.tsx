@@ -61,8 +61,16 @@ const AppRoutes = () => (
         <Index />
       </ProtectedRoute>
     } />
-    <Route path="/sources" element={<Sources />} />
-    <Route path="/pricing" element={<Pricing />} />
+    <Route path="/sources" element={
+      <ProtectedRoute>
+        <Sources />
+      </ProtectedRoute>
+    } />
+    <Route path="/pricing" element={
+      <ProtectedRoute>
+        <Pricing />
+      </ProtectedRoute>
+    } />
     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
     <Route path="*" element={<NotFound />} />
   </Routes>

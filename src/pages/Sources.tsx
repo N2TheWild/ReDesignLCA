@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { ArrowLeft, BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle, Recycle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import { useNavigate } from 'react-router-dom';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
@@ -24,27 +22,8 @@ const LaTeX = ({ formula, displayMode = true }: { formula: string; displayMode?:
 };
 
 const Sources = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border/50 bg-card/50 backdrop-blur-xl">
-        <div className="container max-w-5xl flex h-16 items-center px-4">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/')} className="mr-4 rounded-xl">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboard
-          </Button>
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl gradient-sage p-2">
-              <Recycle className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
-            </div>
-            <h1 className="text-lg font-bold tracking-tight text-foreground">RedesignLab</h1>
-            <span className="text-muted-foreground/50">|</span>
-            <span className="text-sm text-muted-foreground">Sources & Methodology</span>
-          </div>
-        </div>
-      </header>
 
       <main className="container max-w-5xl px-4 py-12 space-y-10 animate-fade-in">
         {/* Methodology Overview */}
