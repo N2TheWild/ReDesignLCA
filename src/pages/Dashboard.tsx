@@ -58,7 +58,7 @@ const Dashboard = () => {
         <div className="mb-12 animate-fade-in">
           <h2 className="hero-number text-gradient-sage mb-4">ReDesign LCA</h2>
           <p className="text-xl text-muted-foreground max-w-xl">
-            Validate the environmental impact of your product redesigns with LCA-based analysis
+            Validate the environmental impact of your product redesigns with LCA-based analysis by calculating material, manufacturing, and coatings to quantify carbon savings and justify design pivots to stakeholders.
           </p>
         </div>
         
