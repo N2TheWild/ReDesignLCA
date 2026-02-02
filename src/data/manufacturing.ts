@@ -83,9 +83,10 @@ export const calculateTotalProcessImpact = (
 };
 
 // Calculate effective weight considering waste factor (for CNC)
+// Formula: Material Impact = Part Weight × (1 + Waste Factor %)
 export const getEffectiveWeight = (baseWeight: number, wasteFactor: number): number => {
-  // wasteFactor is a percentage (0-100) representing how much is cut away
-  // If 50% waste, we need 2x the material
-  if (wasteFactor <= 0 || wasteFactor >= 100) return baseWeight;
-  return baseWeight / (1 - wasteFactor / 100);
+  // wasteFactor is a percentage (0-100) representing additional material used
+  // If 50% waste, material impact = baseWeight × 1.5
+  if (wasteFactor <= 0) return baseWeight;
+  return baseWeight * (1 + wasteFactor / 100);
 };
