@@ -85,6 +85,11 @@ export default {
           accent: "hsl(var(--chart-accent))",
           rose: "hsl(var(--chart-rose))",
         },
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          light: "hsl(var(--gold-light))",
+          foreground: "hsl(var(--gold-foreground))",
+        },
       },
       borderRadius: {
         "4xl": "2rem",

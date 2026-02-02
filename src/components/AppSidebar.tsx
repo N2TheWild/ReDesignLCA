@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Recycle, LayoutDashboard, Calculator, BookOpen, CreditCard, LogOut } from 'lucide-react';
+import { Recycle, LayoutDashboard, Calculator, BookOpen, CreditCard, LogOut, Crown } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +12,6 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUserStore } from '@/stores/userStore';
@@ -77,15 +76,18 @@ export function AppSidebar() {
         {/* User Info */}
         {user && (
           <div className="mb-4 px-2">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-sm text-sidebar-foreground truncate max-w-[140px]">
+            <div className="flex flex-col gap-2">
+              {isPremium && (
+                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gold/10 border border-gold/30 glow-gold">
+                  <Crown className="h-4 w-4 text-gold" />
+                  <span className="text-sm font-bold text-gold-light tracking-wide">
+                    PRO
+                  </span>
+                </div>
+              )}
+              <span className="text-sm text-sidebar-foreground/70 truncate">
                 {user.email}
               </span>
-              {isPremium && (
-                <Badge className="bg-[hsl(350,50%,60%)] text-white border-0 text-[10px] px-1.5 py-0 font-bold uppercase tracking-wide">
-                  PRO
-                </Badge>
-              )}
             </div>
           </div>
         )}
