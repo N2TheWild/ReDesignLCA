@@ -1,5 +1,5 @@
-import { formatDistanceToNow } from 'date-fns';
-import { Folder, ChevronRight, Trash2, ImageIcon } from 'lucide-react';
+import { formatDistanceToNow, format } from 'date-fns';
+import { Folder, ChevronRight, Trash2, ImageIcon, Calendar } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Project, useDeleteProject } from '@/hooks/useProjects';
@@ -110,9 +110,10 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
           </p>
         )}
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">
-            Created {formatDistanceToNow(new Date(project.created_at), { addSuffix: true })}
-          </span>
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Calendar className="h-3 w-3" />
+            <span>{format(new Date(project.created_at), 'MMM d, yyyy')}</span>
+          </div>
           <Button variant="ghost" size="sm" className="text-primary">
             Open <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
