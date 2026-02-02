@@ -188,17 +188,19 @@ export const ValidationReport = ({
                 const value = legacyTotals[metric.key as keyof typeof legacyTotals];
                 const Icon = metric.icon;
                 return (
-                  <div key={metric.key} className="rounded-lg bg-muted/30 p-3">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Icon className={`h-4 w-4 ${metric.color}`} />
-                      <span className="text-xs font-medium text-muted-foreground uppercase">
-                        {metric.label}
-                      </span>
+                  <div key={metric.key} className="rounded-lg bg-muted/30 p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Icon className={`h-5 w-5 ${metric.color}`} />
+                        <span className="text-sm font-medium text-muted-foreground uppercase">
+                          {metric.label}
+                        </span>
+                      </div>
+                      <p className="text-3xl font-bold text-foreground">
+                        {formatValue(value, metric.key === 'toxicity')}
+                      </p>
                     </div>
-                    <p className="text-lg font-bold text-foreground">
-                      {formatValue(value, metric.key === 'toxicity')}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                    <p className="text-xs text-muted-foreground text-right mt-1">{metric.unit}</p>
                   </div>
                 );
               })}
@@ -241,7 +243,7 @@ export const ValidationReport = ({
                 const isPositive = improvement > 0;
                 const Icon = metric.icon;
                 return (
-                  <div key={metric.key} className="rounded-lg bg-muted/30 p-3 relative">
+                  <div key={metric.key} className="rounded-lg bg-muted/30 p-4 relative">
                     {improvement !== 0 && (
                       <div className={`absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-xs font-bold ${
                         isPositive ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
@@ -249,16 +251,18 @@ export const ValidationReport = ({
                         {isPositive ? '↓' : '↑'}{Math.abs(improvement).toFixed(0)}%
                       </div>
                     )}
-                    <div className="flex items-center gap-2 mb-1">
-                      <Icon className={`h-4 w-4 ${metric.color}`} />
-                      <span className="text-xs font-medium text-muted-foreground uppercase">
-                        {metric.label}
-                      </span>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Icon className={`h-5 w-5 ${metric.color}`} />
+                        <span className="text-sm font-medium text-muted-foreground uppercase">
+                          {metric.label}
+                        </span>
+                      </div>
+                      <p className={`text-3xl font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
+                        {formatValue(value, metric.key === 'toxicity')}
+                      </p>
                     </div>
-                    <p className={`text-lg font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
-                      {formatValue(value, metric.key === 'toxicity')}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                    <p className="text-xs text-muted-foreground text-right mt-1">{metric.unit}</p>
                   </div>
                 );
               })}
