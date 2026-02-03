@@ -32,34 +32,24 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
     }
   };
 
-  // Generate a pseudo serial number from project ID
-  const serialNumber = project.id.slice(0, 8).toUpperCase();
-  
   return (
-    <div className="group bg-card border-2 border-foreground overflow-hidden transition-all hover:border-primary relative">
-      {/* Corner Metadata */}
-      <span className="absolute top-2 left-2 z-10 code-label bg-card/90 px-1">#{serialNumber}</span>
+    <div className="group hydra-card overflow-hidden transition-all hover:shadow-lg hover:border-primary cursor-pointer" onClick={() => onSelect(project.id)}>
+      {/* Corner indicator is added by hydra-card class */}
       
       {/* Image Preview */}
       {project.legacy_image_url ? (
-        <div 
-          className="h-32 border-b-2 border-foreground overflow-hidden cursor-pointer"
-          onClick={() => onSelect(project.id)}
-        >
+        <div className="h-36 overflow-hidden">
           <img
             src={project.legacy_image_url}
             alt={`${project.name} design`}
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
       ) : (
-        <div 
-          className="h-32 bg-muted border-b-2 border-foreground flex items-center justify-center cursor-pointer"
-          onClick={() => onSelect(project.id)}
-        >
+        <div className="h-36 bg-muted flex items-center justify-center">
           <div className="text-center">
-            <ImageIcon className="h-6 w-6 text-muted-foreground mx-auto mb-1" strokeWidth={2} />
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">No image</span>
+            <ImageIcon className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" strokeWidth={1.5} />
+            <span className="text-xs text-muted-foreground">No image</span>
           </div>
         </div>
       )}
@@ -67,32 +57,30 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
       {/* Content */}
       <div className="p-4">
         <div className="flex items-start justify-between mb-2">
-          <div onClick={() => onSelect(project.id)} className="cursor-pointer flex-1">
-            <h3 className="font-bold text-sm uppercase tracking-wide">{project.name}</h3>
-          </div>
+          <h3 className="font-semibold text-sm line-clamp-1">{project.name}</h3>
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8 hover:bg-destructive hover:text-destructive-foreground"
+                className="opacity-0 group-hover:opacity-100 transition-opacity h-7 w-7 -mr-1 hover:bg-destructive/10 hover:text-destructive"
                 onClick={(e) => e.stopPropagation()}
               >
-                <Trash2 className="h-4 w-4" strokeWidth={2} />
+                <Trash2 className="h-3.5 w-3.5" />
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="border-2 border-foreground" onClick={(e) => e.stopPropagation()}>
+            <AlertDialogContent onClick={(e) => e.stopPropagation()}>
               <AlertDialogHeader>
-                <AlertDialogTitle className="font-bold uppercase tracking-wide">Delete Project</AlertDialogTitle>
-                <AlertDialogDescription className="text-sm">
+                <AlertDialogTitle>Delete Project</AlertDialogTitle>
+                <AlertDialogDescription>
                   Are you sure you want to delete "{project.name}"? This action cannot be undone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel className="border-2 border-foreground uppercase tracking-wide text-xs font-bold">Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={handleDelete}
-                  className="bg-destructive text-destructive-foreground uppercase tracking-wide text-xs font-bold"
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
                   Delete
                 </AlertDialogAction>
@@ -102,18 +90,16 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
         </div>
         
         {project.description && (
-          <p className="text-[11px] text-muted-foreground line-clamp-2 mb-3 uppercase tracking-wide" onClick={() => onSelect(project.id)}>
+          <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
             {project.description}
           </p>
         )}
         
-        <div className="divider-dashed my-3" />
-        
-        <div className="flex items-center justify-between" onClick={() => onSelect(project.id)}>
-          <span className="code-label">
-            {format(new Date(project.created_at), 'dd.MM.yyyy')}
+        <div className="flex items-center justify-between pt-3 border-t border-border">
+          <span className="text-xs text-muted-foreground">
+            {format(new Date(project.created_at), 'MMM d, yyyy')}
           </span>
-          <span className="arrow-right text-muted-foreground group-hover:text-primary transition-colors" />
+          <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
         </div>
       </div>
     </div>
