@@ -50,9 +50,14 @@ const Dashboard = () => {
             
             <div className="relative z-10">
               <span className="code-label text-primary-foreground/70 block mb-4">Platform</span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-primary-foreground mb-6">
-                Sustainable Solutions for<br />a Better Future
-              </h2>
+              <div className="flex items-baseline gap-3 mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
+                  ReDesign LCA
+                </h1>
+                <span className="text-xs font-bold uppercase tracking-widest px-2 py-1 bg-primary-foreground/20 text-primary-foreground rounded">
+                  Beta
+                </span>
+              </div>
 
               <p className="text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
                 Validate the environmental impact of your product redesigns with LCA-based analysis. 
