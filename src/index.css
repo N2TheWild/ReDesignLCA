@@ -46,87 +46,88 @@
 
 /* RedesignLab Brutalist Industrial Design System
    Inspired by airline boarding passes, technical manifests, and industrial documentation
+   "Monorama" aesthetic - stark black-on-white, thermal label printer feel
 */
 
 @layer base {
   :root {
-    /* Light Grey Foundation - Clean Industrial */
-    --background: 0 0% 88%;
-    --foreground: 0 0% 13%;
+    /* Stark White/Grey Foundation - Thermal Print Aesthetic */
+    --background: 0 0% 96%;
+    --foreground: 0 0% 8%;
 
-    /* Card surfaces - Pure white */
+    /* Card surfaces - Pure white like inspection tags */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 13%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 13%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Burnt Orange/Terracotta - Primary accent */
-    --primary: 16 76% 52%;
+    /* International Orange - High-vis laboratory accent */
+    --primary: 19 100% 50%;
     --primary-foreground: 0 0% 100%;
 
     /* Light grey for secondary elements */
     --secondary: 0 0% 94%;
-    --secondary-foreground: 0 0% 13%;
+    --secondary-foreground: 0 0% 8%;
 
-    /* Muted surfaces */
-    --muted: 0 0% 82%;
-    --muted-foreground: 0 0% 45%;
+    /* Muted surfaces - subtle grey */
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 40%;
 
-    /* Accent - Dark charcoal */
-    --accent: 0 0% 18%;
+    /* Accent - Pure black */
+    --accent: 0 0% 8%;
     --accent-foreground: 0 0% 100%;
 
-    /* Destructive - Muted red */
-    --destructive: 0 65% 45%;
+    /* Destructive - Industrial red */
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Success - Muted green */
-    --success: 145 45% 38%;
+    /* Success - Industrial green */
+    --success: 142 71% 35%;
     --success-foreground: 0 0% 100%;
 
-    /* Info - Muted blue */
-    --info: 210 55% 50%;
+    /* Info - Industrial blue */
+    --info: 217 91% 50%;
     --info-foreground: 0 0% 100%;
 
-    /* Warning - Warm amber */
-    --warning: 35 85% 52%;
-    --warning-foreground: 0 0% 13%;
+    /* Warning - Industrial amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 8%;
 
-    /* Borders - Soft charcoal */
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
-    --ring: 16 76% 52%;
+    /* Borders - Solid black for manifest lines */
+    --border: 0 0% 8%;
+    --input: 0 0% 8%;
+    --ring: 19 100% 50%;
 
-    /* Sharp corners - Brutalist */
+    /* Sharp corners - Brutalist 0px radius */
     --radius: 0px;
 
-    /* Impact indicator colors */
-    --impact-gwp: 145 45% 38%;
-    --impact-energy: 35 85% 52%;
-    --impact-water: 210 55% 50%;
-    --impact-toxicity: 0 65% 45%;
+    /* Impact indicator colors - High contrast */
+    --impact-gwp: 142 71% 35%;
+    --impact-energy: 38 92% 50%;
+    --impact-water: 217 91% 50%;
+    --impact-toxicity: 0 72% 51%;
 
     /* Chart colors */
-    --chart-primary: 145 45% 38%;
-    --chart-secondary: 210 55% 50%;
-    --chart-accent: 35 85% 52%;
-    --chart-rose: 0 65% 45%;
+    --chart-primary: 142 71% 35%;
+    --chart-secondary: 217 91% 50%;
+    --chart-accent: 38 92% 50%;
+    --chart-rose: 0 72% 51%;
 
-    /* Pro badge - Burnt Orange */
-    --gold: 16 76% 52%;
-    --gold-light: 16 76% 62%;
+    /* Pro badge - International Orange */
+    --gold: 19 100% 50%;
+    --gold-light: 19 100% 60%;
     --gold-foreground: 0 0% 100%;
 
-    /* Sidebar - Dark variant */
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 0 0% 92%;
-    --sidebar-primary: 16 76% 52%;
+    /* Sidebar - Pure black manifest */
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 19 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 16%;
-    --sidebar-accent-foreground: 0 0% 75%;
-    --sidebar-border: 0 0% 22%;
-    --sidebar-ring: 16 76% 52%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 80%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 19 100% 50%;
   }
 }
 
@@ -175,65 +176,107 @@
 }
 
 @layer utilities {
-  /* Clean industrial card - minimal styling */
+  /* Manifest-style card - stark inspection tag */
   .industrial-card {
     @apply bg-card border border-foreground p-6;
+    box-shadow: none;
   }
 
-  /* Subtle hover effect */
+  /* Brutalist box - sharp edges, no shadows */
   .brutalist-box {
     @apply bg-card border border-foreground;
+    box-shadow: none;
   }
 
   .brutalist-box:hover {
     @apply border-primary;
   }
 
-  /* Simple dividers */
+  /* Manifest dividers */
   .divider-solid {
-    @apply border-t border-foreground/20;
+    @apply border-t border-foreground;
   }
 
   .divider-dashed {
-    @apply border-t border-dashed border-foreground/30;
+    @apply border-t border-dashed border-foreground;
   }
 
-  /* Clean typography */
+  /* Ultra-large display metrics - boarding pass style */
   .hero-metric {
-    @apply text-4xl md:text-5xl font-bold tracking-tight;
+    @apply text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none;
   }
 
+  /* System metadata label - tiny technical text */
   .code-label {
-    @apply text-[10px] uppercase tracking-[0.15em] font-medium text-muted-foreground;
+    @apply text-[9px] uppercase tracking-[0.2em] font-bold text-muted-foreground;
   }
 
-  /* Minimal gate label */
+  /* Gate number badge - manifest identifier */
   .gate-number {
-    @apply text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-foreground text-background;
+    @apply text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 bg-foreground text-background inline-block;
   }
 
-  /* Clean buttons */
+  /* International Orange accent badge */
+  .badge-orange {
+    @apply text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 bg-primary text-primary-foreground inline-block;
+  }
+
+  /* Thermal print button - stark industrial */
   .btn-industrial {
-    @apply bg-foreground text-background font-medium uppercase tracking-wide px-6 py-3 border border-foreground;
-    transition: all 0.15s ease;
+    @apply bg-foreground text-background font-bold uppercase tracking-wider px-6 py-3 border-2 border-foreground;
+    transition: all 0.1s ease;
+    box-shadow: none;
   }
 
   .btn-industrial:hover {
     @apply bg-primary text-primary-foreground border-primary;
   }
 
+  /* International Orange CTA button */
   .btn-industrial-orange {
-    @apply bg-primary text-primary-foreground font-medium uppercase tracking-wide px-6 py-3;
-    transition: all 0.15s ease;
+    @apply bg-primary text-primary-foreground font-bold uppercase tracking-wider px-6 py-3 border-2 border-primary;
+    transition: all 0.1s ease;
+    box-shadow: none;
   }
 
   .btn-industrial-orange:hover {
-    @apply bg-foreground text-background;
+    @apply bg-foreground text-background border-foreground;
   }
 
   /* Status indicators */
   .status-active {
     @apply bg-success;
+  }
+
+  /* Manifest grid background */
+  .manifest-grid {
+    background-image: 
+      linear-gradient(to right, hsl(var(--foreground) / 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Dashed border utilities */
+  .border-dashed-heavy {
+    border-style: dashed;
+    border-width: 1px;
+  }
+
+  /* Corner metadata positioning */
+  .corner-tl {
+    @apply absolute top-2 left-2;
+  }
+  
+  .corner-tr {
+    @apply absolute top-2 right-2;
+  }
+  
+  .corner-bl {
+    @apply absolute bottom-2 left-2;
+  }
+  
+  .corner-br {
+    @apply absolute bottom-2 right-2;
   }
 
   /* Legacy class overrides */
@@ -254,10 +297,30 @@
   }
 
   .glass {
-    @apply bg-card border border-foreground/20;
+    @apply bg-card border border-foreground;
+    box-shadow: none;
   }
 
   .transition-card {
-    @apply transition-all duration-150 ease-out;
+    @apply transition-all duration-100 ease-out;
+  }
+
+  /* Geometric arrow icons */
+  .arrow-right {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 10px solid currentColor;
+  }
+
+  .arrow-down {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid currentColor;
   }
 }
