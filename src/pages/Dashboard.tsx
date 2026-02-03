@@ -39,26 +39,22 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background manifest-grid">
+    <div className="min-h-screen bg-background">
       <main className="container max-w-5xl mx-auto px-6 py-12">
-        {/* Hero Section - Manifest Style */}
-        <div className="mb-12">
-          <div className="border-2 border-foreground bg-card p-8 md:p-10 relative">
-            {/* Corner Metadata */}
-            <span className="corner-tl code-label">SYS.MANIFEST</span>
-            <span className="corner-tr gate-number">v1.0</span>
+        {/* Hero Section - Clean Corporate */}
+        <div className="mb-16">
+          <div className="rounded-2xl bg-primary p-8 md:p-12 relative overflow-hidden">
+            {/* Organic curve decoration */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary-foreground/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary-foreground/5 rounded-full translate-y-1/2 -translate-x-1/2" />
             
-            <div className="pt-6">
-              <div className="flex items-start justify-between mb-8">
-                <div>
-                  <span className="code-label block mb-3">PLATFORM // LCA-VALIDATION</span>
-                  <h2 className="hero-metric text-foreground">REDESIGN<span className="text-primary">LCA</span></h2>
-                </div>
-              </div>
+            <div className="relative z-10">
+              <span className="code-label text-primary-foreground/70 block mb-4">Platform</span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-primary-foreground mb-6">
+                Sustainable Solutions for<br />a Better Future
+              </h2>
 
-              <div className="divider-dashed my-8" />
-
-              <p className="text-sm text-muted-foreground max-w-xl mb-8 leading-relaxed uppercase tracking-wide">
+              <p className="text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
                 Validate the environmental impact of your product redesigns with LCA-based analysis. 
                 Compare materials, manufacturing, and coatings to quantify carbon savings.
               </p>
@@ -67,78 +63,96 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-        
-        {/* Projects Section - Inspection Tags */}
-        <div className="flex items-center justify-between mb-6 border-b-2 border-foreground pb-4">
-          <div className="flex items-center gap-4">
-            <span className="gate-number">PRJ</span>
-            <h3 className="text-sm font-bold uppercase tracking-widest">Your Projects</h3>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+          <div className="text-center">
+            <span className="hero-metric text-foreground">45%</span>
+            <p className="text-sm text-muted-foreground mt-2">Carbon Reduction</p>
           </div>
-          <span className="code-label">{projects.length} RECORD{projects.length !== 1 ? 'S' : ''}</span>
+          <div className="text-center">
+            <span className="hero-metric text-foreground">200+</span>
+            <p className="text-sm text-muted-foreground mt-2">Materials Analyzed</p>
+          </div>
+          <div className="text-center">
+            <span className="hero-metric text-foreground">500M</span>
+            <p className="text-sm text-muted-foreground mt-2">kg CO₂ Saved</p>
+          </div>
+          <div className="text-center">
+            <span className="hero-metric text-foreground">25%</span>
+            <p className="text-sm text-muted-foreground mt-2">Energy Savings</p>
+          </div>
+        </div>
+        
+        {/* Projects Section */}
+        <div className="mb-8">
+          <span className="code-label block mb-2">Your Projects</span>
+          <div className="flex items-center justify-between">
+            <h3 className="text-2xl font-bold tracking-tight">Recent Projects</h3>
+            <span className="text-sm text-muted-foreground">{projects.length} project{projects.length !== 1 ? 's' : ''}</span>
+          </div>
         </div>
 
         {isLoading ? (
-          <div className="border-2 border-foreground p-12 text-center bg-card">
-            <span className="text-muted-foreground text-xs uppercase tracking-widest">Loading manifests...</span>
+          <div className="rounded-xl border border-border p-12 text-center bg-card">
+            <span className="text-muted-foreground">Loading projects...</span>
           </div>
         ) : projects.length === 0 ? (
-          <div className="border-2 border-foreground bg-card relative">
-            {/* Corner Metadata */}
-            <span className="corner-tl code-label">INIT.GUIDE</span>
-            <span className="corner-tr badge-orange">NEW</span>
-            
+          <div className="rounded-2xl bg-card border border-border overflow-hidden">
             {/* Empty state */}
-            <div className="p-8 md:p-10 pt-12">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="bg-foreground p-3">
-                  <Recycle className="h-6 w-6 text-background" strokeWidth={2.5} />
+            <div className="p-8 md:p-12">
+              <span className="code-label block mb-4">Introduction</span>
+              <div className="flex items-center gap-4 mb-6">
+                <div className="bg-primary/10 p-4 rounded-xl">
+                  <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <span className="code-label block">GETTING STARTED</span>
-                  <h3 className="text-xl font-bold tracking-tight uppercase">Create Your First Project</h3>
-                </div>
-              </div>
-              
-              <p className="text-muted-foreground mb-8 max-w-md text-sm uppercase tracking-wide">
-                Transform your sustainable design decisions into data-backed validation reports.
-              </p>
-
-              <div className="divider-dashed my-8" />
-
-              <div className="grid md:grid-cols-3 gap-8 mb-8">
-                <div className="border-l-2 border-foreground pl-4">
-                  <span className="gate-number mb-3 inline-block">01</span>
-                  <h4 className="font-bold mb-2 uppercase text-sm">Define Baseline</h4>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Set up your legacy product materials and processes</p>
-                </div>
-                <div className="border-l-2 border-foreground pl-4">
-                  <span className="gate-number mb-3 inline-block">02</span>
-                  <h4 className="font-bold mb-2 uppercase text-sm">Design Alternative</h4>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Add your proposed sustainable redesign</p>
-                </div>
-                <div className="border-l-2 border-foreground pl-4">
-                  <span className="gate-number mb-3 inline-block">03</span>
-                  <h4 className="font-bold mb-2 uppercase text-sm">Generate Report</h4>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Get side-by-side comparison with savings data</p>
+                  <h3 className="text-2xl font-bold tracking-tight">Create Your First Project</h3>
+                  <p className="text-muted-foreground">Transform sustainable design decisions into data-backed reports</p>
                 </div>
               </div>
 
-              <div className="divider-solid my-8" />
+              <div className="grid md:grid-cols-3 gap-6 my-8">
+                <div className="hydra-card p-6">
+                  <span className="corner-dot corner-dot-tr" />
+                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                    <span className="text-lg font-bold text-muted-foreground">01</span>
+                  </div>
+                  <h4 className="font-semibold mb-2">Define Baseline</h4>
+                  <p className="text-sm text-muted-foreground">Set up your legacy product materials and processes</p>
+                </div>
+                <div className="hydra-card p-6">
+                  <span className="corner-dot corner-dot-tr" />
+                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                    <span className="text-lg font-bold text-muted-foreground">02</span>
+                  </div>
+                  <h4 className="font-semibold mb-2">Design Alternative</h4>
+                  <p className="text-sm text-muted-foreground">Add your proposed sustainable redesign</p>
+                </div>
+                <div className="hydra-card p-6">
+                  <span className="corner-dot corner-dot-tr" />
+                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                    <span className="text-lg font-bold text-muted-foreground">03</span>
+                  </div>
+                  <h4 className="font-semibold mb-2">Generate Report</h4>
+                  <p className="text-sm text-muted-foreground">Get side-by-side comparison with savings data</p>
+                </div>
+              </div>
 
               <CreateProjectDialog 
                 onProjectCreated={(id) => setSelectedProjectId(id)}
                 trigger={
-                  <Button className="btn-industrial-orange gap-3 text-sm">
-                    <Plus className="h-4 w-4" strokeWidth={2.5} />
+                  <Button className="gap-2">
+                    <Plus className="h-4 w-4" />
                     Create First Project
-                    <span className="arrow-right" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </Button>
                 }
               />
             </div>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {projects.map((project) => (
               <ProjectCard
                 key={project.id}

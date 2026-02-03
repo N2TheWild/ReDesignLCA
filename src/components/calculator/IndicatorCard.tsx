@@ -74,45 +74,40 @@ export function IndicatorCard({
 }: IndicatorCardProps) {
   const formattedValue = formatValue(value, variant);
 
-  // Generate timestamp for metadata feel
-  const timestamp = new Date().toISOString().slice(11, 19);
-  
   return (
     <div
       className={cn(
-        'relative border-2 border-foreground bg-card p-6 transition-card',
+        'relative rounded-xl border bg-card p-6 transition-all hover:shadow-md',
         variantStyles[variant]
       )}
     >
-      {/* Corner metadata */}
-      <span className="corner-tr code-label">{timestamp}</span>
-      
-      <div className="flex flex-col h-full pt-4">
+      <div className="flex flex-col h-full">
         {/* Icon and Title */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-foreground p-2">
-            <Icon className="h-5 w-5 text-background" strokeWidth={2} />
+        <div className="flex items-center gap-3 mb-4">
+          <div className={cn(
+            'rounded-xl p-2.5',
+            `bg-${variant === 'gwp' ? 'impact-gwp' : variant === 'energy' ? 'impact-energy' : variant === 'water' ? 'impact-water' : 'impact-toxicity'}/10`
+          )}>
+            <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
           </div>
-          <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{title}</p>
+          <p className="text-sm font-medium text-muted-foreground">{title}</p>
         </div>
         
-        <div className="divider-dashed mb-4" />
-        
-        {/* Hero Number - Ultra large display */}
+        {/* Hero Number */}
         <div className="flex-1 flex flex-col justify-end">
           <div className="flex items-baseline gap-2">
             <span className={cn(
-              'font-bold tracking-tighter leading-none animate-fade-in',
+              'font-bold tracking-tight animate-fade-in',
               valueColors[variant],
-              size === 'large' ? 'text-6xl md:text-7xl lg:text-8xl' : 'text-4xl md:text-5xl lg:text-6xl'
+              size === 'large' ? 'text-5xl md:text-6xl' : 'text-3xl md:text-4xl'
             )}>
               {isNegative && value !== 0 && '-'}
               {formattedValue}
             </span>
-            <span className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{unit}</span>
+            <span className="text-sm text-muted-foreground font-medium">{unit}</span>
           </div>
           {isNegative && value !== 0 && (
-            <p className="text-xs font-bold text-success mt-3 uppercase tracking-widest">↓ Carbon Negative</p>
+            <p className="text-sm font-semibold text-success mt-2">Carbon Negative ↓</p>
           )}
         </div>
       </div>

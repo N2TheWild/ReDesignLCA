@@ -44,90 +44,89 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RedesignLab Brutalist Industrial Design System
-   Inspired by airline boarding passes, technical manifests, and industrial documentation
-   "Monorama" aesthetic - stark black-on-white, thermal label printer feel
+/* RedesignLab Clean Corporate Design System
+   Inspired by Hydra - organic shapes, lime accents, modern sustainability aesthetic
 */
 
 @layer base {
   :root {
-    /* Stark White/Grey Foundation - Thermal Print Aesthetic */
-    --background: 0 0% 96%;
-    --foreground: 0 0% 8%;
+    /* Clean White Foundation */
+    --background: 0 0% 98%;
+    --foreground: 210 11% 15%;
 
-    /* Card surfaces - Pure white like inspection tags */
+    /* Card surfaces - Pure white */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
+    --card-foreground: 210 11% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
+    --popover-foreground: 210 11% 15%;
 
-    /* International Orange - High-vis laboratory accent */
-    --primary: 19 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    /* Lime/Chartreuse Green - Primary accent */
+    --primary: 66 70% 54%;
+    --primary-foreground: 210 11% 15%;
 
     /* Light grey for secondary elements */
-    --secondary: 0 0% 94%;
-    --secondary-foreground: 0 0% 8%;
+    --secondary: 210 11% 96%;
+    --secondary-foreground: 210 11% 15%;
 
-    /* Muted surfaces - subtle grey */
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 40%;
+    /* Muted surfaces */
+    --muted: 210 11% 93%;
+    --muted-foreground: 210 11% 45%;
 
-    /* Accent - Pure black */
-    --accent: 0 0% 8%;
-    --accent-foreground: 0 0% 100%;
+    /* Dark Teal/Navy accent for contrast sections */
+    --accent: 180 25% 20%;
+    --accent-foreground: 0 0% 98%;
 
-    /* Destructive - Industrial red */
-    --destructive: 0 72% 51%;
+    /* Destructive - Soft red */
+    --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Success - Industrial green */
-    --success: 142 71% 35%;
+    /* Success - Teal green */
+    --success: 166 72% 35%;
     --success-foreground: 0 0% 100%;
 
-    /* Info - Industrial blue */
-    --info: 217 91% 50%;
+    /* Info - Soft blue */
+    --info: 210 65% 55%;
     --info-foreground: 0 0% 100%;
 
-    /* Warning - Industrial amber */
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 8%;
+    /* Warning - Warm amber */
+    --warning: 38 92% 55%;
+    --warning-foreground: 210 11% 15%;
 
-    /* Borders - Solid black for manifest lines */
-    --border: 0 0% 8%;
-    --input: 0 0% 8%;
-    --ring: 19 100% 50%;
+    /* Borders - Soft grey */
+    --border: 210 11% 85%;
+    --input: 210 11% 85%;
+    --ring: 66 70% 54%;
 
-    /* Sharp corners - Brutalist 0px radius */
-    --radius: 0px;
+    /* Rounded corners - Organic feel */
+    --radius: 8px;
 
-    /* Impact indicator colors - High contrast */
-    --impact-gwp: 142 71% 35%;
-    --impact-energy: 38 92% 50%;
-    --impact-water: 217 91% 50%;
-    --impact-toxicity: 0 72% 51%;
+    /* Impact indicator colors */
+    --impact-gwp: 166 72% 35%;
+    --impact-energy: 38 92% 55%;
+    --impact-water: 210 65% 55%;
+    --impact-toxicity: 0 65% 55%;
 
     /* Chart colors */
-    --chart-primary: 142 71% 35%;
-    --chart-secondary: 217 91% 50%;
-    --chart-accent: 38 92% 50%;
-    --chart-rose: 0 72% 51%;
+    --chart-primary: 166 72% 35%;
+    --chart-secondary: 210 65% 55%;
+    --chart-accent: 38 92% 55%;
+    --chart-rose: 0 65% 55%;
 
-    /* Pro badge - International Orange */
-    --gold: 19 100% 50%;
-    --gold-light: 19 100% 60%;
-    --gold-foreground: 0 0% 100%;
+    /* Pro badge - Lime green */
+    --gold: 66 70% 54%;
+    --gold-light: 66 70% 64%;
+    --gold-foreground: 210 11% 15%;
 
-    /* Sidebar - Pure black manifest */
-    --sidebar-background: 0 0% 4%;
+    /* Sidebar - Dark teal */
+    --sidebar-background: 180 25% 15%;
     --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 19 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 12%;
+    --sidebar-primary: 66 70% 54%;
+    --sidebar-primary-foreground: 210 11% 15%;
+    --sidebar-accent: 180 25% 22%;
     --sidebar-accent-foreground: 0 0% 80%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 19 100% 50%;
+    --sidebar-border: 180 20% 25%;
+    --sidebar-ring: 66 70% 54%;
   }
 }
 
@@ -176,71 +175,92 @@
 }
 
 @layer utilities {
-  /* Manifest-style card - stark inspection tag */
+  /* Clean card with subtle shadow */
   .industrial-card {
-    @apply bg-card border border-foreground p-6;
-    box-shadow: none;
+    @apply bg-card border border-border rounded-lg p-6;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
   }
 
-  /* Brutalist box - sharp edges, no shadows */
+  /* Card with corner indicators */
+  .hydra-card {
+    @apply bg-card border border-border rounded-lg relative;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+  }
+
+  .hydra-card::before {
+    content: '';
+    @apply absolute top-3 right-3 w-2 h-2 rounded-full bg-muted-foreground/30;
+  }
+
+  /* Soft hover effect */
   .brutalist-box {
-    @apply bg-card border border-foreground;
-    box-shadow: none;
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    transition: all 0.2s ease;
   }
 
   .brutalist-box:hover {
     @apply border-primary;
+    box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.08);
   }
 
-  /* Manifest dividers */
+  /* Subtle dividers */
   .divider-solid {
-    @apply border-t border-foreground;
+    @apply border-t border-border;
   }
 
   .divider-dashed {
-    @apply border-t border-dashed border-foreground;
+    @apply border-t border-dashed border-border;
   }
 
-  /* Ultra-large display metrics - boarding pass style */
+  /* Large display metrics */
   .hero-metric {
-    @apply text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none;
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-none;
   }
 
-  /* System metadata label - tiny technical text */
+  /* Small label text */
   .code-label {
-    @apply text-[9px] uppercase tracking-[0.2em] font-bold text-muted-foreground;
+    @apply text-[11px] uppercase tracking-[0.12em] font-medium text-primary;
   }
 
-  /* Gate number badge - manifest identifier */
+  /* Section tag */
   .gate-number {
-    @apply text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 bg-foreground text-background inline-block;
+    @apply text-[11px] font-medium px-3 py-1.5 bg-foreground text-background rounded-full inline-flex items-center gap-1.5;
   }
 
-  /* International Orange accent badge */
-  .badge-orange {
-    @apply text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 bg-primary text-primary-foreground inline-block;
+  /* Lime accent badge */
+  .badge-lime {
+    @apply text-[11px] font-medium px-3 py-1.5 bg-primary text-primary-foreground rounded-full inline-flex items-center gap-1.5;
   }
 
-  /* Thermal print button - stark industrial */
+  /* Clean button */
   .btn-industrial {
-    @apply bg-foreground text-background font-bold uppercase tracking-wider px-6 py-3 border-2 border-foreground;
-    transition: all 0.1s ease;
-    box-shadow: none;
+    @apply bg-foreground text-background font-medium px-5 py-2.5 rounded-full inline-flex items-center gap-2;
+    transition: all 0.2s ease;
   }
 
   .btn-industrial:hover {
-    @apply bg-primary text-primary-foreground border-primary;
+    @apply bg-foreground/90;
   }
 
-  /* International Orange CTA button */
-  .btn-industrial-orange {
-    @apply bg-primary text-primary-foreground font-bold uppercase tracking-wider px-6 py-3 border-2 border-primary;
-    transition: all 0.1s ease;
-    box-shadow: none;
+  /* Lime CTA button */
+  .btn-industrial-lime {
+    @apply bg-primary text-primary-foreground font-medium px-5 py-2.5 rounded-full inline-flex items-center gap-2;
+    transition: all 0.2s ease;
   }
 
-  .btn-industrial-orange:hover {
-    @apply bg-foreground text-background border-foreground;
+  .btn-industrial-lime:hover {
+    @apply bg-primary/90;
+  }
+
+  /* Dark teal section */
+  .section-dark {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  /* Lime section */
+  .section-lime {
+    @apply bg-primary text-primary-foreground;
   }
 
   /* Status indicators */
@@ -248,36 +268,15 @@
     @apply bg-success;
   }
 
-  /* Manifest grid background */
-  .manifest-grid {
-    background-image: 
-      linear-gradient(to right, hsl(var(--foreground) / 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--foreground) / 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
+  /* Corner indicator */
+  .corner-dot {
+    @apply absolute w-2 h-2 rounded-full bg-muted-foreground/30;
   }
 
-  /* Dashed border utilities */
-  .border-dashed-heavy {
-    border-style: dashed;
-    border-width: 1px;
-  }
-
-  /* Corner metadata positioning */
-  .corner-tl {
-    @apply absolute top-2 left-2;
-  }
-  
-  .corner-tr {
-    @apply absolute top-2 right-2;
-  }
-  
-  .corner-bl {
-    @apply absolute bottom-2 left-2;
-  }
-  
-  .corner-br {
-    @apply absolute bottom-2 right-2;
-  }
+  .corner-dot-tl { @apply top-3 left-3; }
+  .corner-dot-tr { @apply top-3 right-3; }
+  .corner-dot-bl { @apply bottom-3 left-3; }
+  .corner-dot-br { @apply bottom-3 right-3; }
 
   /* Legacy class overrides */
   .bento-box {
@@ -297,30 +296,15 @@
   }
 
   .glass {
-    @apply bg-card border border-foreground;
-    box-shadow: none;
+    @apply bg-card/80 backdrop-blur-sm border border-border rounded-lg;
   }
 
   .transition-card {
-    @apply transition-all duration-100 ease-out;
+    @apply transition-all duration-200 ease-out;
   }
 
-  /* Geometric arrow icons */
-  .arrow-right {
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
-    border-left: 10px solid currentColor;
-  }
-
-  .arrow-down {
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 10px solid currentColor;
+  /* Arrow icon */
+  .arrow-icon {
+    @apply inline-flex items-center justify-center;
   }
 }
