@@ -1,94 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* RedesignLab Premium Dark Mode Bento Design System
-   Dark charcoal background with pastel accent colors
+/* RedesignLab Brutalist Industrial Design System
+   Inspired by airline boarding passes, technical manifests, and industrial documentation
 */
 
 @layer base {
   :root {
-    /* Premium Dark Mode - Deep Charcoal Foundation */
-    --background: 0 0% 7%;
-    --foreground: 0 0% 95%;
+    /* Brutalist Industrial - Matte Grey Foundation */
+    --background: 0 0% 90%;
+    --foreground: 0 0% 0%;
 
-    /* Card surfaces - slightly lighter than background */
-    --card: 0 0% 11%;
-    --card-foreground: 0 0% 95%;
+    /* Card surfaces - stark white or light grey */
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 0%;
 
-    --popover: 0 0% 11%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 0%;
 
-    /* Sage Green - Primary accent (pastel) */
-    --primary: 145 35% 55%;
-    --primary-foreground: 0 0% 7%;
+    /* International Orange - Primary accent */
+    --primary: 19 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Muted Blue-Grey for secondary elements */
-    --secondary: 210 15% 20%;
-    --secondary-foreground: 210 15% 80%;
+    /* Neutral grey for secondary elements */
+    --secondary: 0 0% 85%;
+    --secondary-foreground: 0 0% 0%;
 
-    /* Dark muted surfaces */
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    /* Muted surfaces */
+    --muted: 0 0% 80%;
+    --muted-foreground: 0 0% 40%;
 
-    /* Accent - Soft teal */
-    --accent: 175 30% 45%;
+    /* Accent - Darker grey */
+    --accent: 0 0% 20%;
     --accent-foreground: 0 0% 100%;
 
-    /* Dusty Rose for warnings/high impact */
-    --destructive: 350 50% 60%;
+    /* Destructive - Dark red */
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Sage Green for success/low impact */
-    --success: 145 45% 55%;
-    --success-foreground: 0 0% 7%;
+    /* Success - Industrial green */
+    --success: 145 60% 35%;
+    --success-foreground: 0 0% 100%;
 
-    /* Muted Blue for info */
-    --info: 210 40% 55%;
+    /* Info - Industrial blue */
+    --info: 210 80% 45%;
     --info-foreground: 0 0% 100%;
 
-    /* Soft amber for warnings */
-    --warning: 40 65% 55%;
-    --warning-foreground: 0 0% 7%;
+    /* Warning - Industrial amber */
+    --warning: 35 95% 50%;
+    --warning-foreground: 0 0% 0%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 145 35% 55%;
+    /* Borders - Black for maximum contrast */
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 19 100% 50%;
 
-    --radius: 1.5rem;
+    /* Sharp corners - Brutalist */
+    --radius: 0px;
 
-    /* Impact indicator colors - Pastel palette */
-    --impact-gwp: 145 45% 55%;
-    --impact-energy: 40 65% 55%;
-    --impact-water: 210 50% 60%;
-    --impact-toxicity: 280 35% 60%;
+    /* Impact indicator colors - High contrast */
+    --impact-gwp: 145 60% 35%;
+    --impact-energy: 35 95% 50%;
+    --impact-water: 210 80% 45%;
+    --impact-toxicity: 0 70% 45%;
 
-    /* Chart colors - Muted pastels */
-    --chart-primary: 145 45% 55%;
-    --chart-secondary: 210 30% 50%;
-    --chart-accent: 175 30% 50%;
-    --chart-rose: 350 50% 60%;
+    /* Chart colors */
+    --chart-primary: 145 60% 35%;
+    --chart-secondary: 210 80% 45%;
+    --chart-accent: 35 95% 50%;
+    --chart-rose: 0 70% 45%;
 
-    /* Premium Gold for Pro badge */
-    --gold: 45 93% 47%;
-    --gold-light: 48 96% 53%;
-    --gold-foreground: 0 0% 7%;
+    /* Pro badge - International Orange */
+    --gold: 19 100% 50%;
+    --gold-light: 19 100% 60%;
+    --gold-foreground: 0 0% 100%;
 
-    /* Shadows for dark mode */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
-    --shadow-glow: 0 0 40px -10px hsl(145 45% 55% / 0.3);
-
-    /* Sidebar */
-    --sidebar-background: 0 0% 9%;
+    /* Sidebar - Dark variant */
+    --sidebar-background: 0 0% 8%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 145 35% 55%;
-    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-primary: 19 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 15%;
     --sidebar-accent-foreground: 0 0% 80%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 145 35% 55%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 19 100% 50%;
   }
 }
 
@@ -99,104 +97,222 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-family: 'JetBrains Mono', monospace;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Monospace for all text */
+  h1, h2, h3, h4, h5, h6, p, span, div, button, input, label {
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
 @layer utilities {
-  .shadow-card {
-    box-shadow: var(--shadow-md);
+  /* Industrial card styling - No shadows, sharp borders */
+  .industrial-card {
+    @apply bg-card border-2 border-foreground p-4;
+    box-shadow: none;
   }
 
-  .shadow-card-hover {
-    box-shadow: var(--shadow-lg), var(--shadow-glow);
+  .industrial-card-sm {
+    @apply bg-card border border-foreground p-3;
+    box-shadow: none;
   }
 
-  .transition-card {
-    @apply transition-all duration-300 ease-out;
+  /* Brutalist box - Maximum contrast */
+  .brutalist-box {
+    @apply bg-card border-2 border-foreground;
+    box-shadow: 4px 4px 0px hsl(var(--foreground));
   }
 
-  .indicator-pulse {
-    animation: indicator-pulse 2s ease-in-out infinite;
+  .brutalist-box:hover {
+    box-shadow: 6px 6px 0px hsl(var(--foreground));
+    transform: translate(-2px, -2px);
   }
 
-  @keyframes indicator-pulse {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.7;
-    }
+  /* Technical dividers */
+  .divider-solid {
+    @apply border-t border-foreground;
   }
 
-  /* Premium glassmorphism effect */
-  .glass {
-    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  .divider-dashed {
+    @apply border-t border-dashed border-foreground;
   }
 
-  .glass-strong {
-    @apply backdrop-blur-2xl bg-card/90 border border-border/30;
+  .divider-thick {
+    @apply border-t-2 border-foreground;
   }
 
-  /* Bento box styling */
+  /* Hero alphanumeric styling */
+  .hero-metric {
+    @apply text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .hero-metric-xl {
+    @apply text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Code-like labels */
+  .code-label {
+    @apply text-[10px] uppercase tracking-[0.2em] font-medium text-muted-foreground;
+  }
+
+  /* Ticket/Tag styling */
+  .ticket-stub {
+    @apply relative bg-card border-2 border-foreground overflow-hidden;
+  }
+
+  .ticket-stub::before {
+    content: '';
+    @apply absolute left-0 top-1/2 w-4 h-8 -translate-y-1/2 -translate-x-1/2 bg-background rounded-full border-2 border-foreground;
+  }
+
+  .ticket-stub::after {
+    content: '';
+    @apply absolute right-0 top-1/2 w-4 h-8 -translate-y-1/2 translate-x-1/2 bg-background rounded-full border-2 border-foreground;
+  }
+
+  /* Inspection tag styling */
+  .inspection-tag {
+    @apply bg-card border-2 border-foreground relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+
+  /* Barcode decoration */
+  .barcode {
+    @apply h-8 flex items-end gap-px;
+  }
+
+  .barcode-line {
+    @apply bg-foreground;
+    width: 2px;
+  }
+
+  /* Timestamp styling */
+  .timestamp {
+    @apply text-[9px] font-mono uppercase tracking-wider text-muted-foreground;
+  }
+
+  /* Gate/Section number styling */
+  .gate-number {
+    @apply text-xs font-bold uppercase tracking-wider px-2 py-1 bg-accent text-accent-foreground;
+  }
+
+  /* Orange accent backgrounds */
+  .bg-accent-orange {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  /* Grey-on-grey subtle variants */
+  .card-subtle {
+    @apply bg-secondary/50 border border-muted-foreground/30;
+  }
+
+  /* Print-inspired grid lines */
+  .grid-lines {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Thick stroke arrows/icons */
+  .icon-thick svg {
+    stroke-width: 3;
+  }
+
+  /* Industrial button */
+  .btn-industrial {
+    @apply bg-foreground text-background font-bold uppercase tracking-wider px-6 py-3 border-2 border-foreground;
+    transition: all 0.1s ease;
+  }
+
+  .btn-industrial:hover {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+
+  /* Orange industrial button */
+  .btn-industrial-orange {
+    @apply bg-primary text-primary-foreground font-bold uppercase tracking-wider px-6 py-3 border-2 border-primary;
+    transition: all 0.1s ease;
+  }
+
+  .btn-industrial-orange:hover {
+    @apply bg-foreground text-background border-foreground;
+  }
+
+  /* Status indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-active {
+    @apply bg-success;
+  }
+
+  .status-warning {
+    @apply bg-warning;
+  }
+
+  .status-error {
+    @apply bg-destructive;
+  }
+
+  /* Perforated edge effect */
+  .perforated-edge {
+    background-image: radial-gradient(circle, hsl(var(--background)) 3px, transparent 3px);
+    background-size: 12px 12px;
+    background-position: 0 0;
+  }
+
+  /* Legacy class overrides for backward compatibility */
   .bento-box {
-    @apply rounded-3xl bg-card border border-border/50 p-6 transition-card hover:shadow-card-hover;
+    @apply industrial-card;
   }
 
   .bento-box-lg {
-    @apply rounded-3xl bg-card border border-border/50 p-8 transition-card hover:shadow-card-hover;
+    @apply industrial-card p-6;
   }
 
-  /* Hero number styling */
   .hero-number {
-    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
+    @apply hero-metric;
   }
 
   .hero-number-xl {
-    @apply text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight;
+    @apply hero-metric-xl;
   }
 
-  /* Gradient backgrounds */
   .gradient-sage {
-    background: linear-gradient(135deg, hsl(145 35% 55%) 0%, hsl(145 45% 45%) 100%);
+    @apply bg-primary;
   }
 
-  .gradient-dark {
-    background: linear-gradient(180deg, hsl(0 0% 7%) 0%, hsl(0 0% 11%) 100%);
-  }
-
-  .gradient-card {
-    background: linear-gradient(135deg, hsl(0 0% 13%) 0%, hsl(0 0% 11%) 100%);
-  }
-
-  /* Text gradients */
   .text-gradient-sage {
-    @apply bg-gradient-to-r from-[hsl(145,45%,55%)] to-[hsl(175,35%,55%)] bg-clip-text text-transparent;
+    @apply text-primary;
   }
 
-  /* Premium gold gradient for Pro badge */
   .text-gradient-gold {
-    @apply bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-300 bg-clip-text text-transparent;
+    @apply text-primary;
   }
 
   .gradient-gold {
-    background: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(48 96% 53%) 50%, hsl(38 92% 50%) 100%);
+    @apply bg-primary;
   }
 
-  /* Subtle glow effects */
-  .glow-sage {
-    box-shadow: 0 0 60px -15px hsl(145 45% 55% / 0.4);
+  .glass {
+    @apply bg-card border border-foreground;
   }
 
-  .glow-rose {
-    box-shadow: 0 0 60px -15px hsl(350 50% 60% / 0.4);
+  .glass-strong {
+    @apply bg-card border-2 border-foreground;
   }
 
-  .glow-blue {
-    box-shadow: 0 0 60px -15px hsl(210 50% 60% / 0.4);
+  .shadow-card, .shadow-card-hover, .glow-sage, .glow-rose, .glow-blue, .glow-gold {
+    box-shadow: none;
   }
 
-  .glow-gold {
-    box-shadow: 0 0 40px -10px hsl(45 100% 50% / 0.4);
+  .transition-card {
+    @apply transition-all duration-150 ease-out;
   }
 }
