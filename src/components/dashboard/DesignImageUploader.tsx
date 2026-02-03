@@ -1,8 +1,9 @@
 import { useState, useRef } from 'react';
-import { Upload, X, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { X, Image as ImageIcon, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { useSignedImageUrl, extractFilePath } from '@/hooks/useSignedImageUrl';
 
 interface DesignImageUploaderProps {
   projectId: string;
@@ -20,6 +21,10 @@ export const DesignImageUploader = ({
   const [isUploading, setIsUploading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Extract file path and generate signed URL for display
+  const filePath = extractFilePath(currentImageUrl);
+  const { signedUrl, isLoading: isLoadingUrl } = useSignedImageUrl(filePath);
 
   const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -51,21 +56,17 @@ export const DesignImageUploader = ({
 
       if (uploadError) throw uploadError;
 
-      // Get public URL
-      const { data: { publicUrl } } = supabase.storage
-        .from('project-images')
-        .getPublicUrl(fileName);
-
-      // Update project with image URL
+      // Store the file PATH (not URL) in the database
+      // Signed URLs will be generated on-demand when displaying
       const updateField = tabType === 'legacy' ? 'legacy_image_url' : 'proposed_image_url';
       const { error: updateError } = await supabase
         .from('projects')
-        .update({ [updateField]: publicUrl })
+        .update({ [updateField]: fileName })
         .eq('id', projectId);
 
       if (updateError) throw updateError;
 
-      onImageUpdate(publicUrl);
+      onImageUpdate(fileName);
       toast.success('Image uploaded successfully');
     } catch (error) {
       console.error('Upload error:', error);
@@ -80,19 +81,15 @@ export const DesignImageUploader = ({
   };
 
   const handleRemoveImage = async () => {
-    if (!currentImageUrl) return;
+    if (!filePath) return;
 
     setIsDeleting(true);
 
     try {
-      // Extract file path from URL
-      const urlParts = currentImageUrl.split('/project-images/');
-      if (urlParts.length > 1) {
-        const filePath = decodeURIComponent(urlParts[1]);
-        await supabase.storage.from('project-images').remove([filePath]);
-      }
+      // Remove file from storage
+      await supabase.storage.from('project-images').remove([filePath]);
 
-      // Update project to remove image URL
+      // Update project to remove image path
       const updateField = tabType === 'legacy' ? 'legacy_image_url' : 'proposed_image_url';
       const { error: updateError } = await supabase
         .from('projects')
@@ -118,12 +115,22 @@ export const DesignImageUploader = ({
       </p>
       
       {currentImageUrl ? (
-        <div className="relative group rounded-lg overflow-hidden border border-border bg-muted/20">
-          <img
-            src={currentImageUrl}
-            alt={`${tabType} design`}
-            className="w-full h-48 object-contain bg-background"
-          />
+        <div className="relative group overflow-hidden border border-border bg-muted/20">
+          {isLoadingUrl ? (
+            <div className="w-full h-48 flex items-center justify-center bg-background">
+              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            </div>
+          ) : signedUrl ? (
+            <img
+              src={signedUrl}
+              alt={`${tabType} design`}
+              className="w-full h-48 object-contain bg-background"
+            />
+          ) : (
+            <div className="w-full h-48 flex items-center justify-center bg-background">
+              <span className="text-sm text-muted-foreground">Failed to load image</span>
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
             <Button
               variant="destructive"
@@ -144,7 +151,7 @@ export const DesignImageUploader = ({
         <label
           className={`
             flex flex-col items-center justify-center w-full h-32 
-            border-2 border-dashed border-border rounded-lg 
+            border-2 border-dashed border-border 
             bg-muted/10 hover:bg-muted/20 transition-colors cursor-pointer
             ${isUploading ? 'pointer-events-none opacity-50' : ''}
           `}
@@ -164,7 +171,7 @@ export const DesignImageUploader = ({
             </>
           ) : (
             <>
-              <div className="rounded-full bg-muted p-3 mb-2">
+              <div className="bg-muted p-3 mb-2">
                 <ImageIcon className="h-6 w-6 text-muted-foreground" />
               </div>
               <span className="text-sm text-muted-foreground">

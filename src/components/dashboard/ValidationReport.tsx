@@ -1,4 +1,4 @@
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, ImageIcon, Wrench, Package } from 'lucide-react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package } from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -11,6 +11,7 @@ import {
   PieChart,
   Pie,
 } from 'recharts';
+import { SignedImage } from './SignedImage';
 
 interface ValidationReportProps {
   legacyTotals: {
@@ -180,22 +181,14 @@ export const ValidationReport = ({
           </div>
           
           {/* Image */}
-          {legacyImageUrl ? (
-            <div className="rounded-2xl overflow-hidden border border-border/50 bg-muted/20 mb-6">
-              <img
-                src={legacyImageUrl}
-                alt="Legacy product design"
-                className="w-full h-44 object-contain bg-background"
-              />
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-border/50 bg-muted/10 h-44 flex items-center justify-center mb-6">
-              <div className="text-center">
-                <ImageIcon className="h-10 w-10 text-muted-foreground/30 mx-auto mb-2" />
-                <span className="text-sm text-muted-foreground/50">No image uploaded</span>
-              </div>
-            </div>
-          )}
+          <div className="overflow-hidden border border-border/50 bg-muted/20 mb-6">
+            <SignedImage
+              filePath={legacyImageUrl}
+              alt="Legacy product design"
+              className="w-full h-44 object-contain bg-background"
+              fallbackClassName="h-44"
+            />
+          </div>
 
           {/* Eco-Indicators */}
           <div className="grid grid-cols-2 gap-3">
@@ -228,22 +221,14 @@ export const ValidationReport = ({
           </div>
           
           {/* Image */}
-          {proposedImageUrl ? (
-            <div className="rounded-2xl overflow-hidden border border-border/50 bg-muted/20 mb-6">
-              <img
-                src={proposedImageUrl}
-                alt="Proposed product design"
-                className="w-full h-44 object-contain bg-background"
-              />
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-border/50 bg-muted/10 h-44 flex items-center justify-center mb-6">
-              <div className="text-center">
-                <ImageIcon className="h-10 w-10 text-muted-foreground/30 mx-auto mb-2" />
-                <span className="text-sm text-muted-foreground/50">No image uploaded</span>
-              </div>
-            </div>
-          )}
+          <div className="overflow-hidden border border-border/50 bg-muted/20 mb-6">
+            <SignedImage
+              filePath={proposedImageUrl}
+              alt="Proposed product design"
+              className="w-full h-44 object-contain bg-background"
+              fallbackClassName="h-44"
+            />
+          </div>
 
           {/* Eco-Indicators with improvement badges */}
           <div className="grid grid-cols-2 gap-3">
