@@ -11,6 +11,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { lovable } from '@/integrations/lovable/index';
+import { 
+  SpiralIcon, 
+  DotGridIcon, 
+  WaveIcon, 
+  HexagonIcon, 
+  CircleGridIcon,
+  DiagonalStripesIcon 
+} from '@/components/decorative/GeometricIcons';
 
 const authSchema = z.object({
   email: z.string().email('Invalid email format'),
@@ -95,8 +103,18 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6">
-      <div className="w-full max-w-sm">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
+      {/* Decorative geometric icons */}
+      <div className="absolute inset-0 pointer-events-none">
+        <SpiralIcon className="absolute top-[10%] left-[8%] text-foreground/10" size={64} />
+        <DotGridIcon className="absolute top-[15%] right-[12%] text-foreground/8" size={56} />
+        <WaveIcon className="absolute bottom-[20%] left-[5%] text-foreground/10" size={72} />
+        <HexagonIcon className="absolute bottom-[15%] right-[8%] text-foreground/8" size={60} />
+        <CircleGridIcon className="absolute top-[50%] left-[3%] text-foreground/6" size={48} />
+        <DiagonalStripesIcon className="absolute top-[60%] right-[5%] text-foreground/6" size={52} />
+      </div>
+
+      <div className="w-full max-w-sm relative z-10">
         {/* Header */}
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold tracking-tight mb-2">REDESIGN LCA</h1>
