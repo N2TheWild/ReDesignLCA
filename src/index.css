@@ -50,83 +50,83 @@
 
 @layer base {
   :root {
-    /* Brutalist Industrial - Matte Grey Foundation */
-    --background: 0 0% 90%;
-    --foreground: 0 0% 0%;
+    /* Light Grey Foundation - Clean Industrial */
+    --background: 0 0% 88%;
+    --foreground: 0 0% 13%;
 
-    /* Card surfaces - stark white or light grey */
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 0%;
+    /* Card surfaces - Pure white */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
 
-    --popover: 0 0% 98%;
-    --popover-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
 
-    /* International Orange - Primary accent */
-    --primary: 19 100% 50%;
+    /* Burnt Orange/Terracotta - Primary accent */
+    --primary: 16 76% 52%;
     --primary-foreground: 0 0% 100%;
 
-    /* Neutral grey for secondary elements */
-    --secondary: 0 0% 85%;
-    --secondary-foreground: 0 0% 0%;
+    /* Light grey for secondary elements */
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 13%;
 
     /* Muted surfaces */
-    --muted: 0 0% 80%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 0 0% 82%;
+    --muted-foreground: 0 0% 45%;
 
-    /* Accent - Darker grey */
-    --accent: 0 0% 20%;
+    /* Accent - Dark charcoal */
+    --accent: 0 0% 18%;
     --accent-foreground: 0 0% 100%;
 
-    /* Destructive - Dark red */
-    --destructive: 0 70% 45%;
+    /* Destructive - Muted red */
+    --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Success - Industrial green */
-    --success: 145 60% 35%;
+    /* Success - Muted green */
+    --success: 145 45% 38%;
     --success-foreground: 0 0% 100%;
 
-    /* Info - Industrial blue */
-    --info: 210 80% 45%;
+    /* Info - Muted blue */
+    --info: 210 55% 50%;
     --info-foreground: 0 0% 100%;
 
-    /* Warning - Industrial amber */
-    --warning: 35 95% 50%;
-    --warning-foreground: 0 0% 0%;
+    /* Warning - Warm amber */
+    --warning: 35 85% 52%;
+    --warning-foreground: 0 0% 13%;
 
-    /* Borders - Black for maximum contrast */
-    --border: 0 0% 0%;
-    --input: 0 0% 0%;
-    --ring: 19 100% 50%;
+    /* Borders - Soft charcoal */
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 16 76% 52%;
 
     /* Sharp corners - Brutalist */
     --radius: 0px;
 
-    /* Impact indicator colors - High contrast */
-    --impact-gwp: 145 60% 35%;
-    --impact-energy: 35 95% 50%;
-    --impact-water: 210 80% 45%;
-    --impact-toxicity: 0 70% 45%;
+    /* Impact indicator colors */
+    --impact-gwp: 145 45% 38%;
+    --impact-energy: 35 85% 52%;
+    --impact-water: 210 55% 50%;
+    --impact-toxicity: 0 65% 45%;
 
     /* Chart colors */
-    --chart-primary: 145 60% 35%;
-    --chart-secondary: 210 80% 45%;
-    --chart-accent: 35 95% 50%;
-    --chart-rose: 0 70% 45%;
+    --chart-primary: 145 45% 38%;
+    --chart-secondary: 210 55% 50%;
+    --chart-accent: 35 85% 52%;
+    --chart-rose: 0 65% 45%;
 
-    /* Pro badge - International Orange */
-    --gold: 19 100% 50%;
-    --gold-light: 19 100% 60%;
+    /* Pro badge - Burnt Orange */
+    --gold: 16 76% 52%;
+    --gold-light: 16 76% 62%;
     --gold-foreground: 0 0% 100%;
 
     /* Sidebar - Dark variant */
-    --sidebar-background: 0 0% 8%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 19 100% 50%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 16 76% 52%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 80%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 19 100% 50%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 0 0% 75%;
+    --sidebar-border: 0 0% 22%;
+    --sidebar-ring: 16 76% 52%;
   }
 }
 
