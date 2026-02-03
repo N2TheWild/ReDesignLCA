@@ -1,4 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+/* NK57 Monospace Font Family */
+@font-face {
+  font-family: 'NK57 Monospace';
+  src: url('/fonts/NK57_Monospace_Sc_Lt.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NK57 Monospace';
+  src: url('/fonts/NK57_Monospace_Sc_Bk.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NK57 Monospace';
+  src: url('/fonts/NK57_Monospace_Sc_Bd.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* NK57 Monospace Condensed */
+@font-face {
+  font-family: 'NK57 Monospace Condensed';
+  src: url('/fonts/NK57_Monospace_Cd_Lt.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NK57 Monospace Condensed';
+  src: url('/fonts/NK57_Monospace_Cd_Bd.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -97,13 +137,40 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'JetBrains Mono', monospace;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: 'NK57 Monospace', monospace;
   }
 
-  /* Monospace for all text */
-  h1, h2, h3, h4, h5, h6, p, span, div, button, input, label {
-    font-family: 'JetBrains Mono', monospace;
+  /* Typography Hierarchy using NK57 Monospace */
+  h1 {
+    font-family: 'NK57 Monospace', monospace;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  h2, h3 {
+    font-family: 'NK57 Monospace', monospace;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  h4, h5, h6 {
+    font-family: 'NK57 Monospace', monospace;
+    font-weight: 400;
+  }
+
+  p, span, div, button, input, label, a {
+    font-family: 'NK57 Monospace', monospace;
+    font-weight: 400;
+  }
+
+  /* Condensed variant for dense data displays */
+  .font-condensed {
+    font-family: 'NK57 Monospace Condensed', monospace;
+  }
+
+  /* Light weight for subtle text */
+  .font-light {
+    font-weight: 300;
   }
 }
 
