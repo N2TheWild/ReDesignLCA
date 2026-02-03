@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"JetBrains Mono"', 'monospace'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"NK57 Monospace"', 'monospace'],
+        mono: ['"NK57 Monospace"', 'monospace'],
+        condensed: ['"NK57 Monospace Condensed"', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
