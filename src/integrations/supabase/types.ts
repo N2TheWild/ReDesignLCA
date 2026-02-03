@@ -129,6 +129,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_profile_subscription_end: {
+        Args: { p_user_id: string }
+        Returns: string
+      }
+      get_profile_subscription_plan: {
+        Args: { p_user_id: string }
+        Returns: string
+      }
       user_owns_project: { Args: { project_id: string }; Returns: boolean }
     }
     Enums: {
