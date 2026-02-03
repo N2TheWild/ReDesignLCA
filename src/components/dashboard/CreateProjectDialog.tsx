@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -8,7 +8,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -45,7 +44,7 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
     e.preventDefault();
     
     if (!name.trim()) {
-      toast.error('Please enter a project name');
+      toast.error('PROJECT_NAME_REQUIRED');
       return;
     }
 
@@ -55,69 +54,80 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
         description: description.trim() || undefined,
       });
       
-      toast.success('Project created successfully');
+      toast.success('PROJECT_CREATED');
       setOpen(false);
       setName('');
       setDescription('');
       
-      // Navigate to the new project
       if (onProjectCreated && newProject?.id) {
         onProjectCreated(newProject.id);
       }
     } catch (error) {
-      toast.error('Failed to create project');
+      toast.error('CREATE_FAILED');
     }
   };
 
   const defaultTrigger = (
-    <Button className="gradient-sage text-primary-foreground">
-      <Plus className="h-4 w-4 mr-2" />
-      New Project
+    <Button className="btn-industrial-orange gap-2">
+      <Plus className="h-5 w-5" strokeWidth={3} />
+      NEW_PROJECT
+      <ArrowUpRight className="h-5 w-5" strokeWidth={3} />
     </Button>
   );
 
   return (
     <>
-      <div onClick={handleTriggerClick}>
+      <div onClick={handleTriggerClick} className="cursor-pointer">
         {trigger || defaultTrigger}
       </div>
       
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px] border-2 border-foreground rounded-none bg-card">
           <form onSubmit={handleSubmit}>
-            <DialogHeader>
-              <DialogTitle>Create New Project</DialogTitle>
-              <DialogDescription>
-                Start a new LCA validation project to compare legacy and proposed material choices.
+            <DialogHeader className="border-b-2 border-dashed border-foreground pb-4">
+              <DialogTitle className="font-extrabold uppercase tracking-tight">CREATE_NEW_PROJECT</DialogTitle>
+              <DialogDescription className="font-medium text-sm">
+                START A NEW LCA VALIDATION PROJECT TO COMPARE LEGACY AND PROPOSED MATERIAL CHOICES.
               </DialogDescription>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
+            <div className="grid gap-4 py-6">
               <div className="grid gap-2">
-                <Label htmlFor="name">Project Name</Label>
+                <Label htmlFor="name" className="code-label">PROJECT_NAME</Label>
                 <Input
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Smartphone Enclosure Redesign"
+                  placeholder="E.G., SMARTPHONE_ENCLOSURE_REDESIGN"
+                  className="h-12 border-2 border-foreground rounded-none font-mono uppercase focus:border-primary"
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="description">Description (optional)</Label>
+                <Label htmlFor="description" className="code-label">DESCRIPTION (OPTIONAL)</Label>
                 <Textarea
                   id="description"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Brief description of the project goals..."
+                  placeholder="BRIEF DESCRIPTION OF PROJECT GOALS..."
                   rows={3}
+                  className="border-2 border-foreground rounded-none font-mono uppercase focus:border-primary resize-none"
                 />
               </div>
             </div>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-                Cancel
+            <DialogFooter className="border-t-2 border-dashed border-foreground pt-4">
+              <Button 
+                type="button" 
+                variant="outline" 
+                onClick={() => setOpen(false)}
+                className="border-2 border-foreground rounded-none font-bold uppercase"
+              >
+                CANCEL
               </Button>
-              <Button type="submit" disabled={createProject.isPending}>
-                {createProject.isPending ? 'Creating...' : 'Create Project'}
+              <Button 
+                type="submit" 
+                disabled={createProject.isPending}
+                className="btn-industrial-orange rounded-none"
+              >
+                {createProject.isPending ? 'CREATING...' : 'CREATE_PROJECT'}
               </Button>
             </DialogFooter>
           </form>

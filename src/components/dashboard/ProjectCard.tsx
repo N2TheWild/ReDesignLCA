@@ -1,6 +1,5 @@
 import { formatDistanceToNow, format } from 'date-fns';
-import { ChevronRight, Trash2, ImageIcon, Calendar } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ChevronRight, Trash2, ImageIcon, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Project, useDeleteProject } from '@/hooks/useProjects';
 import { toast } from 'sonner';
@@ -23,93 +22,93 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
   const deleteProject = useDeleteProject();
+  const projectCode = project.id.substring(0, 8).toUpperCase();
 
   const handleDelete = async () => {
     try {
       await deleteProject.mutateAsync(project.id);
-      toast.success('Project deleted');
+      toast.success('PROJECT_DELETED');
     } catch (error) {
-      toast.error('Failed to delete project');
+      toast.error('DELETE_FAILED');
     }
   };
 
   return (
-    <div className="group bento-box overflow-hidden cursor-pointer hover:glow-sage">
-      {/* Legacy Image Preview */}
+    <div className="group bg-card border-2 border-foreground overflow-hidden transition-all duration-150 hover:shadow-brutal hover:-translate-x-1 hover:-translate-y-1">
+      {/* Image Preview */}
       {project.legacy_image_url ? (
         <div 
-          className="h-36 rounded-2xl overflow-hidden mb-4 -mx-2 -mt-2"
+          className="h-32 border-b-2 border-foreground overflow-hidden cursor-pointer"
           onClick={() => onSelect(project.id)}
         >
           <img
             src={project.legacy_image_url}
             alt={`${project.name} design`}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
           />
         </div>
       ) : (
         <div 
-          className="h-36 rounded-2xl bg-muted/30 flex items-center justify-center mb-4 -mx-2 -mt-2"
+          className="h-32 bg-secondary/50 border-b-2 border-foreground flex items-center justify-center cursor-pointer"
           onClick={() => onSelect(project.id)}
         >
           <div className="text-center">
-            <ImageIcon className="h-10 w-10 text-muted-foreground/30 mx-auto mb-2" />
-            <span className="text-sm text-muted-foreground/50">No design image</span>
+            <ImageIcon className="h-8 w-8 text-muted-foreground/40 mx-auto mb-1" strokeWidth={2} />
+            <span className="text-xs text-muted-foreground/50 font-bold">NO_IMAGE</span>
           </div>
         </div>
       )}
       
       {/* Content */}
-      <div className="flex items-start justify-between">
-        <div onClick={() => onSelect(project.id)}>
-          <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
-          <p className="text-sm text-muted-foreground">
-            Updated {formatDistanceToNow(new Date(project.updated_at), { addSuffix: true })}
-          </p>
-        </div>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="opacity-0 group-hover:opacity-100 transition-opacity h-9 w-9 rounded-xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent className="rounded-3xl" onClick={(e) => e.stopPropagation()}>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Delete Project</AlertDialogTitle>
-              <AlertDialogDescription>
-                Are you sure you want to delete "{project.name}"? This action cannot be undone.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel className="rounded-xl">Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={handleDelete}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-xl"
+      <div className="p-4">
+        <div className="flex items-start justify-between mb-3">
+          <div onClick={() => onSelect(project.id)} className="cursor-pointer flex-1">
+            <span className="code-label block mb-1">PROJECT_ID: {projectCode}</span>
+            <h3 className="text-lg font-extrabold uppercase tracking-tight">{project.name.replace(/ /g, '_')}</h3>
+          </div>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8 hover:bg-destructive hover:text-destructive-foreground"
+                onClick={(e) => e.stopPropagation()}
               >
-                Delete
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
-      
-      {project.description && (
-        <p className="text-sm text-muted-foreground line-clamp-2 mt-3" onClick={() => onSelect(project.id)}>
-          {project.description}
-        </p>
-      )}
-      
-      <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50" onClick={() => onSelect(project.id)}>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Calendar className="h-3.5 w-3.5" />
-          {format(new Date(project.created_at), 'MMM d, yyyy')}
+                <Trash2 className="h-4 w-4" strokeWidth={3} />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="border-2 border-foreground rounded-none" onClick={(e) => e.stopPropagation()}>
+              <AlertDialogHeader>
+                <AlertDialogTitle className="font-extrabold uppercase">DELETE_PROJECT</AlertDialogTitle>
+                <AlertDialogDescription className="font-medium">
+                  CONFIRM DELETION OF "{project.name.toUpperCase()}"? THIS ACTION IS IRREVERSIBLE.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="border-2 border-foreground rounded-none font-bold uppercase">CANCEL</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDelete}
+                  className="bg-destructive text-destructive-foreground rounded-none font-bold uppercase"
+                >
+                  DELETE
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
-        <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+        
+        {project.description && (
+          <p className="text-xs text-muted-foreground font-medium line-clamp-2 mb-3 uppercase" onClick={() => onSelect(project.id)}>
+            {project.description}
+          </p>
+        )}
+        
+        <div className="flex items-center justify-between pt-3 border-t border-dashed border-foreground/50" onClick={() => onSelect(project.id)}>
+          <span className="code-label">
+            {format(new Date(project.created_at), 'yyyy.MM.dd')}
+          </span>
+          <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" strokeWidth={3} />
+        </div>
       </div>
     </div>
   );
