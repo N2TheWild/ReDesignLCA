@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Recycle, Check, Sparkles, Zap, Crown, Loader2 } from 'lucide-react';
+import { Recycle, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -28,7 +28,6 @@ const Pricing = () => {
       price: '$0',
       period: '/forever',
       description: 'Get started with basic validation',
-      icon: Zap,
       features: [
         '1 validation project',
         'Basic LCA calculations',
@@ -36,15 +35,13 @@ const Pricing = () => {
         'Legacy vs Proposed comparison',
       ],
       cta: subscriptionPlan === 'free' ? 'Current Plan' : 'Downgrade',
-      variant: 'outline' as const,
     },
     {
       id: 'monthly' as SubscriptionPlan,
-      name: 'Monthly',
+      name: 'Pro Monthly',
       price: '$20',
       period: '/month',
       description: 'For active product designers',
-      icon: Sparkles,
       features: [
         'Unlimited projects',
         'PDF export reports',
@@ -53,26 +50,22 @@ const Pricing = () => {
         'Full manufacturing data',
       ],
       cta: subscriptionPlan === 'monthly' ? 'Current Plan' : 'Upgrade',
-      variant: 'default' as const,
       popular: !isAnnual,
     },
     {
       id: 'annual' as SubscriptionPlan,
-      name: 'Annual',
+      name: 'Pro Annual',
       price: '$160',
       period: '/year',
-      description: 'Best value for teams',
-      icon: Crown,
+      description: 'Best value — save 33%',
       features: [
         'Everything in Monthly',
-        'Early Access to new data',
+        'Early access to new data',
         'New manufacturing processes',
         'Beta feature access',
         'Priority support',
-        'Save $80/year',
       ],
       cta: subscriptionPlan === 'annual' ? 'Current Plan' : 'Upgrade',
-      variant: 'default' as const,
       popular: isAnnual,
     },
   ];
@@ -84,24 +77,23 @@ const Pricing = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
-        <div className="container max-w-7xl mx-auto px-4 py-4">
-          <Link to="/" className="flex items-center gap-3 justify-center hover:opacity-80 transition-opacity">
-            <div className="rounded-2xl gradient-sage p-2.5">
-              <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
+      <header className="border-b border-foreground bg-card sticky top-0 z-10">
+        <div className="container max-w-5xl mx-auto px-6 py-4">
+          <Link to="/" className="flex items-center gap-3 justify-center hover:opacity-70 transition-opacity">
+            <div className="bg-primary p-2">
+              <Recycle className="h-4 w-4 text-primary-foreground" strokeWidth={2} />
             </div>
-            <h1 className="text-xl font-bold text-foreground tracking-tight">ReDesign LCA</h1>
+            <h1 className="text-lg font-bold tracking-tight">REDESIGN LCA</h1>
           </Link>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="container max-w-5xl mx-auto px-4 py-16">
+      <main className="container max-w-4xl mx-auto px-6 py-16">
         {/* Hero */}
-        <div className="text-center mb-12 animate-fade-in">
-          <h2 className="hero-number text-gradient-sage mb-4">Simple Pricing</h2>
-          <p className="text-xl text-muted-foreground max-w-lg mx-auto">
-            Choose the plan that fits your sustainability validation needs
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold tracking-tight mb-3">Simple Pricing</h2>
+          <p className="text-muted-foreground">
+            Choose the plan that fits your needs
           </p>
         </div>
 
@@ -109,7 +101,7 @@ const Pricing = () => {
         <div className="flex items-center justify-center gap-4 mb-12">
           <Label 
             htmlFor="billing-toggle" 
-            className={`text-sm font-medium transition-colors ${!isAnnual ? 'text-foreground' : 'text-muted-foreground'}`}
+            className={`text-sm font-medium ${!isAnnual ? 'text-foreground' : 'text-muted-foreground'}`}
           >
             Monthly
           </Label>
@@ -120,71 +112,63 @@ const Pricing = () => {
           />
           <Label 
             htmlFor="billing-toggle" 
-            className={`text-sm font-medium transition-colors ${isAnnual ? 'text-foreground' : 'text-muted-foreground'}`}
+            className={`text-sm font-medium ${isAnnual ? 'text-foreground' : 'text-muted-foreground'}`}
           >
             Annual
-            <span className="ml-2 text-xs text-primary font-semibold">Save 33%</span>
+            <span className="ml-2 text-xs text-primary font-medium">Save 33%</span>
           </Label>
         </div>
 
         {/* Pricing Cards */}
-        <div className={`grid gap-6 ${displayedPlans.length === 2 ? 'md:grid-cols-2 max-w-3xl mx-auto' : 'md:grid-cols-3'}`}>
-          {displayedPlans.map((plan, index) => {
-            const Icon = plan.icon;
+        <div className={`grid gap-6 ${displayedPlans.length === 2 ? 'md:grid-cols-2 max-w-2xl mx-auto' : 'md:grid-cols-3'}`}>
+          {displayedPlans.map((plan) => {
             const isCurrentPlan = subscriptionPlan === plan.id;
             
             return (
               <div
                 key={plan.id}
-                className={`bento-box relative animate-fade-in-up ${
-                  plan.popular ? 'glow-sage border-primary/50' : ''
+                className={`border bg-card p-6 relative ${
+                  plan.popular ? 'border-primary' : 'border-foreground/30'
                 }`}
-                style={{ animationDelay: `${index * 100}ms` }}
               >
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                      Most Popular
+                  <div className="absolute -top-3 left-4">
+                    <span className="bg-primary text-primary-foreground text-xs font-medium px-3 py-1">
+                      Popular
                     </span>
                   </div>
                 )}
 
-                <div className="text-center mb-6">
-                  <div className={`inline-flex items-center justify-center rounded-2xl p-3 mb-4 ${
-                    plan.popular ? 'bg-primary/20' : 'bg-muted/50'
-                  }`}>
-                    <Icon className={`h-6 w-6 ${plan.popular ? 'text-primary' : 'text-muted-foreground'}`} />
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
+                <div className="mb-6">
+                  <h3 className="text-lg font-bold mb-1">{plan.name}</h3>
+                  <p className="text-xs text-muted-foreground">{plan.description}</p>
                 </div>
 
-                <div className="text-center mb-6">
-                  <span className="text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-muted-foreground">{plan.period}</span>
+                <div className="mb-6">
+                  <span className="text-3xl font-bold">{plan.price}</span>
+                  <span className="text-muted-foreground text-sm">{plan.period}</span>
                 </div>
 
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-sm">
-                      <div className={`rounded-full p-1 ${plan.popular ? 'bg-primary/20' : 'bg-muted/50'}`}>
-                        <Check className={`h-3 w-3 ${plan.popular ? 'text-primary' : 'text-muted-foreground'}`} />
-                      </div>
-                      <span className="text-foreground">{feature}</span>
+                    <li key={feature} className="flex items-start gap-2 text-sm">
+                      <Check className={`h-4 w-4 mt-0.5 flex-shrink-0 ${plan.popular ? 'text-primary' : 'text-muted-foreground'}`} />
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 <Button
-                  className={`w-full rounded-xl py-6 ${
-                    plan.popular ? 'gradient-sage text-primary-foreground' : ''
+                  className={`w-full ${
+                    plan.popular 
+                      ? 'bg-primary text-primary-foreground' 
+                      : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
                   }`}
-                  variant={plan.variant}
                   disabled={isCurrentPlan || (isLoading && plan.id !== 'free')}
                   onClick={() => handleSelectPlan(plan.id)}
                 >
                   {isLoading && plan.id !== 'free' ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : null}
                   {plan.cta}
                 </Button>
@@ -196,7 +180,7 @@ const Pricing = () => {
         {/* Back to Dashboard */}
         <div className="text-center mt-12">
           <Link to="/">
-            <Button variant="ghost" className="text-muted-foreground">
+            <Button variant="ghost" className="text-muted-foreground text-sm">
               ← Back to Dashboard
             </Button>
           </Link>
