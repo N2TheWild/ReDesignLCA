@@ -108,180 +108,74 @@
 }
 
 @layer utilities {
-  /* Industrial card styling - No shadows, sharp borders */
+  /* Clean industrial card - minimal styling */
   .industrial-card {
-    @apply bg-card border-2 border-foreground p-4;
-    box-shadow: none;
+    @apply bg-card border border-foreground p-6;
   }
 
-  .industrial-card-sm {
-    @apply bg-card border border-foreground p-3;
-    box-shadow: none;
-  }
-
-  /* Brutalist box - Maximum contrast */
+  /* Subtle hover effect */
   .brutalist-box {
-    @apply bg-card border-2 border-foreground;
-    box-shadow: 4px 4px 0px hsl(var(--foreground));
+    @apply bg-card border border-foreground;
   }
 
   .brutalist-box:hover {
-    box-shadow: 6px 6px 0px hsl(var(--foreground));
-    transform: translate(-2px, -2px);
+    @apply border-primary;
   }
 
-  /* Technical dividers */
+  /* Simple dividers */
   .divider-solid {
-    @apply border-t border-foreground;
+    @apply border-t border-foreground/20;
   }
 
   .divider-dashed {
-    @apply border-t border-dashed border-foreground;
+    @apply border-t border-dashed border-foreground/30;
   }
 
-  .divider-thick {
-    @apply border-t-2 border-foreground;
-  }
-
-  /* Hero alphanumeric styling */
+  /* Clean typography */
   .hero-metric {
-    @apply text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter uppercase;
-    font-family: 'JetBrains Mono', monospace;
+    @apply text-4xl md:text-5xl font-bold tracking-tight;
   }
 
-  .hero-metric-xl {
-    @apply text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter uppercase;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* Code-like labels */
   .code-label {
-    @apply text-[10px] uppercase tracking-[0.2em] font-medium text-muted-foreground;
+    @apply text-[10px] uppercase tracking-[0.15em] font-medium text-muted-foreground;
   }
 
-  /* Ticket/Tag styling */
-  .ticket-stub {
-    @apply relative bg-card border-2 border-foreground overflow-hidden;
-  }
-
-  .ticket-stub::before {
-    content: '';
-    @apply absolute left-0 top-1/2 w-4 h-8 -translate-y-1/2 -translate-x-1/2 bg-background rounded-full border-2 border-foreground;
-  }
-
-  .ticket-stub::after {
-    content: '';
-    @apply absolute right-0 top-1/2 w-4 h-8 -translate-y-1/2 translate-x-1/2 bg-background rounded-full border-2 border-foreground;
-  }
-
-  /* Inspection tag styling */
-  .inspection-tag {
-    @apply bg-card border-2 border-foreground relative;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
-  }
-
-  /* Barcode decoration */
-  .barcode {
-    @apply h-8 flex items-end gap-px;
-  }
-
-  .barcode-line {
-    @apply bg-foreground;
-    width: 2px;
-  }
-
-  /* Timestamp styling */
-  .timestamp {
-    @apply text-[9px] font-mono uppercase tracking-wider text-muted-foreground;
-  }
-
-  /* Gate/Section number styling */
+  /* Minimal gate label */
   .gate-number {
-    @apply text-xs font-bold uppercase tracking-wider px-2 py-1 bg-accent text-accent-foreground;
+    @apply text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-foreground text-background;
   }
 
-  /* Orange accent backgrounds */
-  .bg-accent-orange {
-    @apply bg-primary text-primary-foreground;
-  }
-
-  /* Grey-on-grey subtle variants */
-  .card-subtle {
-    @apply bg-secondary/50 border border-muted-foreground/30;
-  }
-
-  /* Print-inspired grid lines */
-  .grid-lines {
-    background-image: 
-      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-
-  /* Thick stroke arrows/icons */
-  .icon-thick svg {
-    stroke-width: 3;
-  }
-
-  /* Industrial button */
+  /* Clean buttons */
   .btn-industrial {
-    @apply bg-foreground text-background font-bold uppercase tracking-wider px-6 py-3 border-2 border-foreground;
-    transition: all 0.1s ease;
+    @apply bg-foreground text-background font-medium uppercase tracking-wide px-6 py-3 border border-foreground;
+    transition: all 0.15s ease;
   }
 
   .btn-industrial:hover {
     @apply bg-primary text-primary-foreground border-primary;
   }
 
-  /* Orange industrial button */
   .btn-industrial-orange {
-    @apply bg-primary text-primary-foreground font-bold uppercase tracking-wider px-6 py-3 border-2 border-primary;
-    transition: all 0.1s ease;
+    @apply bg-primary text-primary-foreground font-medium uppercase tracking-wide px-6 py-3;
+    transition: all 0.15s ease;
   }
 
   .btn-industrial-orange:hover {
-    @apply bg-foreground text-background border-foreground;
+    @apply bg-foreground text-background;
   }
 
   /* Status indicators */
-  .status-dot {
-    @apply w-2 h-2 rounded-full;
-  }
-
   .status-active {
     @apply bg-success;
   }
 
-  .status-warning {
-    @apply bg-warning;
-  }
-
-  .status-error {
-    @apply bg-destructive;
-  }
-
-  /* Perforated edge effect */
-  .perforated-edge {
-    background-image: radial-gradient(circle, hsl(var(--background)) 3px, transparent 3px);
-    background-size: 12px 12px;
-    background-position: 0 0;
-  }
-
-  /* Legacy class overrides for backward compatibility */
+  /* Legacy class overrides */
   .bento-box {
     @apply industrial-card;
   }
 
-  .bento-box-lg {
-    @apply industrial-card p-6;
-  }
-
   .hero-number {
     @apply hero-metric;
-  }
-
-  .hero-number-xl {
-    @apply hero-metric-xl;
   }
 
   .gradient-sage {
@@ -292,24 +186,8 @@
     @apply text-primary;
   }
 
-  .text-gradient-gold {
-    @apply text-primary;
-  }
-
-  .gradient-gold {
-    @apply bg-primary;
-  }
-
   .glass {
-    @apply bg-card border border-foreground;
-  }
-
-  .glass-strong {
-    @apply bg-card border-2 border-foreground;
-  }
-
-  .shadow-card, .shadow-card-hover, .glow-sage, .glow-rose, .glow-blue, .glow-gold {
-    box-shadow: none;
+    @apply bg-card border border-foreground/20;
   }
 
   .transition-card {

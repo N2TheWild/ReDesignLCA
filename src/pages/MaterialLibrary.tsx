@@ -25,52 +25,36 @@ import { materials, Material, categoryLabels, categoryOrder, MaterialCategory } 
 import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
 
-// Generate barcode pattern
-const Barcode = ({ className }: { className?: string }) => {
-  const bars = Array.from({ length: 24 }, () => ({
-    height: Math.random() > 0.3 ? Math.random() * 12 + 6 : 18,
-    width: Math.random() > 0.5 ? 2 : 1,
-  }));
-  
-  return (
-    <div className={cn("flex items-end gap-px", className)}>
-      {bars.map((bar, i) => (
-        <div key={i} className="bg-foreground" style={{ height: bar.height, width: bar.width }} />
-      ))}
-    </div>
-  );
-};
-
 // Define characteristics based on material properties
 const getCharacteristics = (material: Material): string[] => {
   const chars: string[] = [];
   
   if (material.category === 'metals') {
-    chars.push('CONDUCTIVE', 'DURABLE');
-    if (material.id.includes('stainless') || material.id === 'titanium') chars.push('CORROSION_RES');
-    if (material.id === 'titanium' || material.id === 'magnesium') chars.push('LIGHTWEIGHT');
+    chars.push('Conductive', 'Durable');
+    if (material.id.includes('stainless') || material.id === 'titanium') chars.push('Corrosion Resistant');
+    if (material.id === 'titanium' || material.id === 'magnesium') chars.push('Lightweight');
   }
   
   if (material.category === 'plastics') {
-    chars.push('LIGHTWEIGHT', 'MOLDABLE');
-    if (material.id.includes('pp') || material.id === 'polypropylene' || material.id === 'hdpe') chars.push('CHEM_RESISTANT');
-    if (material.id === 'tpu' || material.id === 'silicone') chars.push('FLEXIBLE');
-    if (material.id === 'polycarbonate' || material.id === 'abs') chars.push('IMPACT_RES');
+    chars.push('Lightweight', 'Moldable');
+    if (material.id.includes('pp') || material.id === 'polypropylene' || material.id === 'hdpe') chars.push('Chemical Resistant');
+    if (material.id === 'tpu' || material.id === 'silicone') chars.push('Flexible');
+    if (material.id === 'polycarbonate' || material.id === 'abs') chars.push('Impact Resistant');
   }
   
   if (material.category === 'bio-based') {
-    chars.push('RENEWABLE', 'BIODEGRADABLE');
-    if (material.id === 'bamboo' || material.id === 'cork') chars.push('WATER_RES');
+    chars.push('Renewable', 'Biodegradable');
+    if (material.id === 'bamboo' || material.id === 'cork') chars.push('Water Resistant');
   }
   
   if (material.category === 'ceramics-glass') {
-    chars.push('HEAT_RES', 'SCRATCH_RES');
-    if (material.id === 'carbon-fiber') chars.push('HIGH_STRENGTH');
+    chars.push('Heat Resistant', 'Scratch Resistant');
+    if (material.id === 'carbon-fiber') chars.push('High Strength');
   }
   
-  if (material.category === 'electronics') chars.push('HIGH_TECH', 'SPECIALIZED');
-  if (material.impactLevel === 'low-impact') chars.push('ECO_FRIENDLY');
-  if (material.gwp < 0) chars.push('CARBON_NEG');
+  if (material.category === 'electronics') chars.push('High Tech', 'Specialized');
+  if (material.impactLevel === 'low-impact') chars.push('Eco Friendly');
+  if (material.gwp < 0) chars.push('Carbon Negative');
   
   return chars;
 };
@@ -78,19 +62,19 @@ const getCharacteristics = (material: Material): string[] => {
 // Get use cases
 const getUseCases = (material: Material): string => {
   const useCases: Record<string, string> = {
-    'aluminum-primary': 'AEROSPACE | AUTO_BODY | ELECTRONICS',
-    'aluminum-recycled': 'BEVERAGE_CANS | AUTO_PARTS | FACADES',
-    'steel-stainless-304': 'APPLIANCES | MEDICAL | FURNITURE',
-    'steel-mild': 'STRUCTURAL | CHASSIS | FABRICATION',
-    'copper-primary': 'WIRING | HEAT_EXCHANGE | PLUMBING',
-    'abs': 'CONSUMER_GOODS | AUTO_TRIM | HOUSINGS',
-    'polycarbonate': 'SAFETY_GLASS | PHONE_CASES | HEADLIGHTS',
-    'bamboo': 'FLOORING | FURNITURE | TEXTILES',
-    'pla': '3D_PRINT | PACKAGING | TABLEWARE',
-    'carbon-fiber': 'AEROSPACE | SPORTS_CARS | BICYCLES',
+    'aluminum-primary': 'Aerospace, Auto Body, Electronics',
+    'aluminum-recycled': 'Beverage Cans, Auto Parts, Facades',
+    'steel-stainless-304': 'Appliances, Medical, Furniture',
+    'steel-mild': 'Structural, Chassis, Fabrication',
+    'copper-primary': 'Wiring, Heat Exchange, Plumbing',
+    'abs': 'Consumer Goods, Auto Trim, Housings',
+    'polycarbonate': 'Safety Glass, Phone Cases, Headlights',
+    'bamboo': 'Flooring, Furniture, Textiles',
+    'pla': '3D Print, Packaging, Tableware',
+    'carbon-fiber': 'Aerospace, Sports Cars, Bicycles',
   };
   
-  return useCases[material.id] || 'INDUSTRIAL_APPLICATIONS';
+  return useCases[material.id] || 'Industrial Applications';
 };
 
 const allCharacteristics = Array.from(
@@ -106,105 +90,70 @@ const formatValue = (value: number): string => {
   return value.toFixed(1);
 };
 
-// Material Card - Industrial Inspection Tag Style
+// Material Card - Clean minimal style
 function MaterialCard({ material, onClick }: { material: Material; onClick: () => void }) {
   const characteristics = getCharacteristics(material);
-  const useCases = getUseCases(material);
   const materialImage = getMaterialImage(material.id);
-  const materialCode = material.id.substring(0, 8).toUpperCase().replace(/-/g, '');
   
   return (
     <button
       onClick={onClick}
       className={cn(
-        "w-full text-left bg-card border-2 border-foreground overflow-hidden group",
-        "transition-all duration-150 hover:shadow-brutal hover:-translate-x-1 hover:-translate-y-1",
-        "focus:outline-none focus:ring-2 focus:ring-primary"
+        "w-full text-left bg-card border border-foreground/30 overflow-hidden",
+        "transition-all hover:border-foreground focus:outline-none focus:border-primary"
       )}
     >
-      {/* Material Image with overlay */}
+      {/* Material Image */}
       {materialImage && (
-        <div className="relative h-28 w-full overflow-hidden border-b-2 border-foreground">
+        <div className="relative h-24 w-full overflow-hidden border-b border-foreground/20">
           <img 
             src={materialImage} 
             alt={material.name}
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
-          
-          {/* Gate number overlay */}
-          <div className="absolute top-2 right-2 gate-number text-[10px]">
-            {categoryLabels[material.category].substring(0, 3).toUpperCase()}
-          </div>
-          
-          {/* Arrow icon */}
-          <div className="absolute bottom-2 right-2 w-8 h-8 bg-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <ArrowUpRight className="h-5 w-5 text-primary-foreground" strokeWidth={3} />
-          </div>
+          {material.impactLevel === 'low-impact' && (
+            <div className="absolute top-2 right-2">
+              <Badge className="bg-success text-success-foreground text-[10px] font-medium px-2 py-0.5">
+                Eco
+              </Badge>
+            </div>
+          )}
         </div>
       )}
       
       <div className="p-4">
-        {/* Header with material code */}
-        <div className="flex items-start justify-between mb-3">
-          <div>
-            <span className="code-label block mb-0.5">MATERIAL_ID</span>
-            <span className="text-xs font-bold text-muted-foreground">{materialCode}</span>
-          </div>
-          {material.impactLevel === 'low-impact' && (
-            <Badge className="bg-success text-success-foreground text-[9px] font-bold px-2 py-0.5 rounded-none">
-              ECO
-            </Badge>
-          )}
-        </div>
-        
-        {/* Material Name - DEXT style large text */}
-        <h3 className="text-lg font-extrabold tracking-tight uppercase mb-3 leading-tight">
-          {material.name.replace(/ /g, '_')}
-        </h3>
+        {/* Material Name */}
+        <h3 className="font-bold text-sm mb-3">{material.name}</h3>
       
-        {/* Metrics Grid - Industrial data display */}
-        <div className="grid grid-cols-3 gap-2 mb-3 p-2 bg-secondary/50 border border-foreground/30">
-          <div className="text-center">
-            <span className="code-label block mb-0.5">CO₂</span>
-            <span className="text-sm font-bold">{formatValue(material.gwp)}</span>
+        {/* Metrics Grid */}
+        <div className="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div className="bg-secondary/50 py-2 px-1">
+            <span className="text-[10px] text-muted-foreground block">CO₂</span>
+            <span className="text-xs font-bold">{formatValue(material.gwp)}</span>
           </div>
-          <div className="text-center border-x border-foreground/30">
-            <span className="code-label block mb-0.5">H₂O</span>
-            <span className="text-sm font-bold">{formatValue(material.water)}</span>
+          <div className="bg-secondary/50 py-2 px-1">
+            <span className="text-[10px] text-muted-foreground block">H₂O</span>
+            <span className="text-xs font-bold">{formatValue(material.water)}</span>
           </div>
-          <div className="text-center">
-            <span className="code-label block mb-0.5">MJ</span>
-            <span className="text-sm font-bold">{formatValue(material.energy)}</span>
+          <div className="bg-secondary/50 py-2 px-1">
+            <span className="text-[10px] text-muted-foreground block">MJ</span>
+            <span className="text-xs font-bold">{formatValue(material.energy)}</span>
           </div>
         </div>
         
-        {/* Characteristics - Tag style */}
-        <div className="flex flex-wrap gap-1 mb-3">
+        {/* Characteristics */}
+        <div className="flex flex-wrap gap-1">
           {characteristics.slice(0, 2).map((char) => (
-            <span key={char} className="text-[9px] font-bold px-1.5 py-0.5 bg-muted text-muted-foreground">
+            <span key={char} className="text-[10px] px-2 py-0.5 bg-secondary text-muted-foreground">
               {char}
             </span>
           ))}
           {characteristics.length > 2 && (
-            <span className="text-[9px] font-bold px-1.5 py-0.5 bg-muted text-muted-foreground">
+            <span className="text-[10px] px-2 py-0.5 bg-secondary text-muted-foreground">
               +{characteristics.length - 2}
             </span>
           )}
         </div>
-        
-        {/* Use Cases */}
-        <p className="text-[10px] text-muted-foreground font-medium tracking-wide line-clamp-1">
-          {useCases}
-        </p>
-      </div>
-      
-      {/* Bottom barcode strip */}
-      <div className="px-4 py-2 border-t border-dashed border-foreground/50 flex items-center justify-between">
-        <Barcode className="h-4 opacity-40" />
-        <span className="text-[8px] font-mono text-muted-foreground">
-          REF:{material.id.substring(0, 6).toUpperCase()}
-        </span>
       </div>
     </button>
   );
@@ -220,63 +169,64 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
 
   return (
     <Sheet open={open} onOpenChange={onClose}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto bg-card border-l-2 border-foreground rounded-none">
-        <SheetHeader className="pb-4 border-b-2 border-foreground">
-          <div className="flex items-center justify-between">
-            <SheetTitle className="text-xl font-extrabold tracking-tight uppercase">
-              {material.name.replace(/ /g, '_')}
-            </SheetTitle>
-            <span className="gate-number text-xs">{material.category.substring(0, 3).toUpperCase()}</span>
-          </div>
-          <SheetDescription className="flex items-center gap-2 mt-2">
-            <Badge className="bg-secondary text-secondary-foreground text-xs font-bold rounded-none">
+      <SheetContent className="w-full sm:max-w-md overflow-y-auto bg-card border-l border-foreground">
+        <SheetHeader className="pb-4 border-b border-foreground/20">
+          <SheetTitle className="text-lg font-bold">
+            {material.name}
+          </SheetTitle>
+          <SheetDescription className="flex items-center gap-2 mt-1">
+            <Badge className="bg-secondary text-secondary-foreground text-xs">
               {categoryLabels[material.category]}
             </Badge>
             {material.impactLevel === 'low-impact' && (
-              <Badge className="bg-success text-success-foreground text-xs font-bold rounded-none">
-                ECO_CERTIFIED
+              <Badge className="bg-success text-success-foreground text-xs">
+                Eco Certified
               </Badge>
             )}
           </SheetDescription>
         </SheetHeader>
         
         <div className="space-y-6 mt-6">
-          {/* Environmental Impact - Large metrics */}
+          {/* Environmental Impact */}
           <div>
-            <h4 className="code-label mb-4">ENVIRONMENTAL_IMPACT /KG</h4>
+            <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
+              Environmental Impact /kg
+            </h4>
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-4 bg-secondary/50 border-2 border-foreground">
-                <span className="code-label block mb-2">CARBON_FOOTPRINT</span>
-                <span className="hero-metric text-success">{formatValue(Math.abs(material.gwp))}</span>
-                <span className="text-xs text-muted-foreground block mt-1">kg CO₂ eq</span>
+              <div className="p-4 bg-secondary/50 border border-foreground/20">
+                <span className="text-xs text-muted-foreground block mb-1">Carbon</span>
+                <span className="text-2xl font-bold text-success">{formatValue(Math.abs(material.gwp))}</span>
+                <span className="text-[10px] text-muted-foreground block">kg CO₂ eq</span>
               </div>
               
-              <div className="p-4 bg-secondary/50 border-2 border-foreground">
-                <span className="code-label block mb-2">WATER_USAGE</span>
-                <span className="hero-metric text-info">{formatValue(material.water)}</span>
-                <span className="text-xs text-muted-foreground block mt-1">liters</span>
+              <div className="p-4 bg-secondary/50 border border-foreground/20">
+                <span className="text-xs text-muted-foreground block mb-1">Water</span>
+                <span className="text-2xl font-bold text-info">{formatValue(material.water)}</span>
+                <span className="text-[10px] text-muted-foreground block">liters</span>
               </div>
               
-              <div className="p-4 bg-secondary/50 border-2 border-foreground">
-                <span className="code-label block mb-2">ENERGY</span>
-                <span className="hero-metric text-warning">{formatValue(material.energy)}</span>
-                <span className="text-xs text-muted-foreground block mt-1">megajoules</span>
+              <div className="p-4 bg-secondary/50 border border-foreground/20">
+                <span className="text-xs text-muted-foreground block mb-1">Energy</span>
+                <span className="text-2xl font-bold text-warning">{formatValue(material.energy)}</span>
+                <span className="text-[10px] text-muted-foreground block">megajoules</span>
               </div>
               
-              <div className="p-4 bg-secondary/50 border-2 border-foreground">
-                <span className="code-label block mb-2">TOXICITY</span>
-                <span className="text-3xl font-bold text-destructive">{material.toxicity.toExponential(1)}</span>
-                <span className="text-xs text-muted-foreground block mt-1">CTUh</span>
+              <div className="p-4 bg-secondary/50 border border-foreground/20">
+                <span className="text-xs text-muted-foreground block mb-1">Toxicity</span>
+                <span className="text-xl font-bold text-destructive">{material.toxicity.toExponential(1)}</span>
+                <span className="text-[10px] text-muted-foreground block">CTUh</span>
               </div>
             </div>
           </div>
           
           {/* Characteristics */}
-          <div className="border-t-2 border-dashed border-foreground pt-6">
-            <h4 className="code-label mb-3">CHARACTERISTICS</h4>
+          <div className="border-t border-foreground/20 pt-6">
+            <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
+              Characteristics
+            </h4>
             <div className="flex flex-wrap gap-2">
               {characteristics.map((char) => (
-                <span key={char} className="text-xs font-bold px-2 py-1 bg-accent text-accent-foreground">
+                <span key={char} className="text-xs px-2 py-1 bg-secondary">
                   {char}
                 </span>
               ))}
@@ -284,38 +234,34 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
           </div>
           
           {/* Applications */}
-          <div className="border-t-2 border-dashed border-foreground pt-6">
-            <h4 className="code-label mb-3">COMMON_APPLICATIONS</h4>
-            <p className="text-sm font-medium">{useCases}</p>
+          <div className="border-t border-foreground/20 pt-6">
+            <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
+              Common Applications
+            </h4>
+            <p className="text-sm">{useCases}</p>
           </div>
           
           {/* Alternative */}
           {alternativeMaterial && (
-            <div className="border-t-2 border-foreground pt-6">
-              <div className="p-4 bg-primary/10 border-2 border-primary">
-                <h4 className="code-label mb-2 text-primary">SUGGESTED_ALTERNATIVE</h4>
+            <div className="border-t border-foreground/20 pt-6">
+              <div className="p-4 bg-primary/10 border border-primary/30">
+                <h4 className="text-xs font-medium text-primary uppercase tracking-wide mb-2">
+                  Suggested Alternative
+                </h4>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-bold">{alternativeMaterial.name.replace(/ /g, '_')}</p>
+                    <p className="font-bold text-sm">{alternativeMaterial.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {((1 - alternativeMaterial.gwp / material.gwp) * 100).toFixed(0)}% LOWER_CARBON
+                      {((1 - alternativeMaterial.gwp / material.gwp) * 100).toFixed(0)}% lower carbon
                     </p>
                   </div>
-                  <Badge className="bg-success text-success-foreground font-bold rounded-none">
-                    LOWER_IMPACT
+                  <Badge className="bg-success text-success-foreground text-xs">
+                    Lower Impact
                   </Badge>
                 </div>
               </div>
             </div>
           )}
-        </div>
-        
-        {/* Footer barcode */}
-        <div className="mt-8 pt-4 border-t-2 border-dashed border-foreground flex items-center justify-between">
-          <Barcode className="h-5 opacity-40" />
-          <span className="text-[9px] font-mono text-muted-foreground">
-            DOC_ID: MAT-{material.id.substring(0, 8).toUpperCase()}
-          </span>
         </div>
       </SheetContent>
     </Sheet>
@@ -358,38 +304,54 @@ export default function MaterialLibrary() {
     setSelectedCharacteristics([]);
   };
 
+  // Group materials by category
+  const materialsByCategory = useMemo(() => {
+    const grouped: Record<MaterialCategory, Material[]> = {
+      'metals': [],
+      'plastics': [],
+      'bio-based': [],
+      'ceramics-glass': [],
+      'electronics': [],
+    };
+    
+    filteredMaterials.forEach(material => {
+      if (grouped[material.category]) {
+        grouped[material.category].push(material);
+      }
+    });
+    
+    return grouped;
+  }, [filteredMaterials]);
+
   return (
     <div className="min-h-screen bg-background p-6 md:p-8">
-      {/* Grid background */}
-      <div className="fixed inset-0 grid-lines opacity-30 pointer-events-none" />
-      
       {/* Header */}
-      <div className="max-w-7xl mx-auto mb-8 relative">
+      <div className="max-w-6xl mx-auto mb-8">
         <div className="flex items-start justify-between">
           <div>
-            <span className="code-label block mb-2">CATALOG</span>
-            <h1 className="text-4xl font-extrabold tracking-tight uppercase">MATERIAL_LIBRARY</h1>
-            <p className="text-muted-foreground mt-2 font-medium">
-              {materials.length}+ MATERIALS WITH ENVIRONMENTAL IMPACT DATA
+            <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-1">Catalog</span>
+            <h1 className="text-2xl font-bold tracking-tight">Material Library</h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              {materials.length}+ materials with environmental impact data
             </p>
           </div>
           <div className="text-right">
-            <span className="code-label block mb-1">RECORDS</span>
-            <span className="text-3xl font-bold">{filteredMaterials.length}</span>
+            <span className="text-xs text-muted-foreground block">Results</span>
+            <span className="text-2xl font-bold">{filteredMaterials.length}</span>
           </div>
         </div>
       </div>
       
       {/* Search and Filters */}
-      <div className="max-w-7xl mx-auto mb-6 relative">
+      <div className="max-w-6xl mx-auto mb-6">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" strokeWidth={3} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="SEARCH_MATERIALS..."
+              placeholder="Search materials..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-11 h-12 bg-card border-2 border-foreground font-mono uppercase focus:border-primary focus:ring-0 rounded-none"
+              className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
             />
           </div>
           
@@ -397,24 +359,24 @@ export default function MaterialLibrary() {
             <DropdownMenuTrigger asChild>
               <Button 
                 variant="outline" 
-                className="h-12 gap-2 border-2 border-foreground hover:bg-secondary font-bold uppercase tracking-wider rounded-none"
+                className="h-10 gap-2 border-foreground/30 hover:bg-secondary"
               >
-                <Filter className="h-4 w-4" strokeWidth={3} />
-                FILTER
+                <Filter className="h-4 w-4" />
+                Filter
                 {selectedCharacteristics.length > 0 && (
-                  <Badge className="ml-1 bg-primary text-primary-foreground rounded-none">
+                  <Badge className="ml-1 bg-primary text-primary-foreground text-xs">
                     {selectedCharacteristics.length}
                   </Badge>
                 )}
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64 max-h-80 overflow-y-auto border-2 border-foreground rounded-none">
+            <DropdownMenuContent align="end" className="w-56 max-h-72 overflow-y-auto border-foreground/30">
               {allCharacteristics.map((char) => (
                 <DropdownMenuCheckboxItem
                   key={char}
                   checked={selectedCharacteristics.includes(char)}
                   onCheckedChange={() => toggleCharacteristic(char)}
-                  className="font-mono text-sm"
+                  className="text-sm"
                 >
                   {char}
                 </DropdownMenuCheckboxItem>
@@ -425,89 +387,50 @@ export default function MaterialLibrary() {
           {(searchQuery || selectedCharacteristics.length > 0) && (
             <Button 
               variant="ghost" 
-              size="icon" 
               onClick={clearFilters}
-              className="h-12 w-12 border-2 border-foreground hover:bg-destructive hover:text-destructive-foreground rounded-none"
+              className="h-10 text-muted-foreground hover:text-foreground"
             >
-              <X className="h-5 w-5" strokeWidth={3} />
+              <X className="h-4 w-4 mr-1" />
+              Clear
             </Button>
           )}
         </div>
-        
-        {selectedCharacteristics.length > 0 && (
-          <div className="flex flex-wrap gap-2 mt-3">
-            {selectedCharacteristics.map((char) => (
-              <Badge 
-                key={char} 
-                className="gap-1 pr-1 bg-primary text-primary-foreground font-bold cursor-pointer hover:bg-primary/80 rounded-none"
-                onClick={() => toggleCharacteristic(char)}
-              >
-                {char}
-                <X className="h-3 w-3" />
-              </Badge>
-            ))}
-          </div>
-        )}
       </div>
-      
-      {/* Category Sections */}
-      <div className="max-w-7xl mx-auto space-y-6 relative">
+
+      {/* Materials by Category */}
+      <div className="max-w-6xl mx-auto space-y-6">
         {categoryOrder.map((category) => {
-          const categoryMaterials = filteredMaterials.filter(m => m.category === category);
+          const categoryMaterials = materialsByCategory[category];
           if (categoryMaterials.length === 0) return null;
-          
+
           return (
-            <Collapsible
-              key={category}
-              defaultOpen={searchQuery !== '' || selectedCharacteristics.length > 0}
-              className="group"
-            >
-              <CollapsibleTrigger asChild>
-                <button className="w-full flex items-center justify-between p-4 bg-card border-2 border-foreground transition-all duration-150 hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary">
-                  <div className="flex items-center gap-4">
-                    <span className="gate-number">{category.substring(0, 3).toUpperCase()}</span>
-                    <div className="text-left">
-                      <h2 className="text-lg font-extrabold uppercase tracking-tight">
-                        {categoryLabels[category].replace(/ /g, '_')}
-                      </h2>
-                      <p className="text-xs text-muted-foreground font-medium">
-                        {categoryMaterials.length} MATERIAL{categoryMaterials.length !== 1 ? 'S' : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronDown className="h-6 w-6 transition-transform duration-200 group-data-[state=open]:rotate-180" strokeWidth={3} />
-                </button>
+            <Collapsible key={category} defaultOpen className="border border-foreground/20 bg-card">
+              <CollapsibleTrigger className="w-full px-4 py-3 flex items-center justify-between hover:bg-secondary/50 transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className="font-bold text-sm">{categoryLabels[category]}</span>
+                  <span className="text-xs text-muted-foreground">{categoryMaterials.length} materials</span>
+                </div>
+                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
               </CollapsibleTrigger>
-              
-              <CollapsibleContent className="pt-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {categoryMaterials.map((material) => (
-                    <MaterialCard
-                      key={material.id}
-                      material={material}
-                      onClick={() => handleCardClick(material)}
-                    />
-                  ))}
+              <CollapsibleContent>
+                <div className="p-4 pt-0 border-t border-foreground/10">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 pt-4">
+                    {categoryMaterials.map((material) => (
+                      <MaterialCard
+                        key={material.id}
+                        material={material}
+                        onClick={() => handleCardClick(material)}
+                      />
+                    ))}
+                  </div>
                 </div>
               </CollapsibleContent>
             </Collapsible>
           );
         })}
-        
-        {filteredMaterials.length === 0 && (
-          <div className="text-center py-12 border-2 border-dashed border-foreground">
-            <p className="text-muted-foreground font-bold uppercase">NO_MATERIALS_FOUND</p>
-            <Button 
-              variant="link" 
-              onClick={clearFilters}
-              className="mt-2 text-primary font-bold uppercase"
-            >
-              CLEAR_FILTERS
-            </Button>
-          </div>
-        )}
       </div>
-      
+
+      {/* Material Detail Sheet */}
       <MaterialDetailSheet
         material={selectedMaterial}
         open={sheetOpen}

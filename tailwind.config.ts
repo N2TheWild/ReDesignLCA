@@ -142,10 +142,8 @@ export default {
         "slide-in": "slide-in 0.2s ease-out",
       },
       boxShadow: {
-        // Brutalist shadows - hard offset, no blur
-        "brutal": "4px 4px 0px hsl(var(--foreground))",
-        "brutal-lg": "6px 6px 0px hsl(var(--foreground))",
-        "brutal-orange": "4px 4px 0px hsl(var(--primary))",
+        // Minimal shadow
+        "brutal": "2px 2px 0px hsl(var(--foreground) / 0.1)",
       },
     },
   },
