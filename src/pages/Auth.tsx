@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -183,6 +183,15 @@ const Auth = () => {
                       </FormItem>
                     )}
                   />
+
+                  <div className="text-right">
+                    <Link 
+                      to="/forgot-password" 
+                      className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
                 </TabsContent>
 
                 <TabsContent value="signup" className="space-y-4 mt-0">
