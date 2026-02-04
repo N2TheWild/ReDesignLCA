@@ -312,6 +312,7 @@ export default function MaterialLibrary() {
       'bio-based': [],
       'ceramics-glass': [],
       'electronics': [],
+      'coatings': [],
     };
     
     filteredMaterials.forEach(material => {

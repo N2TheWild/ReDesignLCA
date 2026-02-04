@@ -54,6 +54,7 @@ export function MaterialSelector({ value, onValueChange }: MaterialSelectorProps
       'bio-based': [],
       'ceramics-glass': [],
       'electronics': [],
+      'coatings': [],
     };
 
     filtered.forEach(material => {
