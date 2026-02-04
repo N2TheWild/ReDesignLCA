@@ -126,6 +126,11 @@ export const MaterialBOMTable = ({
   const addMaterial = useAddProjectMaterial();
   const updateMaterial = useUpdateProjectMaterial();
   const deleteMaterial = useDeleteProjectMaterial();
+  
+  // Unit store hooks must be called before any early returns
+  const { weightUnit, volumeUnit, setWeightUnit, setVolumeUnit } = useUnitStore();
+  const weightLabel = weightConversions[weightUnit].shortLabel;
+  const volumeLabel = volumeConversions[volumeUnit].shortLabel;
 
   const toggleRow = (id: string) => {
     const newExpanded = new Set(expandedRows);
@@ -265,10 +270,6 @@ export const MaterialBOMTable = ({
   if (isLoading) {
     return <div className="text-center py-8 text-muted-foreground">Loading materials...</div>;
   }
-
-  const { weightUnit, volumeUnit, setWeightUnit, setVolumeUnit } = useUnitStore();
-  const weightLabel = weightConversions[weightUnit].shortLabel;
-  const volumeLabel = volumeConversions[volumeUnit].shortLabel;
 
   return (
     <div className="space-y-4">
