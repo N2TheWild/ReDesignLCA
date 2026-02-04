@@ -21,6 +21,8 @@ export interface ProjectMaterial {
   notes: string | null;
   processes: { processId: string }[];
   waste_factor: number;
+  surface_area: number;
+  coating_id: string | null;
   created_at: string;
   updated_at: string;
 }

@@ -48,6 +48,10 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         acc.toxicity += impact.toxicity;
         acc.processEnergy += impact.processEnergy;
         acc.processGwp += impact.processGwp;
+        acc.finishingGwp += impact.finishingGwp;
+        acc.finishingEnergy += impact.finishingEnergy;
+        acc.finishingWater += impact.finishingWater;
+        acc.finishingToxicity += impact.finishingToxicity;
         
         // Also calculate material-only for breakdown
         const material = getMaterialById(pm.material_id);
@@ -61,7 +65,12 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         }
         return acc;
       },
-      { gwp: 0, energy: 0, water: 0, toxicity: 0, processEnergy: 0, processGwp: 0, materialEnergy: 0, materialGwp: 0 }
+      { 
+        gwp: 0, energy: 0, water: 0, toxicity: 0, 
+        processEnergy: 0, processGwp: 0, 
+        materialEnergy: 0, materialGwp: 0,
+        finishingGwp: 0, finishingEnergy: 0, finishingWater: 0, finishingToxicity: 0
+      }
     );
   };
 

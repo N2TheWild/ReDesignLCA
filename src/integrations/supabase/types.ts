@@ -46,36 +46,42 @@ export type Database = {
       }
       project_materials: {
         Row: {
+          coating_id: string | null
           created_at: string
           id: string
           material_id: string
           notes: string | null
           processes: Json | null
           project_id: string
+          surface_area: number | null
           tab_type: string
           updated_at: string
           waste_factor: number | null
           weight: number
         }
         Insert: {
+          coating_id?: string | null
           created_at?: string
           id?: string
           material_id: string
           notes?: string | null
           processes?: Json | null
           project_id: string
+          surface_area?: number | null
           tab_type: string
           updated_at?: string
           waste_factor?: number | null
           weight?: number
         }
         Update: {
+          coating_id?: string | null
           created_at?: string
           id?: string
           material_id?: string
           notes?: string | null
           processes?: Json | null
           project_id?: string
+          surface_area?: number | null
           tab_type?: string
           updated_at?: string
           waste_factor?: number | null

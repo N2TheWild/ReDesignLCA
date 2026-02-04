@@ -17,12 +17,14 @@ import {
 } from '@/components/ui/collapsible';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { ProcessSelector } from '@/components/calculator/ProcessSelector';
+import { FinishingSelector } from '@/components/calculator/FinishingSelector';
 import { getMaterialById } from '@/data/materials';
 import {
   calculateTotalProcessImpact,
   getEffectiveWeight,
   getProcessById,
 } from '@/data/manufacturing';
+import { calculateFinishingImpact } from '@/data/finishing';
 import {
   ProjectMaterial,
   useAddProjectMaterial,
@@ -38,13 +40,21 @@ interface MaterialBOMTableProps {
   isLoading: boolean;
 }
 
-// Calculate full impact including processes and waste factor
+/**
+ * Calculate full impact including materials, processes, finishing, and waste factor
+ * Formula: I_total = (I_material + I_manufacturing + I_finishing) × (1 + W_factor)
+ */
 export const calculateFullImpact = (pm: ProjectMaterial) => {
   const material = getMaterialById(pm.material_id);
-  if (!material) return { gwp: 0, energy: 0, water: 0, toxicity: 0, processEnergy: 0, processGwp: 0 };
+  if (!material) return { 
+    gwp: 0, energy: 0, water: 0, toxicity: 0, 
+    processEnergy: 0, processGwp: 0,
+    finishingGwp: 0, finishingEnergy: 0, finishingWater: 0, finishingToxicity: 0
+  };
 
   // Check if any process has waste factor (CNC)
   const hasCNC = pm.processes?.some(p => p.processId === 'cnc-machining');
+  const wasteFactor = hasCNC && pm.waste_factor > 0 ? pm.waste_factor / 100 : 0;
   const effectiveWeight = hasCNC && pm.waste_factor > 0 
     ? getEffectiveWeight(pm.weight, pm.waste_factor)
     : pm.weight;
@@ -57,15 +67,30 @@ export const calculateFullImpact = (pm: ProjectMaterial) => {
     toxicity: material.toxicity * effectiveWeight,
   };
 
-  // Process impact (based on final part weight, not stock)
+  // Process/Manufacturing impact (based on final part weight, not stock)
   const processImpact = calculateTotalProcessImpact(pm.processes || [], pm.weight);
 
+  // Finishing impact (based on surface area and coating type)
+  const finishingImpact = calculateFinishingImpact(pm.coating_id, pm.surface_area || 0);
+
+  // Apply waste factor multiplier to the total: (M + P + F) × (1 + W)
+  const multiplier = 1 + wasteFactor;
+
   return {
-    ...materialImpact,
-    gwp: materialImpact.gwp + processImpact.gwp,
-    energy: materialImpact.energy + processImpact.energy,
+    // Raw impacts before waste multiplier
+    materialGwp: materialImpact.gwp,
+    materialEnergy: materialImpact.energy,
     processEnergy: processImpact.energy,
     processGwp: processImpact.gwp,
+    finishingGwp: finishingImpact.gwp,
+    finishingEnergy: finishingImpact.energy,
+    finishingWater: finishingImpact.water,
+    finishingToxicity: finishingImpact.toxicity,
+    // Total impacts with waste multiplier applied
+    gwp: (materialImpact.gwp + processImpact.gwp + finishingImpact.gwp) * multiplier,
+    energy: (materialImpact.energy + processImpact.energy + finishingImpact.energy) * multiplier,
+    water: (materialImpact.water + finishingImpact.water) * multiplier,
+    toxicity: (materialImpact.toxicity + finishingImpact.toxicity) * multiplier,
   };
 };
 
@@ -168,6 +193,20 @@ export const MaterialBOMTable = ({
     }
   };
 
+  const handleFinishingChange = async (pm: ProjectMaterial, coating_id: string | null, surface_area: number) => {
+    try {
+      await updateMaterial.mutateAsync({
+        id: pm.id,
+        project_id: projectId,
+        tab_type: tabType,
+        coating_id,
+        surface_area,
+      });
+    } catch (error) {
+      toast.error('Failed to update finishing');
+    }
+  };
+
   const calculateTotals = () => {
     return materials.reduce(
       (acc, pm) => {
@@ -178,9 +217,17 @@ export const MaterialBOMTable = ({
         acc.toxicity += impact.toxicity;
         acc.processEnergy += impact.processEnergy;
         acc.processGwp += impact.processGwp;
+        acc.finishingGwp += impact.finishingGwp;
+        acc.finishingEnergy += impact.finishingEnergy;
+        acc.finishingWater += impact.finishingWater;
+        acc.finishingToxicity += impact.finishingToxicity;
         return acc;
       },
-      { gwp: 0, energy: 0, water: 0, toxicity: 0, processEnergy: 0, processGwp: 0 }
+      { 
+        gwp: 0, energy: 0, water: 0, toxicity: 0, 
+        processEnergy: 0, processGwp: 0,
+        finishingGwp: 0, finishingEnergy: 0, finishingWater: 0, finishingToxicity: 0
+      }
     );
   };
 
@@ -331,21 +378,43 @@ export const MaterialBOMTable = ({
                       </div>
                     </TableCell>
                   </TableRow>
-                  {/* Expanded row for processes */}
+                  {/* Expanded row for processes and finishing */}
                   {isExpanded && (
                     <TableRow key={`${pm.id}-processes`} className="bg-muted/20">
                       <TableCell></TableCell>
                       <TableCell colSpan={7} className="py-3">
-                        <div className="pl-2 border-l-2 border-primary/30">
-                          <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
-                            Manufacturing Processes
-                          </p>
-                          <ProcessSelector
-                            processes={pm.processes || []}
-                            wasteFactor={pm.waste_factor || 0}
-                            onProcessesChange={(processes) => handleProcessChange(pm, processes)}
-                            onWasteFactorChange={(wf) => handleWasteFactorChange(pm, wf)}
-                          />
+                        <div className="space-y-4">
+                          {/* Manufacturing Processes */}
+                          <div className="pl-2 border-l-2 border-primary/30">
+                            <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
+                              Manufacturing Processes
+                            </p>
+                            <ProcessSelector
+                              processes={pm.processes || []}
+                              wasteFactor={pm.waste_factor || 0}
+                              onProcessesChange={(processes) => handleProcessChange(pm, processes)}
+                              onWasteFactorChange={(wf) => handleWasteFactorChange(pm, wf)}
+                            />
+                          </div>
+                          
+                          {/* Surface Finishing */}
+                          <div className="pl-2 border-l-2 border-impact-water/30">
+                            <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
+                              Surface Finishing
+                            </p>
+                            <FinishingSelector
+                              coatingId={pm.coating_id}
+                              surfaceArea={pm.surface_area || 0}
+                              onCoatingChange={(coating_id) => handleFinishingChange(pm, coating_id, pm.surface_area || 0)}
+                              onSurfaceAreaChange={(surface_area) => handleFinishingChange(pm, pm.coating_id, surface_area)}
+                              compact
+                            />
+                            {impact.finishingGwp > 0 && (
+                              <p className="text-xs text-muted-foreground mt-2">
+                                Finishing adds: {formatValue(impact.finishingGwp)} kg CO₂e • {formatValue(impact.finishingEnergy)} MJ
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </TableCell>
                     </TableRow>
