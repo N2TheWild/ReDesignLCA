@@ -100,13 +100,11 @@ export const TransportationCalculator = ({ compact = false }: TransportationCalc
         <Button
           variant="lime"
           size="lg"
-          className="w-full font-bold text-base justify-between"
+          className="w-full font-bold text-base justify-center"
         >
-          <span className="flex items-center gap-2">
-            <Plus className="h-5 w-5" />
-            Transportation
-          </span>
-          <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+          <Plus className="h-5 w-5 mr-2" />
+          Transportation
+          <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </Button>
       </CollapsibleTrigger>
 
