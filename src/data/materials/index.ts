@@ -8,7 +8,7 @@ import { bioBased } from './bio-based';
 import { ceramicsGlassMaterials } from './ceramics-glass';
 import { electronicsMaterials } from './electronics';
 import { coatingsMaterials } from './coatings';
-import { Material, MaterialCategory, categoryLabels } from './types';
+import { Material, MaterialCategory, categoryLabels, DataQuality, dataQualityLabels } from './types';
 
 // Combine all materials into a single array
 export const materials: Material[] = [

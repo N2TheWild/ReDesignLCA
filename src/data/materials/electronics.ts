@@ -11,6 +11,7 @@ export const electronicsMaterials: Material[] = [
     water: 300,
     toxicity: 0.025,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
   },
   {
     id: 'lcd-panel',
@@ -21,6 +22,7 @@ export const electronicsMaterials: Material[] = [
     water: 500,
     toxicity: 0.035,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'li-ion-battery',
@@ -31,6 +33,7 @@ export const electronicsMaterials: Material[] = [
     water: 400,
     toxicity: 0.045,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
   },
   {
     id: 'gold-plating',
@@ -41,6 +44,7 @@ export const electronicsMaterials: Material[] = [
     water: 1000000,
     toxicity: 15.0,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'silver-plating',
@@ -51,6 +55,7 @@ export const electronicsMaterials: Material[] = [
     water: 10000,
     toxicity: 1.5,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'neodymium-magnet',
@@ -61,6 +66,7 @@ export const electronicsMaterials: Material[] = [
     water: 600,
     toxicity: 0.08,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'epoxy-resin',
@@ -71,6 +77,7 @@ export const electronicsMaterials: Material[] = [
     water: 90,
     toxicity: 0.004,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'solder',
@@ -81,6 +88,7 @@ export const electronicsMaterials: Material[] = [
     water: 200,
     toxicity: 0.03,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'silicon-wafer',
@@ -91,6 +99,7 @@ export const electronicsMaterials: Material[] = [
     water: 1500,
     toxicity: 0.015,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'ferrite-core',
@@ -101,5 +110,6 @@ export const electronicsMaterials: Material[] = [
     water: 20,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
 ];

@@ -2,7 +2,7 @@ import { Material } from './types';
 
 // LCA Data Sources: ICE Database v4.1, IDEMAT 2026, Ecoinvent v3.10, PlasticsEurope EPDs
 export const plasticMaterials: Material[] = [
-  // COMMODITY POLYMERS
+  // COMMODITY POLYMERS - high confidence (PlasticsEurope EPDs)
   {
     id: 'abs',
     name: 'ABS (Acrylonitrile Butadiene Styrene)',
@@ -12,6 +12,7 @@ export const plasticMaterials: Material[] = [
     water: 45,
     toxicity: 0.0025,
     impactLevel: 'neutral',
+    dataQuality: 'high',
     alternative: 'rpet',
   },
   {
@@ -23,6 +24,7 @@ export const plasticMaterials: Material[] = [
     water: 50,
     toxicity: 0.0028,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'polypropylene',
@@ -33,6 +35,7 @@ export const plasticMaterials: Material[] = [
     water: 25,
     toxicity: 0.001,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'hdpe',
@@ -43,6 +46,7 @@ export const plasticMaterials: Material[] = [
     water: 30,
     toxicity: 0.001,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'ldpe',
@@ -53,6 +57,7 @@ export const plasticMaterials: Material[] = [
     water: 35,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'pet-virgin',
@@ -63,6 +68,7 @@ export const plasticMaterials: Material[] = [
     water: 40,
     toxicity: 0.0015,
     impactLevel: 'neutral',
+    dataQuality: 'high',
     alternative: 'rpet',
   },
   {
@@ -74,6 +80,7 @@ export const plasticMaterials: Material[] = [
     water: 8,
     toxicity: 0.0003,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'pvc-rigid',
@@ -84,6 +91,7 @@ export const plasticMaterials: Material[] = [
     water: 40,
     toxicity: 0.006,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'hips',
@@ -94,6 +102,7 @@ export const plasticMaterials: Material[] = [
     water: 40,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'ps-general',
@@ -104,6 +113,7 @@ export const plasticMaterials: Material[] = [
     water: 38,
     toxicity: 0.0018,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'eps',
@@ -114,6 +124,7 @@ export const plasticMaterials: Material[] = [
     water: 42,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'epp',
@@ -124,6 +135,7 @@ export const plasticMaterials: Material[] = [
     water: 30,
     toxicity: 0.0012,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   // ENGINEERING POLYMERS
   {
@@ -135,6 +147,7 @@ export const plasticMaterials: Material[] = [
     water: 65,
     toxicity: 0.003,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'rpet',
   },
   {
@@ -146,6 +159,7 @@ export const plasticMaterials: Material[] = [
     water: 110,
     toxicity: 0.003,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'polypropylene',
   },
   {
@@ -157,6 +171,7 @@ export const plasticMaterials: Material[] = [
     water: 130,
     toxicity: 0.0035,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'polypropylene',
   },
   {
@@ -168,6 +183,7 @@ export const plasticMaterials: Material[] = [
     water: 55,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'peek',
@@ -178,6 +194,7 @@ export const plasticMaterials: Material[] = [
     water: 200,
     toxicity: 0.008,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
     alternative: 'pom',
   },
   {
@@ -189,6 +206,7 @@ export const plasticMaterials: Material[] = [
     water: 150,
     toxicity: 0.012,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'pom',
@@ -199,6 +217,7 @@ export const plasticMaterials: Material[] = [
     water: 55,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'ppsu',
@@ -209,6 +228,7 @@ export const plasticMaterials: Material[] = [
     water: 100,
     toxicity: 0.005,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'pmma',
@@ -219,6 +239,7 @@ export const plasticMaterials: Material[] = [
     water: 50,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   // SPECIALTY POLYMERS
   {
@@ -230,6 +251,7 @@ export const plasticMaterials: Material[] = [
     water: 70,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'tpe',
@@ -240,6 +262,7 @@ export const plasticMaterials: Material[] = [
     water: 60,
     toxicity: 0.0018,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'polyurethane',
@@ -250,6 +273,7 @@ export const plasticMaterials: Material[] = [
     water: 65,
     toxicity: 0.003,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'silicone',
@@ -260,6 +284,7 @@ export const plasticMaterials: Material[] = [
     water: 80,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'eva',
@@ -270,6 +295,7 @@ export const plasticMaterials: Material[] = [
     water: 35,
     toxicity: 0.0015,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'pva',
@@ -280,6 +306,7 @@ export const plasticMaterials: Material[] = [
     water: 45,
     toxicity: 0.0012,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   // BIO-DERIVED PLASTICS
   {
@@ -291,6 +318,7 @@ export const plasticMaterials: Material[] = [
     water: 50,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'pcl',
@@ -301,6 +329,7 @@ export const plasticMaterials: Material[] = [
     water: 45,
     toxicity: 0.0012,
     impactLevel: 'neutral',
+    dataQuality: 'low',
   },
   // THERMOSETS
   {
@@ -312,6 +341,7 @@ export const plasticMaterials: Material[] = [
     water: 55,
     toxicity: 0.004,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'phenol-formaldehyde',
@@ -322,6 +352,7 @@ export const plasticMaterials: Material[] = [
     water: 50,
     toxicity: 0.0045,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'urea-formaldehyde',
@@ -332,6 +363,7 @@ export const plasticMaterials: Material[] = [
     water: 40,
     toxicity: 0.005,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'ionomer-resin',
@@ -342,6 +374,7 @@ export const plasticMaterials: Material[] = [
     water: 42,
     toxicity: 0.0015,
     impactLevel: 'neutral',
+    dataQuality: 'low',
   },
   {
     id: 'lcp',
@@ -352,6 +385,7 @@ export const plasticMaterials: Material[] = [
     water: 120,
     toxicity: 0.006,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'smma',
@@ -362,5 +396,6 @@ export const plasticMaterials: Material[] = [
     water: 48,
     toxicity: 0.002,
     impactLevel: 'neutral',
+    dataQuality: 'low',
   },
 ];

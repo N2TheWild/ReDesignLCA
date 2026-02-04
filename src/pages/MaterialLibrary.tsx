@@ -21,9 +21,10 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { materials, Material, categoryLabels, categoryOrder, MaterialCategory } from '@/data/materials';
+import { materials, Material, categoryLabels, categoryOrder, MaterialCategory, DataQuality, dataQualityLabels } from '@/data/materials';
 import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
+import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 
 // Define characteristics based on material properties
 const getCharacteristics = (material: Material): string[] => {
@@ -90,6 +91,54 @@ const formatValue = (value: number): string => {
   return value.toFixed(1);
 };
 
+// Data Quality Indicator - Signal bars visual
+function DataQualityIndicator({ quality, showLabel = false }: { quality: DataQuality; showLabel?: boolean }) {
+  const barColors = {
+    high: 'bg-success',
+    medium: 'bg-warning',
+    low: 'bg-muted-foreground/50',
+  };
+  
+  const activeBars = quality === 'high' ? 3 : quality === 'medium' ? 2 : 1;
+  
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="flex items-end gap-0.5 h-3">
+            {[1, 2, 3].map((bar) => (
+              <div
+                key={bar}
+                className={cn(
+                  'w-1 rounded-sm transition-colors',
+                  bar === 1 ? 'h-1' : bar === 2 ? 'h-2' : 'h-3',
+                  bar <= activeBars ? barColors[quality] : 'bg-muted-foreground/20'
+                )}
+              />
+            ))}
+            {showLabel && (
+              <span className={cn(
+                'text-[10px] ml-1.5 font-medium',
+                quality === 'high' ? 'text-success' : quality === 'medium' ? 'text-warning' : 'text-muted-foreground'
+              )}>
+                {dataQualityLabels[quality]}
+              </span>
+            )}
+          </div>
+        </TooltipTrigger>
+        <TooltipContent side="top" className="text-xs">
+          <p className="font-medium">{dataQualityLabels[quality]} Data</p>
+          <p className="text-muted-foreground">
+            {quality === 'high' && 'Primary source (ICE, IDEMAT, EPDs)'}
+            {quality === 'medium' && 'Interpolated from similar materials'}
+            {quality === 'low' && 'Estimated from category benchmarks'}
+          </p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+
 // Material Card - Clean minimal style
 function MaterialCard({ material, onClick }: { material: Material; onClick: () => void }) {
   const characteristics = getCharacteristics(material);
@@ -111,13 +160,19 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
             alt={material.name}
             className="w-full h-full object-cover"
           />
-          {material.impactLevel === 'low-impact' && (
-            <div className="absolute top-2 right-2">
+          <div className="absolute top-2 right-2 flex items-center gap-1.5">
+            {material.impactLevel === 'low-impact' && (
               <Badge className="bg-success text-success-foreground text-[10px] font-medium px-2 py-0.5">
                 Eco
               </Badge>
+            )}
+          </div>
+          {/* Data Quality Indicator */}
+          <div className="absolute bottom-2 right-2">
+            <div className="bg-background/80 backdrop-blur-sm rounded px-1.5 py-0.5">
+              <DataQualityIndicator quality={material.dataQuality} />
             </div>
-          )}
+          </div>
         </div>
       )}
       
@@ -174,7 +229,7 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
           <SheetTitle className="text-lg font-bold">
             {material.name}
           </SheetTitle>
-          <SheetDescription className="flex items-center gap-2 mt-1">
+          <SheetDescription className="flex items-center gap-2 mt-1 flex-wrap">
             <Badge className="bg-secondary text-secondary-foreground text-xs">
               {categoryLabels[material.category]}
             </Badge>
@@ -183,6 +238,9 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
                 Eco Certified
               </Badge>
             )}
+            <div className="flex items-center gap-1.5 ml-auto">
+              <DataQualityIndicator quality={material.dataQuality} showLabel />
+            </div>
           </SheetDescription>
         </SheetHeader>
         

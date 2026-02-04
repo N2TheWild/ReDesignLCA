@@ -2,7 +2,7 @@ import { Material } from './types';
 
 // LCA Data Sources: ICE Database v4.1, IDEMAT 2026, Ecoinvent v3.10, EPiC Database
 export const bioBased: Material[] = [
-  // SOFTWOODS
+  // SOFTWOODS - high confidence (ICE v4.1)
   {
     id: 'softwood',
     name: 'Softwood (Pine)',
@@ -12,6 +12,7 @@ export const bioBased: Material[] = [
     water: 30,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'red-cedar',
@@ -22,6 +23,7 @@ export const bioBased: Material[] = [
     water: 35,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'douglas-fir',
@@ -32,6 +34,7 @@ export const bioBased: Material[] = [
     water: 32,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'poplar',
@@ -42,6 +45,7 @@ export const bioBased: Material[] = [
     water: 28,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'yew',
@@ -52,8 +56,9 @@ export const bioBased: Material[] = [
     water: 38,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'low',
   },
-  // HARDWOODS
+  // HARDWOODS - medium to high confidence
   {
     id: 'hardwood',
     name: 'Hardwood (Oak/Maple)',
@@ -63,6 +68,7 @@ export const bioBased: Material[] = [
     water: 40,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'oak',
@@ -73,6 +79,7 @@ export const bioBased: Material[] = [
     water: 42,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'beech',
@@ -83,6 +90,7 @@ export const bioBased: Material[] = [
     water: 40,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'maple',
@@ -93,6 +101,7 @@ export const bioBased: Material[] = [
     water: 42,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'teak',
@@ -103,6 +112,7 @@ export const bioBased: Material[] = [
     water: 50,
     toxicity: 0.0003,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'walnut',
@@ -113,6 +123,7 @@ export const bioBased: Material[] = [
     water: 45,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'birch',
@@ -123,6 +134,7 @@ export const bioBased: Material[] = [
     water: 38,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'ash',
@@ -133,6 +145,7 @@ export const bioBased: Material[] = [
     water: 40,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'aspen',
@@ -143,6 +156,7 @@ export const bioBased: Material[] = [
     water: 30,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'low',
   },
   {
     id: 'willow',
@@ -153,6 +167,7 @@ export const bioBased: Material[] = [
     water: 28,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'low',
   },
   {
     id: 'balsa',
@@ -163,6 +178,7 @@ export const bioBased: Material[] = [
     water: 20,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'hickory',
@@ -173,8 +189,9 @@ export const bioBased: Material[] = [
     water: 44,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'low',
   },
-  // WOOD PRODUCTS
+  // WOOD PRODUCTS - high confidence (ICE v4.1)
   {
     id: 'plywood',
     name: 'Plywood',
@@ -184,6 +201,7 @@ export const bioBased: Material[] = [
     water: 45,
     toxicity: 0.001,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'mdf',
@@ -194,6 +212,7 @@ export const bioBased: Material[] = [
     water: 50,
     toxicity: 0.0015,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'cardboard-recycled',
@@ -204,6 +223,7 @@ export const bioBased: Material[] = [
     water: 15,
     toxicity: 0.0005,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   // PLANT-BASED MATERIALS
   {
@@ -215,6 +235,7 @@ export const bioBased: Material[] = [
     water: 20,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'cork',
@@ -225,6 +246,7 @@ export const bioBased: Material[] = [
     water: 10,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'hemp-fiber',
@@ -235,6 +257,7 @@ export const bioBased: Material[] = [
     water: 30,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'rattan',
@@ -245,6 +268,7 @@ export const bioBased: Material[] = [
     water: 25,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'low',
   },
   {
     id: 'wheat-straw',
@@ -255,6 +279,7 @@ export const bioBased: Material[] = [
     water: 12,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'sugarcane-bagasse',
@@ -265,6 +290,7 @@ export const bioBased: Material[] = [
     water: 15,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'algae',
@@ -275,6 +301,7 @@ export const bioBased: Material[] = [
     water: 100,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'low',
   },
   {
     id: 'mycelium',
@@ -285,6 +312,7 @@ export const bioBased: Material[] = [
     water: 25,
     toxicity: 0.0002,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   // FIBERS
   {
@@ -296,6 +324,7 @@ export const bioBased: Material[] = [
     water: 20,
     toxicity: 0.0001,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'cellulose',
@@ -306,6 +335,7 @@ export const bioBased: Material[] = [
     water: 60,
     toxicity: 0.0005,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'silk',
@@ -316,6 +346,7 @@ export const bioBased: Material[] = [
     water: 800,
     toxicity: 0.003,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
     alternative: 'hemp-fiber',
   },
   // RUBBER & LATEX
@@ -328,6 +359,7 @@ export const bioBased: Material[] = [
     water: 100,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'latex',
@@ -338,6 +370,7 @@ export const bioBased: Material[] = [
     water: 90,
     toxicity: 0.0008,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   // BIOPLASTICS
   {
@@ -349,6 +382,7 @@ export const bioBased: Material[] = [
     water: 45,
     toxicity: 0.0008,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   // ANIMAL-DERIVED
   {
@@ -360,6 +394,7 @@ export const bioBased: Material[] = [
     water: 500,
     toxicity: 0.01,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'mycelium',
   },
   {
@@ -371,6 +406,7 @@ export const bioBased: Material[] = [
     water: 400,
     toxicity: 0.005,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'hemp-fiber',
   },
 ];
