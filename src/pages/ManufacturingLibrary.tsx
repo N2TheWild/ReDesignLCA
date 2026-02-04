@@ -253,7 +253,7 @@ export default function ManufacturingLibrary() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProcess, setSelectedProcess] = useState<ManufacturingProcess | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [expandedCategories, setExpandedCategories] = useState<ProcessCategory[]>(categoryOrder);
+  const [expandedCategories, setExpandedCategories] = useState<ProcessCategory[]>([]);
 
   const filteredProcesses = useMemo(() => {
     return manufacturingProcesses.filter((process) => {
