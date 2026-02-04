@@ -188,23 +188,32 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                 </AlertDialog>
               )}
             </div>
-            <MaterialBOMTable
-              projectId={projectId}
-              tabType="legacy"
-              materials={legacyMaterials}
-              isLoading={legacyLoading}
-            />
             
-            <div className="mt-6 pt-6 border-t border-border/50">
-              <DesignImageUploader
-                projectId={projectId}
-                tabType="legacy"
-                currentImageUrl={currentLegacyImage}
-                onImageUpdate={(url) => {
-                  setLegacyImage(url);
-                  refetchProject();
-                }}
-              />
+            {/* Image + Table Layout */}
+            <div className="flex gap-6">
+              {/* Square Image on Left */}
+              <div className="flex-shrink-0 w-48">
+                <DesignImageUploader
+                  projectId={projectId}
+                  tabType="legacy"
+                  currentImageUrl={currentLegacyImage}
+                  onImageUpdate={(url) => {
+                    setLegacyImage(url);
+                    refetchProject();
+                  }}
+                  compact
+                />
+              </div>
+              
+              {/* Table on Right */}
+              <div className="flex-1 min-w-0">
+                <MaterialBOMTable
+                  projectId={projectId}
+                  tabType="legacy"
+                  materials={legacyMaterials}
+                  isLoading={legacyLoading}
+                />
+              </div>
             </div>
           </div>
         </TabsContent>
@@ -221,23 +230,32 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                 </p>
               </div>
             </div>
-            <MaterialBOMTable
-              projectId={projectId}
-              tabType="proposed"
-              materials={proposedMaterials}
-              isLoading={proposedLoading}
-            />
             
-            <div className="mt-6 pt-6 border-t border-border/50">
-              <DesignImageUploader
-                projectId={projectId}
-                tabType="proposed"
-                currentImageUrl={currentProposedImage}
-                onImageUpdate={(url) => {
-                  setProposedImage(url);
-                  refetchProject();
-                }}
-              />
+            {/* Image + Table Layout */}
+            <div className="flex gap-6">
+              {/* Square Image on Left */}
+              <div className="flex-shrink-0 w-48">
+                <DesignImageUploader
+                  projectId={projectId}
+                  tabType="proposed"
+                  currentImageUrl={currentProposedImage}
+                  onImageUpdate={(url) => {
+                    setProposedImage(url);
+                    refetchProject();
+                  }}
+                  compact
+                />
+              </div>
+              
+              {/* Table on Right */}
+              <div className="flex-1 min-w-0">
+                <MaterialBOMTable
+                  projectId={projectId}
+                  tabType="proposed"
+                  materials={proposedMaterials}
+                  isLoading={proposedLoading}
+                />
+              </div>
             </div>
           </div>
         </TabsContent>
