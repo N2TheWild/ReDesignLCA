@@ -101,7 +101,7 @@ export function MaterialSelector({ value, onValueChange }: MaterialSelectorProps
         <PopoverContent className="w-[400px] p-0 bg-card border-border" align="start">
           <Command shouldFilter={false}>
             <CommandInput
-              placeholder="Search 50 materials..."
+              placeholder="Search 100+ materials..."
               value={search}
               onValueChange={setSearch}
               className="h-11"
