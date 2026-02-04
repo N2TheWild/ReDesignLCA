@@ -129,16 +129,22 @@ export const MaterialBOMTable = ({
     }
 
     try {
-      await addMaterial.mutateAsync({
+      const result = await addMaterial.mutateAsync({
         project_id: projectId,
         material_id: newMaterialId,
         weight: newWeight,
         tab_type: tabType,
       });
+      
+      // Auto-expand the newly added row to prompt user to add manufacturing processes
+      if (result?.id) {
+        setExpandedRows(new Set([...expandedRows, result.id]));
+      }
+      
       setIsAdding(false);
       setNewMaterialId('');
       setNewWeight(1);
-      toast.success('Material added');
+      toast.success('Material added - add manufacturing processes below');
     } catch (error) {
       toast.error('Failed to add material');
     }
