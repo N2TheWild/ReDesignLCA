@@ -1,17 +1,27 @@
 import { useState } from 'react';
-import { Plus, X, Wrench, Percent } from 'lucide-react';
+import { Plus, X, Wrench, Percent, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import {
   manufacturingProcesses,
   getProcessById,
+  getProcessesByCategory,
+  processCategories,
   ManufacturingProcess,
+  ProcessCategory,
+  processHasWasteFactor,
 } from '@/data/manufacturing';
 
 interface ProcessSelectorProps {
@@ -22,6 +32,17 @@ interface ProcessSelectorProps {
   disabled?: boolean;
 }
 
+const categoryOrder: ProcessCategory[] = [
+  'complex',
+  'cut-from-solid',
+  'sheet',
+  'continuous',
+  'thin-hollow',
+  'into-solid',
+  'advanced',
+  'finishing',
+];
+
 export const ProcessSelector = ({
   processes,
   wasteFactor,
@@ -30,6 +51,7 @@ export const ProcessSelector = ({
   disabled = false,
 }: ProcessSelectorProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [expandedCategory, setExpandedCategory] = useState<ProcessCategory | null>('complex');
 
   const addProcess = (process: ManufacturingProcess) => {
     onProcessesChange([...processes, { processId: process.id }]);
@@ -40,14 +62,23 @@ export const ProcessSelector = ({
     const newProcesses = processes.filter((_, i) => i !== index);
     onProcessesChange(newProcesses);
     
-    // Clear waste factor if no CNC machining processes remain
-    const hasCNC = newProcesses.some(p => p.processId === 'cnc-machining');
-    if (!hasCNC && wasteFactor > 0) {
+    // Clear waste factor if no subtractive processes remain
+    const hasWasteProcess = newProcesses.some(p => processHasWasteFactor(p.processId));
+    if (!hasWasteProcess && wasteFactor > 0) {
       onWasteFactorChange(0);
     }
   };
 
-  const hasCNCProcess = processes.some(p => p.processId === 'cnc-machining');
+  // Check if any selected process has waste factor
+  const hasWasteFactorProcess = processes.some(p => processHasWasteFactor(p.processId));
+
+  const getDataQualityLabel = (quality: 1 | 2 | 3) => {
+    switch (quality) {
+      case 3: return 'High';
+      case 2: return 'Med';
+      case 1: return 'Est';
+    }
+  };
 
   return (
     <div className="space-y-2">
@@ -85,30 +116,75 @@ export const ProcessSelector = ({
               Add Process
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-56 p-2" align="start">
-            <div className="space-y-1">
-              <p className="text-xs font-medium text-muted-foreground px-2 py-1">
-                Manufacturing Processes
-              </p>
-              {manufacturingProcesses.map((process) => (
-                <button
-                  key={process.id}
-                  onClick={() => addProcess(process)}
-                  className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-muted flex justify-between items-center"
-                >
-                  <span>{process.name}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {process.energy} MJ/kg
-                  </span>
-                </button>
-              ))}
-            </div>
+          <PopoverContent className="w-72 p-0" align="start">
+            <ScrollArea className="h-80">
+              <div className="p-2 space-y-1">
+                {categoryOrder.map((categoryId) => {
+                  const category = processCategories[categoryId];
+                  const categoryProcesses = getProcessesByCategory(categoryId);
+                  const isExpanded = expandedCategory === categoryId;
+
+                  return (
+                    <Collapsible
+                      key={categoryId}
+                      open={isExpanded}
+                      onOpenChange={(open) =>
+                        setExpandedCategory(open ? categoryId : null)
+                      }
+                    >
+                      <CollapsibleTrigger className="w-full flex items-center justify-between px-2 py-1.5 text-sm font-medium hover:bg-muted rounded-md">
+                        <span>{category.name}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-muted-foreground">
+                            {categoryProcesses.length}
+                          </span>
+                          <ChevronRight
+                            className={`h-4 w-4 text-muted-foreground transition-transform ${
+                              isExpanded ? 'rotate-90' : ''
+                            }`}
+                          />
+                        </div>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <div className="pl-2 space-y-0.5 mt-1">
+                          {categoryProcesses.map((process) => (
+                            <button
+                              key={process.id}
+                              onClick={() => addProcess(process)}
+                              className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-muted flex justify-between items-center group"
+                            >
+                              <span className="truncate pr-2">{process.name}</span>
+                              <div className="flex items-center gap-2 flex-shrink-0">
+                                <span className="text-xs text-muted-foreground">
+                                  {process.energy} MJ/kg
+                                </span>
+                                <span
+                                  className={`text-[10px] px-1 rounded ${
+                                    process.dataQuality === 3
+                                      ? 'bg-success/20 text-success'
+                                      : process.dataQuality === 2
+                                      ? 'bg-warning/20 text-warning'
+                                      : 'bg-muted text-muted-foreground'
+                                  }`}
+                                >
+                                  {getDataQualityLabel(process.dataQuality)}
+                                </span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  );
+                })}
+              </div>
+            </ScrollArea>
           </PopoverContent>
         </Popover>
       )}
 
-      {/* Waste factor input for CNC */}
-      {hasCNCProcess && (
+      {/* Waste factor input for subtractive processes */}
+      {hasWasteFactorProcess && (
         <div className="flex items-center gap-2 pt-1">
           <Percent className="h-3 w-3 text-muted-foreground" />
           <span className="text-xs text-muted-foreground">Waste:</span>
