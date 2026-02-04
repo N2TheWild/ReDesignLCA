@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Ship, TrainFront, Truck, Plane, Leaf, Zap, ChevronDown } from 'lucide-react';
+import { Ship, TrainFront, Truck, Plane, Leaf, Zap, ChevronDown, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -98,13 +98,13 @@ export const TransportationCalculator = ({ compact = false }: TransportationCalc
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger asChild>
         <Button
-          variant="outline"
+          variant="lime"
           size="lg"
-          className="w-full border-dashed border-muted-foreground/50 text-muted-foreground hover:bg-muted/50 hover:text-foreground font-bold text-base justify-between"
+          className="w-full font-bold text-base justify-between"
         >
           <span className="flex items-center gap-2">
-            <Truck className="h-5 w-5" />
-            Transportation Impact
+            <Plus className="h-5 w-5" />
+            Transportation
           </span>
           <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </Button>
