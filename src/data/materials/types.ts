@@ -6,6 +6,12 @@ export type MaterialCategory =
   | 'electronics'
   | 'coatings';
 
+// Data quality levels for LCA data confidence
+// high: Primary source data (ICE Database, IDEMAT, verified EPDs)
+// medium: Interpolated from similar materials or older datasets
+// low: Estimated based on category benchmarks or derived from related materials
+export type DataQuality = 'high' | 'medium' | 'low';
+
 export interface Material {
   id: string;
   name: string;
@@ -15,6 +21,7 @@ export interface Material {
   water: number; // L/kg
   toxicity: number; // CTUh
   impactLevel: 'high-impact' | 'low-impact' | 'neutral';
+  dataQuality: DataQuality; // Confidence level of LCA data
   alternative?: string; // ID of suggested alternative
   // Coating-specific properties (optional)
   vocContent?: number; // g/L - Volatile Organic Compound content
@@ -39,3 +46,9 @@ export const categoryOrder: MaterialCategory[] = [
   'electronics',
   'coatings',
 ];
+
+export const dataQualityLabels: Record<DataQuality, string> = {
+  'high': 'Verified',
+  'medium': 'Interpolated', 
+  'low': 'Estimated',
+};

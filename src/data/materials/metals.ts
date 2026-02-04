@@ -2,7 +2,7 @@ import { Material } from './types';
 
 // LCA Data Sources: ICE Database v4.1, IDEMAT 2026, Ecoinvent v3.10
 export const metalMaterials: Material[] = [
-  // ALUMINUM
+  // ALUMINUM - high confidence (ICE v4.1)
   {
     id: 'aluminum-primary',
     name: 'Aluminum (Primary)',
@@ -12,6 +12,7 @@ export const metalMaterials: Material[] = [
     water: 85,
     toxicity: 0.004,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'aluminum-recycled',
   },
   {
@@ -23,8 +24,9 @@ export const metalMaterials: Material[] = [
     water: 10,
     toxicity: 0.0005,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
-  // STEEL
+  // STEEL - high confidence (ICE v4.1)
   {
     id: 'steel-stainless-304',
     name: 'Steel (Stainless 304)',
@@ -34,6 +36,7 @@ export const metalMaterials: Material[] = [
     water: 50,
     toxicity: 0.0022,
     impactLevel: 'neutral',
+    dataQuality: 'high',
     alternative: 'steel-mild',
   },
   {
@@ -45,6 +48,7 @@ export const metalMaterials: Material[] = [
     water: 25,
     toxicity: 0.001,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'iron-cast',
@@ -55,8 +59,9 @@ export const metalMaterials: Material[] = [
     water: 20,
     toxicity: 0.0008,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
-  // COPPER
+  // COPPER - high confidence (ICE v4.1)
   {
     id: 'copper-primary',
     name: 'Copper (Primary)',
@@ -66,6 +71,7 @@ export const metalMaterials: Material[] = [
     water: 120,
     toxicity: 0.015,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'copper-recycled',
   },
   {
@@ -77,8 +83,9 @@ export const metalMaterials: Material[] = [
     water: 15,
     toxicity: 0.002,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
-  // BRASS & BRONZE
+  // BRASS & BRONZE - medium confidence (IDEMAT)
   {
     id: 'brass',
     name: 'Brass',
@@ -88,6 +95,7 @@ export const metalMaterials: Material[] = [
     water: 80,
     toxicity: 0.008,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   {
     id: 'bronze',
@@ -98,6 +106,7 @@ export const metalMaterials: Material[] = [
     water: 85,
     toxicity: 0.009,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   // OTHER NON-FERROUS
   {
@@ -109,6 +118,7 @@ export const metalMaterials: Material[] = [
     water: 60,
     toxicity: 0.005,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
     alternative: 'aluminum-recycled',
   },
   {
@@ -120,6 +130,7 @@ export const metalMaterials: Material[] = [
     water: 140,
     toxicity: 0.007,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
     alternative: 'aluminum-recycled',
   },
   {
@@ -131,6 +142,7 @@ export const metalMaterials: Material[] = [
     water: 45,
     toxicity: 0.012,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'nickel',
@@ -141,6 +153,7 @@ export const metalMaterials: Material[] = [
     water: 200,
     toxicity: 0.025,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'tin',
@@ -151,6 +164,7 @@ export const metalMaterials: Material[] = [
     water: 180,
     toxicity: 0.018,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'chromium',
@@ -161,6 +175,7 @@ export const metalMaterials: Material[] = [
     water: 150,
     toxicity: 0.035,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'tungsten',
@@ -171,6 +186,7 @@ export const metalMaterials: Material[] = [
     water: 250,
     toxicity: 0.015,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'molybdenum',
@@ -181,8 +197,9 @@ export const metalMaterials: Material[] = [
     water: 180,
     toxicity: 0.012,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
-  // PRECIOUS METALS
+  // PRECIOUS METALS - medium (Ecoinvent)
   {
     id: 'gold',
     name: 'Gold',
@@ -192,6 +209,7 @@ export const metalMaterials: Material[] = [
     water: 1000000,
     toxicity: 15.0,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'silver',
@@ -202,6 +220,7 @@ export const metalMaterials: Material[] = [
     water: 10000,
     toxicity: 1.5,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'platinum',
@@ -212,6 +231,7 @@ export const metalMaterials: Material[] = [
     water: 1500000,
     toxicity: 25.0,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   // OTHER METALS
   {
@@ -223,6 +243,7 @@ export const metalMaterials: Material[] = [
     water: 160,
     toxicity: 0.02,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'graphite',
@@ -233,5 +254,6 @@ export const metalMaterials: Material[] = [
     water: 40,
     toxicity: 0.003,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
 ];

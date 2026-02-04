@@ -7,25 +7,27 @@ export const coatingsMaterials: Material[] = [
     id: 'waterborne-acrylic',
     name: 'Waterborne Acrylic Paint',
     category: 'coatings',
-    gwp: 3.3, // 2.54 kg CO2e/kg * 1.3 kg/L = 3.3 kg CO2e/L
-    energy: 77, // 59 MJ/kg * 1.3 kg/L
-    water: 25, // Estimated from EPiC database
+    gwp: 3.3,
+    energy: 77,
+    water: 25,
     toxicity: 0.0008,
     impactLevel: 'low-impact',
-    vocContent: 50, // g/L - Low VOC waterborne
-    eutrophication: 0.0018, // kg PO4-eq/L
+    dataQuality: 'high',
+    vocContent: 50,
+    eutrophication: 0.0018,
     functionalUnit: 'per liter',
   },
   {
     id: 'waterborne-latex',
     name: 'Waterborne Latex Paint',
     category: 'coatings',
-    gwp: 3.0, // Lower GWP for latex
+    gwp: 3.0,
     energy: 72,
     water: 22,
     toxicity: 0.0006,
     impactLevel: 'low-impact',
-    vocContent: 30, // g/L - Very low VOC
+    dataQuality: 'high',
+    vocContent: 30,
     eutrophication: 0.0015,
     functionalUnit: 'per liter',
   },
@@ -33,13 +35,14 @@ export const coatingsMaterials: Material[] = [
     id: 'solventborne-alkyd',
     name: 'Solventborne Alkyd Paint',
     category: 'coatings',
-    gwp: 4.9, // 3.76 kg CO2e/kg * 1.3 kg/L
-    energy: 126, // 97 MJ/kg * 1.3 kg/L
+    gwp: 4.9,
+    energy: 126,
     water: 35,
     toxicity: 0.0025,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'waterborne-acrylic',
-    vocContent: 350, // g/L - High VOC solvent-based
+    vocContent: 350,
     eutrophication: 0.0035,
     functionalUnit: 'per liter',
   },
@@ -52,8 +55,9 @@ export const coatingsMaterials: Material[] = [
     water: 45,
     toxicity: 0.0022,
     impactLevel: 'neutral',
+    dataQuality: 'high',
     alternative: 'waterborne-epoxy',
-    vocContent: 250, // g/L
+    vocContent: 250,
     eutrophication: 0.0028,
     functionalUnit: 'per liter',
   },
@@ -66,7 +70,8 @@ export const coatingsMaterials: Material[] = [
     water: 30,
     toxicity: 0.0015,
     impactLevel: 'low-impact',
-    vocContent: 100, // g/L - Lower VOC waterborne epoxy
+    dataQuality: 'medium',
+    vocContent: 100,
     eutrophication: 0.0020,
     functionalUnit: 'per liter',
   },
@@ -79,7 +84,8 @@ export const coatingsMaterials: Material[] = [
     water: 15,
     toxicity: 0.0010,
     impactLevel: 'low-impact',
-    vocContent: 0, // Zero VOC
+    dataQuality: 'high',
+    vocContent: 0,
     eutrophication: 0.0012,
     functionalUnit: 'per liter',
   },
@@ -92,8 +98,9 @@ export const coatingsMaterials: Material[] = [
     water: 50,
     toxicity: 0.0028,
     impactLevel: 'high-impact',
+    dataQuality: 'high',
     alternative: 'waterborne-acrylic',
-    vocContent: 400, // g/L - High VOC
+    vocContent: 400,
     eutrophication: 0.0032,
     functionalUnit: 'per liter',
   },
@@ -106,7 +113,8 @@ export const coatingsMaterials: Material[] = [
     water: 20,
     toxicity: 0.0004,
     impactLevel: 'low-impact',
-    vocContent: 0, // g/L - Zero VOC
+    dataQuality: 'high',
+    vocContent: 0,
     eutrophication: 0.0010,
     functionalUnit: 'per liter',
   },
@@ -119,7 +127,8 @@ export const coatingsMaterials: Material[] = [
     water: 18,
     toxicity: 0.0005,
     impactLevel: 'low-impact',
-    vocContent: 50, // g/L
+    dataQuality: 'high',
+    vocContent: 50,
     eutrophication: 0.0012,
     functionalUnit: 'per liter',
   },

@@ -2,7 +2,7 @@ import { Material } from './types';
 
 // LCA Data Sources: ICE Database v4.1, IDEMAT 2026, Ecoinvent v3.10
 export const ceramicsGlassMaterials: Material[] = [
-  // GLASS
+  // GLASS - high confidence (ICE v4.1)
   {
     id: 'glass-soda-lime',
     name: 'Glass (Soda-lime)',
@@ -12,6 +12,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 10,
     toxicity: 0.0005,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'glass-borosilicate',
@@ -22,6 +23,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 25,
     toxicity: 0.0008,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'glass-lead',
@@ -32,6 +34,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 35,
     toxicity: 0.005,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
     alternative: 'glass-soda-lime',
   },
   {
@@ -43,6 +46,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 40,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'low',
   },
   {
     id: 'quartz',
@@ -53,6 +57,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 50,
     toxicity: 0.0012,
     impactLevel: 'neutral',
+    dataQuality: 'medium',
   },
   // TRADITIONAL CERAMICS
   {
@@ -64,6 +69,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 30,
     toxicity: 0.0012,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
   {
     id: 'bone-china',
@@ -74,6 +80,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 35,
     toxicity: 0.0015,
     impactLevel: 'neutral',
+    dataQuality: 'low',
   },
   {
     id: 'earthenware',
@@ -84,6 +91,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 18,
     toxicity: 0.0008,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'stoneware',
@@ -94,6 +102,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 25,
     toxicity: 0.001,
     impactLevel: 'low-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'terracotta',
@@ -104,8 +113,9 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 12,
     toxicity: 0.0006,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
-  // CONSTRUCTION CERAMICS
+  // CONSTRUCTION CERAMICS - high confidence (ICE v4.1)
   {
     id: 'concrete',
     name: 'Concrete (Standard)',
@@ -115,6 +125,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 5,
     toxicity: 0.0005,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'cement',
@@ -125,8 +136,9 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 8,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'high',
   },
-  // NATURAL STONE
+  // NATURAL STONE - high confidence (ICE v4.1)
   {
     id: 'granite',
     name: 'Granite',
@@ -136,6 +148,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 6,
     toxicity: 0.0004,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
   {
     id: 'marble',
@@ -146,8 +159,9 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 5,
     toxicity: 0.0003,
     impactLevel: 'low-impact',
+    dataQuality: 'high',
   },
-  // ADVANCED CERAMICS
+  // ADVANCED CERAMICS - low to medium confidence
   {
     id: 'aluminium-oxide',
     name: 'Aluminium Oxide (Alumina)',
@@ -157,6 +171,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 80,
     toxicity: 0.003,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
   },
   {
     id: 'silicon-carbide',
@@ -167,6 +182,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 100,
     toxicity: 0.004,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'boron-carbide',
@@ -177,6 +193,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 120,
     toxicity: 0.005,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'silicon-nitride',
@@ -187,6 +204,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 110,
     toxicity: 0.0045,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   {
     id: 'zirconium-oxide',
@@ -197,6 +215,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 90,
     toxicity: 0.0035,
     impactLevel: 'high-impact',
+    dataQuality: 'low',
   },
   // COMPOSITES
   {
@@ -208,6 +227,7 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 180,
     toxicity: 0.008,
     impactLevel: 'high-impact',
+    dataQuality: 'medium',
     alternative: 'hemp-fiber',
   },
   {
@@ -219,5 +239,6 @@ export const ceramicsGlassMaterials: Material[] = [
     water: 35,
     toxicity: 0.001,
     impactLevel: 'neutral',
+    dataQuality: 'low',
   },
 ];
