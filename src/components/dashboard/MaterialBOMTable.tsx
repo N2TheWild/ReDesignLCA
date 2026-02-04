@@ -15,6 +15,12 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { ProcessSelector } from '@/components/calculator/ProcessSelector';
 import { FinishingSelector } from '@/components/calculator/FinishingSelector';
@@ -33,6 +39,15 @@ import {
   useDeleteProjectMaterial,
 } from '@/hooks/useProjects';
 import { toast } from 'sonner';
+import {
+  useUnitStore,
+  WeightUnit,
+  VolumeUnit,
+  weightConversions,
+  volumeConversions,
+  convertWeightValue,
+  convertVolume,
+} from '@/stores/unitStore';
 
 interface MaterialBOMTableProps {
   projectId: string;
@@ -251,6 +266,10 @@ export const MaterialBOMTable = ({
     return <div className="text-center py-8 text-muted-foreground">Loading materials...</div>;
   }
 
+  const { weightUnit, volumeUnit, setWeightUnit, setVolumeUnit } = useUnitStore();
+  const weightLabel = weightConversions[weightUnit].shortLabel;
+  const volumeLabel = volumeConversions[volumeUnit].shortLabel;
+
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-border overflow-hidden">
@@ -259,10 +278,46 @@ export const MaterialBOMTable = ({
             <TableRow className="bg-muted/50">
               <TableHead className="w-8"></TableHead>
               <TableHead className="font-semibold">Material</TableHead>
-              <TableHead className="text-right font-semibold">Weight (kg)</TableHead>
+              <TableHead className="text-right font-semibold">
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+                    Weight ({weightLabel})
+                    <ChevronDown className="h-3 w-3" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="bg-popover border border-border z-50">
+                    {(Object.keys(weightConversions) as WeightUnit[]).map((unit) => (
+                      <DropdownMenuItem
+                        key={unit}
+                        onClick={() => setWeightUnit(unit)}
+                        className={weightUnit === unit ? 'bg-primary/20 text-primary' : ''}
+                      >
+                        {weightConversions[unit].label} ({weightConversions[unit].shortLabel})
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </TableHead>
               <TableHead className="text-right font-semibold">GWP (kg CO₂e)</TableHead>
               <TableHead className="text-right font-semibold">Energy (MJ)</TableHead>
-              <TableHead className="text-right font-semibold">Water (L)</TableHead>
+              <TableHead className="text-right font-semibold">
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+                    Water ({volumeLabel})
+                    <ChevronDown className="h-3 w-3" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="bg-popover border border-border z-50">
+                    {(Object.keys(volumeConversions) as VolumeUnit[]).map((unit) => (
+                      <DropdownMenuItem
+                        key={unit}
+                        onClick={() => setVolumeUnit(unit)}
+                        className={volumeUnit === unit ? 'bg-primary/20 text-primary' : ''}
+                      >
+                        {volumeConversions[unit].label} ({volumeConversions[unit].shortLabel})
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </TableHead>
               <TableHead className="text-right font-semibold">Toxicity (CTUh)</TableHead>
               <TableHead className="w-20"></TableHead>
             </TableRow>
@@ -313,7 +368,7 @@ export const MaterialBOMTable = ({
                           step={0.1}
                         />
                       ) : (
-                        pm.weight
+                        formatValue(convertWeightValue(pm.weight, weightUnit))
                       )}
                     </TableCell>
                     <TableCell className="text-right">
@@ -333,7 +388,7 @@ export const MaterialBOMTable = ({
                       )}
                     </TableCell>
                     <TableCell className="text-right">
-                      {formatValue(impact.water)}
+                      {formatValue(convertVolume(impact.water, volumeUnit))}
                     </TableCell>
                     <TableCell className="text-right">
                       {formatValue(impact.toxicity, true)}
@@ -485,11 +540,11 @@ export const MaterialBOMTable = ({
                 <TableCell></TableCell>
                 <TableCell>Total</TableCell>
                 <TableCell className="text-right">
-                  {materials.reduce((sum, pm) => sum + pm.weight, 0).toFixed(2)}
+                  {formatValue(convertWeightValue(materials.reduce((sum, pm) => sum + pm.weight, 0), weightUnit))}
                 </TableCell>
                 <TableCell className="text-right">{formatValue(totals.gwp)}</TableCell>
                 <TableCell className="text-right">{formatValue(totals.energy)}</TableCell>
-                <TableCell className="text-right">{formatValue(totals.water)}</TableCell>
+                <TableCell className="text-right">{formatValue(convertVolume(totals.water, volumeUnit))}</TableCell>
                 <TableCell className="text-right">{formatValue(totals.toxicity, true)}</TableCell>
                 <TableCell></TableCell>
               </TableRow>
