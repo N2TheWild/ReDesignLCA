@@ -29,6 +29,8 @@ import {
   getFinishingsByCategory,
 } from '@/data/finishing';
 import { cn } from '@/lib/utils';
+import { AreaUnitToggle } from '@/components/UnitToggle';
+import { useUnitStore, convertArea, areaConversions } from '@/stores/unitStore';
 
 // Define characteristics based on coating properties
 const getCharacteristics = (coating: FinishingCoating): string[] => {
@@ -112,6 +114,13 @@ const formatValue = (value: number): string => {
 // Coating Card
 function CoatingCard({ coating, onClick }: { coating: FinishingCoating; onClick: () => void }) {
   const characteristics = getCharacteristics(coating);
+  const { areaUnit } = useUnitStore();
+  const unitLabel = areaConversions[areaUnit].shortLabel;
+  
+  // Convert values based on selected unit
+  const convertedGwp = convertArea(coating.gwp, areaUnit);
+  const convertedWater = convertArea(coating.water, areaUnit);
+  const convertedEnergy = convertArea(coating.energy, areaUnit);
   
   const getVocBadge = () => {
     if (coating.vocContent === undefined) return null;
@@ -147,16 +156,16 @@ function CoatingCard({ coating, onClick }: { coating: FinishingCoating; onClick:
         {/* Metrics Grid */}
         <div className="grid grid-cols-3 gap-2 mb-3 text-center">
           <div className="bg-secondary/50 py-2 px-1">
-            <span className="text-[10px] text-muted-foreground block">CO₂/m²</span>
-            <span className="text-xs font-bold">{formatValue(coating.gwp)}</span>
+            <span className="text-[10px] text-muted-foreground block">CO₂/{unitLabel}</span>
+            <span className="text-xs font-bold">{formatValue(convertedGwp)}</span>
           </div>
           <div className="bg-secondary/50 py-2 px-1">
-            <span className="text-[10px] text-muted-foreground block">H₂O/m²</span>
-            <span className="text-xs font-bold">{formatValue(coating.water)}</span>
+            <span className="text-[10px] text-muted-foreground block">H₂O/{unitLabel}</span>
+            <span className="text-xs font-bold">{formatValue(convertedWater)}</span>
           </div>
           <div className="bg-secondary/50 py-2 px-1">
-            <span className="text-[10px] text-muted-foreground block">MJ/m²</span>
-            <span className="text-xs font-bold">{formatValue(coating.energy)}</span>
+            <span className="text-[10px] text-muted-foreground block">MJ/{unitLabel}</span>
+            <span className="text-xs font-bold">{formatValue(convertedEnergy)}</span>
           </div>
         </div>
         
@@ -180,10 +189,19 @@ function CoatingCard({ coating, onClick }: { coating: FinishingCoating; onClick:
 
 // Coating Detail Sheet
 function CoatingDetailSheet({ coating, open, onClose }: { coating: FinishingCoating | null; open: boolean; onClose: () => void }) {
+  const { areaUnit } = useUnitStore();
+  const unitLabel = areaConversions[areaUnit].shortLabel;
+  
   if (!coating) return null;
   
   const characteristics = getCharacteristics(coating);
   const applications = getApplications(coating);
+  
+  // Convert values based on selected unit
+  const convertedGwp = convertArea(coating.gwp, areaUnit);
+  const convertedWater = convertArea(coating.water, areaUnit);
+  const convertedEnergy = convertArea(coating.energy, areaUnit);
+  const convertedToxicity = convertArea(coating.toxicity, areaUnit);
 
   const getVocStatus = () => {
     if (coating.vocContent === undefined) return null;
@@ -224,30 +242,30 @@ function CoatingDetailSheet({ coating, open, onClose }: { coating: FinishingCoat
           {/* Environmental Impact */}
           <div className="border-t border-foreground/20 pt-6">
             <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
-              Environmental Impact /m²
+              Environmental Impact /{unitLabel}
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Carbon</span>
-                <span className="text-2xl font-bold text-success">{formatValue(coating.gwp)}</span>
+                <span className="text-2xl font-bold text-success">{formatValue(convertedGwp)}</span>
                 <span className="text-[10px] text-muted-foreground block">kg CO₂ eq</span>
               </div>
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Water</span>
-                <span className="text-2xl font-bold text-info">{formatValue(coating.water)}</span>
+                <span className="text-2xl font-bold text-info">{formatValue(convertedWater)}</span>
                 <span className="text-[10px] text-muted-foreground block">liters</span>
               </div>
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Energy</span>
-                <span className="text-2xl font-bold text-warning">{formatValue(coating.energy)}</span>
+                <span className="text-2xl font-bold text-warning">{formatValue(convertedEnergy)}</span>
                 <span className="text-[10px] text-muted-foreground block">megajoules</span>
               </div>
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Toxicity</span>
-                <span className="text-xl font-bold text-destructive">{coating.toxicity.toExponential(1)}</span>
+                <span className="text-xl font-bold text-destructive">{convertedToxicity.toExponential(1)}</span>
                 <span className="text-[10px] text-muted-foreground block">CTUh</span>
               </div>
             </div>
@@ -393,17 +411,20 @@ export default function CoatingsLibrary() {
     <div className="min-h-screen bg-background p-6 md:p-8">
       {/* Header */}
       <div className="max-w-6xl mx-auto mb-8">
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
             <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-1">Catalog</span>
             <h1 className="text-2xl font-bold tracking-tight">Coatings Library</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              {finishingCoatings.length - 1} coatings with environmental impact data per m²
+              {finishingCoatings.length - 1} coatings with environmental impact data
             </p>
           </div>
-          <div className="text-right">
-            <span className="text-xs text-muted-foreground block">Results</span>
-            <span className="text-2xl font-bold">{filteredCoatings.length}</span>
+          <div className="flex items-center gap-4">
+            <AreaUnitToggle />
+            <div className="text-right">
+              <span className="text-xs text-muted-foreground block">Results</span>
+              <span className="text-2xl font-bold">{filteredCoatings.length}</span>
+            </div>
           </div>
         </div>
       </div>

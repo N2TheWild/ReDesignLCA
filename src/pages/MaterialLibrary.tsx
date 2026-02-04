@@ -25,6 +25,8 @@ import { materials, Material, categoryLabels, categoryOrder, MaterialCategory, D
 import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
+import { WeightUnitToggle } from '@/components/UnitToggle';
+import { useUnitStore, convertWeight, weightConversions } from '@/stores/unitStore';
 
 // Define characteristics based on material properties
 const getCharacteristics = (material: Material): string[] => {
@@ -143,6 +145,13 @@ function DataQualityIndicator({ quality, showLabel = false }: { quality: DataQua
 function MaterialCard({ material, onClick }: { material: Material; onClick: () => void }) {
   const characteristics = getCharacteristics(material);
   const materialImage = getMaterialImage(material.id);
+  const { weightUnit } = useUnitStore();
+  const unitLabel = weightConversions[weightUnit].shortLabel;
+  
+  // Convert values based on selected unit
+  const convertedGwp = convertWeight(material.gwp, weightUnit);
+  const convertedWater = convertWeight(material.water, weightUnit);
+  const convertedEnergy = convertWeight(material.energy, weightUnit);
   
   return (
     <button
@@ -183,16 +192,16 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
         {/* Metrics Grid */}
         <div className="grid grid-cols-3 gap-2 mb-3 text-center">
           <div className="bg-secondary/50 py-2 px-1">
-            <span className="text-[10px] text-muted-foreground block">CO₂</span>
-            <span className="text-xs font-bold">{formatValue(material.gwp)}</span>
+            <span className="text-[10px] text-muted-foreground block">CO₂/{unitLabel}</span>
+            <span className="text-xs font-bold">{formatValue(convertedGwp)}</span>
           </div>
           <div className="bg-secondary/50 py-2 px-1">
-            <span className="text-[10px] text-muted-foreground block">H₂O</span>
-            <span className="text-xs font-bold">{formatValue(material.water)}</span>
+            <span className="text-[10px] text-muted-foreground block">H₂O/{unitLabel}</span>
+            <span className="text-xs font-bold">{formatValue(convertedWater)}</span>
           </div>
           <div className="bg-secondary/50 py-2 px-1">
-            <span className="text-[10px] text-muted-foreground block">MJ</span>
-            <span className="text-xs font-bold">{formatValue(material.energy)}</span>
+            <span className="text-[10px] text-muted-foreground block">MJ/{unitLabel}</span>
+            <span className="text-xs font-bold">{formatValue(convertedEnergy)}</span>
           </div>
         </div>
         
@@ -221,6 +230,14 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
   const characteristics = getCharacteristics(material);
   const useCases = getUseCases(material);
   const alternativeMaterial = material.alternative ? materials.find(m => m.id === material.alternative) : null;
+  const { weightUnit } = useUnitStore();
+  const unitLabel = weightConversions[weightUnit].shortLabel;
+  
+  // Convert values based on selected unit
+  const convertedGwp = convertWeight(material.gwp, weightUnit);
+  const convertedWater = convertWeight(material.water, weightUnit);
+  const convertedEnergy = convertWeight(material.energy, weightUnit);
+  const convertedToxicity = convertWeight(material.toxicity, weightUnit);
 
   return (
     <Sheet open={open} onOpenChange={onClose}>
@@ -248,30 +265,30 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
           {/* Environmental Impact */}
           <div>
             <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">
-              Environmental Impact /kg
+              Environmental Impact /{unitLabel}
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Carbon</span>
-                <span className="text-2xl font-bold text-success">{formatValue(Math.abs(material.gwp))}</span>
+                <span className="text-2xl font-bold text-success">{formatValue(Math.abs(convertedGwp))}</span>
                 <span className="text-[10px] text-muted-foreground block">kg CO₂ eq</span>
               </div>
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Water</span>
-                <span className="text-2xl font-bold text-info">{formatValue(material.water)}</span>
+                <span className="text-2xl font-bold text-info">{formatValue(convertedWater)}</span>
                 <span className="text-[10px] text-muted-foreground block">liters</span>
               </div>
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Energy</span>
-                <span className="text-2xl font-bold text-warning">{formatValue(material.energy)}</span>
+                <span className="text-2xl font-bold text-warning">{formatValue(convertedEnergy)}</span>
                 <span className="text-[10px] text-muted-foreground block">megajoules</span>
               </div>
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Toxicity</span>
-                <span className="text-xl font-bold text-destructive">{material.toxicity.toExponential(1)}</span>
+                <span className="text-xl font-bold text-destructive">{convertedToxicity.toExponential(1)}</span>
                 <span className="text-[10px] text-muted-foreground block">CTUh</span>
               </div>
             </div>
@@ -386,7 +403,7 @@ export default function MaterialLibrary() {
     <div className="min-h-screen bg-background p-6 md:p-8">
       {/* Header */}
       <div className="max-w-6xl mx-auto mb-8">
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
             <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-1">Catalog</span>
             <h1 className="text-2xl font-bold tracking-tight">Material Library</h1>
@@ -394,9 +411,12 @@ export default function MaterialLibrary() {
               {materials.length}+ materials with environmental impact data
             </p>
           </div>
-          <div className="text-right">
-            <span className="text-xs text-muted-foreground block">Results</span>
-            <span className="text-2xl font-bold">{filteredMaterials.length}</span>
+          <div className="flex items-center gap-4">
+            <WeightUnitToggle />
+            <div className="text-right">
+              <span className="text-xs text-muted-foreground block">Results</span>
+              <span className="text-2xl font-bold">{filteredMaterials.length}</span>
+            </div>
           </div>
         </div>
       </div>
