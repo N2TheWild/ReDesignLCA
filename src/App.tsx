@@ -12,6 +12,7 @@ import Sources from "./pages/Sources";
 import Pricing from "./pages/Pricing";
 import MaterialLibrary from "./pages/MaterialLibrary";
 import CoatingsLibrary from "./pages/CoatingsLibrary";
+import ManufacturingLibrary from "./pages/ManufacturingLibrary";
 import Questions from "./pages/Questions";
 import Profile from "./pages/Profile";
 import Auth from "./pages/Auth";
@@ -72,6 +73,11 @@ const AppRoutes = () => (
     <Route path="/coatings" element={
       <ProtectedRoute>
         <CoatingsLibrary />
+      </ProtectedRoute>
+    } />
+    <Route path="/processes" element={
+      <ProtectedRoute>
+        <ManufacturingLibrary />
       </ProtectedRoute>
     } />
     <Route path="/calculator" element={
