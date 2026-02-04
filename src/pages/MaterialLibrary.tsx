@@ -463,7 +463,7 @@ export default function MaterialLibrary() {
           if (categoryMaterials.length === 0) return null;
 
           return (
-            <Collapsible key={category} defaultOpen className="border border-foreground/20 bg-card">
+            <Collapsible key={category} className="border border-foreground/20 bg-card">
               <CollapsibleTrigger className="w-full px-4 py-3 flex items-center justify-between hover:bg-secondary/50 transition-colors">
                 <div className="flex items-center gap-3">
                   <span className="font-bold text-sm">{categoryLabels[category]}</span>
