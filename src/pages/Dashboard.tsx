@@ -130,44 +130,44 @@ const Dashboard = () => {
         ) : projects.length === 0 ? (
           <div className="rounded-2xl bg-card border border-border overflow-hidden">
             {/* Empty state */}
-            <div className="p-8 md:p-12">
-              <span className="code-label block mb-4">Introduction</span>
-              <div className="flex items-center gap-4 mb-6">
-                <div className="bg-primary/10 p-4 rounded-xl">
-                  <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold tracking-tight">Create Your First Project</h3>
-                  <p className="text-muted-foreground">Transform sustainable design decisions into data-backed reports</p>
-                </div>
+          <div className="p-8 md:p-12">
+            <span className="code-label block mb-4">How This Works</span>
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-primary/10 p-4 rounded-xl">
+                <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
               </div>
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight">Creating Your First Project</h3>
+                <p className="text-muted-foreground">Transform sustainable design decisions into data-backed reports</p>
+              </div>
+            </div>
 
-              <div className="grid md:grid-cols-3 gap-6 my-8">
-                <div className="hydra-card p-6">
-                  <span className="corner-dot corner-dot-tr" />
-                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
-                    <span className="text-lg font-bold text-muted-foreground">01</span>
-                  </div>
-                  <h4 className="font-semibold mb-2">Define Baseline</h4>
-                  <p className="text-sm text-muted-foreground">Set up your legacy product materials and processes</p>
+            <div className="grid md:grid-cols-3 gap-6 my-8">
+              <div className="hydra-card p-6">
+                <span className="corner-dot corner-dot-tr" />
+                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                  <span className="text-lg font-bold text-muted-foreground">01</span>
                 </div>
-                <div className="hydra-card p-6">
-                  <span className="corner-dot corner-dot-tr" />
-                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
-                    <span className="text-lg font-bold text-muted-foreground">02</span>
-                  </div>
-                  <h4 className="font-semibold mb-2">Design Alternative</h4>
-                  <p className="text-sm text-muted-foreground">Add your proposed sustainable redesign</p>
-                </div>
-                <div className="hydra-card p-6">
-                  <span className="corner-dot corner-dot-tr" />
-                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
-                    <span className="text-lg font-bold text-muted-foreground">03</span>
-                  </div>
-                  <h4 className="font-semibold mb-2">Generate Report</h4>
-                  <p className="text-sm text-muted-foreground">Get side-by-side comparison with savings data</p>
-                </div>
+                <h4 className="font-semibold mb-2">Define Your Product</h4>
+                <p className="text-sm text-muted-foreground">Add Materials, Manufacturing Process, and Coatings</p>
               </div>
+              <div className="hydra-card p-6">
+                <span className="corner-dot corner-dot-tr" />
+                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                  <span className="text-lg font-bold text-muted-foreground">02</span>
+                </div>
+                <h4 className="font-semibold mb-2">Design Alternative</h4>
+                <p className="text-sm text-muted-foreground">Add your proposed, lower impact redesign</p>
+              </div>
+              <div className="hydra-card p-6">
+                <span className="corner-dot corner-dot-tr" />
+                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                  <span className="text-lg font-bold text-muted-foreground">03</span>
+                </div>
+                <h4 className="font-semibold mb-2">Generate Report</h4>
+                <p className="text-sm text-muted-foreground">Get side-by-side comparison with savings data</p>
+              </div>
+            </div>
 
               <CreateProjectDialog 
                 onProjectCreated={(id) => setSelectedProjectId(id)}
