@@ -6,7 +6,6 @@ import { useProject, useProjectMaterials, useCloneMaterialsToProposed, ProjectMa
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
 import { ValidationReport } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
-import { getMaterialById } from '@/data/materials';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -52,17 +51,9 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         acc.finishingEnergy += impact.finishingEnergy;
         acc.finishingWater += impact.finishingWater;
         acc.finishingToxicity += impact.finishingToxicity;
-        
-        // Also calculate material-only for breakdown
-        const material = getMaterialById(pm.material_id);
-        if (material) {
-          const hasCNC = pm.processes?.some(p => p.processId === 'cnc-machining');
-          const effectiveWeight = hasCNC && pm.waste_factor > 0 
-            ? pm.weight / (1 - pm.waste_factor / 100)
-            : pm.weight;
-          acc.materialEnergy += material.energy * effectiveWeight;
-          acc.materialGwp += material.gwp * effectiveWeight;
-        }
+        // Use the values from calculateFullImpact for consistency
+        acc.materialEnergy += impact.materialEnergy;
+        acc.materialGwp += impact.materialGwp;
         return acc;
       },
       { 
