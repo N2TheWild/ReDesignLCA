@@ -1,4 +1,4 @@
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package } from 'lucide-react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush } from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -23,6 +23,10 @@ interface ValidationReportProps {
     processGwp: number;
     materialEnergy: number;
     materialGwp: number;
+    finishingGwp: number;
+    finishingEnergy: number;
+    finishingWater: number;
+    finishingToxicity: number;
   };
   proposedTotals: {
     gwp: number;
@@ -33,6 +37,10 @@ interface ValidationReportProps {
     processGwp: number;
     materialEnergy: number;
     materialGwp: number;
+    finishingGwp: number;
+    finishingEnergy: number;
+    finishingWater: number;
+    finishingToxicity: number;
   };
   legacyImageUrl?: string | null;
   proposedImageUrl?: string | null;
@@ -266,7 +274,7 @@ export const ValidationReport = ({
       {/* Stacked Bar Chart - Clean Bento Style */}
       <div className="bento-box">
         <h3 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
-          Legacy vs. Proposed — Material & Manufacturing Breakdown
+          Legacy vs. Proposed — Material, Manufacturing & Finishing Breakdown
         </h3>
         <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
@@ -276,12 +284,14 @@ export const ValidationReport = ({
                   name: 'Legacy',
                   Material: legacyTotals.materialEnergy,
                   Manufacturing: legacyTotals.processEnergy,
+                  Finishing: legacyTotals.finishingEnergy,
                   total: legacyTotals.energy,
                 },
                 {
                   name: 'Redesign',
                   Material: proposedTotals.materialEnergy,
                   Manufacturing: proposedTotals.processEnergy,
+                  Finishing: proposedTotals.finishingEnergy,
                   total: proposedTotals.energy,
                 },
               ]}
@@ -343,19 +353,33 @@ export const ValidationReport = ({
                   <Cell 
                     key={`material-${index}`}
                     fill={index === 0 ? 'hsl(var(--muted-foreground))' : 'hsl(var(--primary))'}
-                    fillOpacity={0.6}
+                    fillOpacity={0.5}
                   />
                 ))}
               </Bar>
               <Bar 
                 dataKey="Manufacturing" 
                 stackId="stack"
-                radius={[8, 8, 0, 0]}
+                radius={[0, 0, 0, 0]}
                 name="Manufacturing"
               >
                 {[0, 1].map((index) => (
                   <Cell 
                     key={`mfg-${index}`}
+                    fill={index === 0 ? 'hsl(var(--muted-foreground))' : 'hsl(var(--primary))'}
+                    fillOpacity={0.75}
+                  />
+                ))}
+              </Bar>
+              <Bar 
+                dataKey="Finishing" 
+                stackId="stack"
+                radius={[8, 8, 0, 0]}
+                name="Finishing"
+              >
+                {[0, 1].map((index) => (
+                  <Cell 
+                    key={`finishing-${index}`}
                     fill={index === 0 ? 'hsl(var(--muted-foreground))' : 'hsl(var(--primary))'}
                     fillOpacity={1}
                   />
@@ -376,11 +400,11 @@ export const ValidationReport = ({
         </div>
       </div>
 
-      {/* Process vs Material Breakdown Chart */}
-      {(legacyTotals.processEnergy > 0 || proposedTotals.processEnergy > 0) && (
+      {/* Process vs Material vs Finishing Breakdown Chart */}
+      {(legacyTotals.processEnergy > 0 || proposedTotals.processEnergy > 0 || legacyTotals.finishingEnergy > 0 || proposedTotals.finishingEnergy > 0) && (
         <div className="bento-box">
           <h3 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
-            Process vs. Material Impact Breakdown
+            Material vs. Manufacturing vs. Finishing Breakdown
           </h3>
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Legacy Breakdown */}
@@ -393,6 +417,7 @@ export const ValidationReport = ({
                       data={[
                         { name: 'Material', value: legacyTotals.materialEnergy, fill: 'hsl(var(--muted-foreground))' },
                         { name: 'Manufacturing', value: legacyTotals.processEnergy, fill: 'hsl(var(--primary))' },
+                        { name: 'Finishing', value: legacyTotals.finishingEnergy, fill: 'hsl(var(--impact-water))' },
                       ].filter(d => d.value > 0)}
                       dataKey="value"
                       nameKey="name"
@@ -413,7 +438,7 @@ export const ValidationReport = ({
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex justify-center gap-4 mt-2">
+              <div className="flex flex-wrap justify-center gap-3 mt-2">
                 <div className="flex items-center gap-2 text-sm">
                   <Package className="h-4 w-4 text-muted-foreground" />
                   <span className="text-muted-foreground">Material: {formatValue(legacyTotals.materialEnergy)} MJ</span>
@@ -422,6 +447,12 @@ export const ValidationReport = ({
                   <Wrench className="h-4 w-4 text-primary" />
                   <span className="text-muted-foreground">Mfg: {formatValue(legacyTotals.processEnergy)} MJ</span>
                 </div>
+                {legacyTotals.finishingEnergy > 0 && (
+                  <div className="flex items-center gap-2 text-sm">
+                    <Paintbrush className="h-4 w-4 text-impact-water" />
+                    <span className="text-muted-foreground">Finish: {formatValue(legacyTotals.finishingEnergy)} MJ</span>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -435,6 +466,7 @@ export const ValidationReport = ({
                       data={[
                         { name: 'Material', value: proposedTotals.materialEnergy, fill: 'hsl(var(--muted-foreground))' },
                         { name: 'Manufacturing', value: proposedTotals.processEnergy, fill: 'hsl(var(--primary))' },
+                        { name: 'Finishing', value: proposedTotals.finishingEnergy, fill: 'hsl(var(--impact-water))' },
                       ].filter(d => d.value > 0)}
                       dataKey="value"
                       nameKey="name"
@@ -455,7 +487,7 @@ export const ValidationReport = ({
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex justify-center gap-4 mt-2">
+              <div className="flex flex-wrap justify-center gap-3 mt-2">
                 <div className="flex items-center gap-2 text-sm">
                   <Package className="h-4 w-4 text-muted-foreground" />
                   <span className="text-muted-foreground">Material: {formatValue(proposedTotals.materialEnergy)} MJ</span>
@@ -464,6 +496,12 @@ export const ValidationReport = ({
                   <Wrench className="h-4 w-4 text-primary" />
                   <span className="text-muted-foreground">Mfg: {formatValue(proposedTotals.processEnergy)} MJ</span>
                 </div>
+                {proposedTotals.finishingEnergy > 0 && (
+                  <div className="flex items-center gap-2 text-sm">
+                    <Paintbrush className="h-4 w-4 text-impact-water" />
+                    <span className="text-muted-foreground">Finish: {formatValue(proposedTotals.finishingEnergy)} MJ</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -490,6 +528,84 @@ export const ValidationReport = ({
         </div>
       )}
 
+      {/* Finishing Impact Card */}
+      {(legacyTotals.finishingEnergy > 0 || proposedTotals.finishingEnergy > 0) && (
+        <div className="bento-box">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="rounded-xl p-2.5 bg-impact-water/20">
+              <Paintbrush className="h-5 w-5 text-impact-water" />
+            </div>
+            <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">
+              Finishing Impact — I<sub>finishing</sub>
+            </h3>
+          </div>
+          
+          <div className="grid gap-4 lg:grid-cols-2">
+            {/* Legacy Finishing */}
+            <div className="rounded-2xl bg-muted/30 p-4">
+              <p className="text-sm font-medium text-muted-foreground mb-3">Legacy Product</p>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Carbon (GWP)</span>
+                  <span className="font-medium text-foreground">{formatValue(legacyTotals.finishingGwp)} kg CO₂e</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Energy</span>
+                  <span className="font-medium text-foreground">{formatValue(legacyTotals.finishingEnergy)} MJ</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Water</span>
+                  <span className="font-medium text-foreground">{formatValue(legacyTotals.finishingWater)} L</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Toxicity</span>
+                  <span className="font-medium text-foreground">{formatValue(legacyTotals.finishingToxicity, true)} CTUh</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Proposed Finishing */}
+            <div className="rounded-2xl bg-primary/10 p-4 border border-primary/20">
+              <p className="text-sm font-medium text-muted-foreground mb-3">Proposed Redesign</p>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Carbon (GWP)</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-foreground">{formatValue(proposedTotals.finishingGwp)} kg CO₂e</span>
+                    {legacyTotals.finishingGwp > 0 && (
+                      <span className={`text-xs px-1.5 py-0.5 rounded-full ${
+                        proposedTotals.finishingGwp < legacyTotals.finishingGwp 
+                          ? 'bg-primary/20 text-primary' 
+                          : 'bg-destructive/20 text-destructive'
+                      }`}>
+                        {proposedTotals.finishingGwp < legacyTotals.finishingGwp ? '↓' : '↑'}
+                        {Math.abs(((legacyTotals.finishingGwp - proposedTotals.finishingGwp) / legacyTotals.finishingGwp) * 100).toFixed(0)}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Energy</span>
+                  <span className="font-medium text-foreground">{formatValue(proposedTotals.finishingEnergy)} MJ</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Water</span>
+                  <span className="font-medium text-foreground">{formatValue(proposedTotals.finishingWater)} L</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Toxicity</span>
+                  <span className="font-medium text-foreground">{formatValue(proposedTotals.finishingToxicity, true)} CTUh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <p className="text-xs text-muted-foreground mt-4">
+            <span className="font-medium text-foreground">I<sub>finishing</sub></span> = Surface Area (m²) × Coating Impact Factor
+          </p>
+        </div>
+      )}
+
       {/* Formula Explanation */}
       <div className="bento-box bg-muted/20">
         <p className="text-sm text-muted-foreground">
@@ -499,7 +615,7 @@ export const ValidationReport = ({
           Positive values indicate environmental improvement; negative values indicate increased impact.
         </p>
         <p className="text-sm text-muted-foreground mt-2">
-          <span className="font-semibold text-foreground">Total Impact:</span> Material Impact + Σ(Process Impacts). CNC waste factor increases material consumption.
+          <span className="font-semibold text-foreground">Total Impact Formula:</span> I<sub>total</sub> = (I<sub>material</sub> + I<sub>manufacturing</sub> + I<sub>finishing</sub>) × (1 + W<sub>factor</sub>)
         </p>
       </div>
     </div>
