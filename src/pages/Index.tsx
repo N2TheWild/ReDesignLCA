@@ -27,20 +27,16 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
+      {/* Header - Centered */}
       <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
-        <div className="container max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="rounded-2xl gradient-sage p-2.5">
-                <Recycle className="h-5 w-5 text-primary-foreground" strokeWidth={1.5} />
-              </div>
-              <div>
-                <h1 className="text-lg font-bold text-foreground">Material LCA Calculator</h1>
-                <p className="text-xs text-muted-foreground">Life Cycle Assessment for Product Designers</p>
-              </div>
+        <div className="container max-w-7xl mx-auto px-4 py-6">
+          <div className="flex flex-col items-center text-center">
+            <div className="rounded-2xl gradient-sage p-3 mb-3">
+              <Recycle className="h-6 w-6 text-primary-foreground" strokeWidth={1.5} />
             </div>
-            <div className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-2xl">
+            <h1 className="text-xl font-bold text-foreground">Material LCA Calculator</h1>
+            <p className="text-sm text-muted-foreground mt-1">Life Cycle Assessment for Product Designers</p>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-2xl mt-3">
               <span className="font-bold text-foreground">{materials.length}</span>
               <span>materials</span>
             </div>
