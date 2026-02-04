@@ -12,6 +12,7 @@ import Sources from "./pages/Sources";
 import Pricing from "./pages/Pricing";
 import MaterialLibrary from "./pages/MaterialLibrary";
 import CoatingsLibrary from "./pages/CoatingsLibrary";
+import Questions from "./pages/Questions";
 import Auth from "./pages/Auth";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
@@ -85,6 +86,11 @@ const AppRoutes = () => (
     <Route path="/pricing" element={
       <ProtectedRoute>
         <Pricing />
+      </ProtectedRoute>
+    } />
+    <Route path="/questions" element={
+      <ProtectedRoute>
+        <Questions />
       </ProtectedRoute>
     } />
     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
