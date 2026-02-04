@@ -1,8 +1,9 @@
 import { format } from 'date-fns';
-import { Trash2, ImageIcon, ArrowUpRight } from 'lucide-react';
+import { Trash2, ImageIcon, ArrowUpRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Project, useDeleteProject } from '@/hooks/useProjects';
 import { toast } from 'sonner';
+import { useSignedImageUrl, extractFilePath } from '@/hooks/useSignedImageUrl';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,6 +23,10 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
   const deleteProject = useDeleteProject();
+  
+  // Generate signed URL for the project image
+  const filePath = extractFilePath(project.legacy_image_url);
+  const { signedUrl, isLoading: isLoadingImage } = useSignedImageUrl(filePath);
 
   const handleDelete = async () => {
     try {
@@ -38,12 +43,22 @@ export const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
       
       {/* Image Preview */}
       {project.legacy_image_url ? (
-        <div className="h-36 overflow-hidden">
-          <img
-            src={project.legacy_image_url}
-            alt={`${project.name} design`}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
+        <div className="h-36 overflow-hidden bg-muted">
+          {isLoadingImage ? (
+            <div className="w-full h-full flex items-center justify-center">
+              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            </div>
+          ) : signedUrl ? (
+            <img
+              src={signedUrl}
+              alt={`${project.name} design`}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <ImageIcon className="h-8 w-8 text-muted-foreground/40" strokeWidth={1.5} />
+            </div>
+          )}
         </div>
       ) : (
         <div className="h-36 bg-muted flex items-center justify-center">
