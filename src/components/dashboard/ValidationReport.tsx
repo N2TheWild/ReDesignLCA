@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush, Download, Loader2 } from 'lucide-react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush, Download, Loader2, Ship, TrainFront, Truck, Plane } from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -17,6 +17,12 @@ import { Button } from '@/components/ui/button';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { toast } from 'sonner';
+import { TransportationResult, getTransportModeById } from '@/data/transportation';
+
+interface TransportationData {
+  modeId: string;
+  result: TransportationResult | null;
+}
 
 interface ValidationReportProps {
   legacyTotals: {
@@ -49,13 +55,27 @@ interface ValidationReportProps {
   };
   legacyImageUrl?: string | null;
   proposedImageUrl?: string | null;
+  legacyTransportation?: TransportationData | null;
+  proposedTransportation?: TransportationData | null;
 }
+
+const getTransportIcon = (iconName: string, className?: string) => {
+  const icons: Record<string, React.ReactNode> = {
+    Ship: <Ship className={className} />,
+    TrainFront: <TrainFront className={className} />,
+    Truck: <Truck className={className} />,
+    Plane: <Plane className={className} />,
+  };
+  return icons[iconName] || <Truck className={className} />;
+};
 
 export const ValidationReport = ({ 
   legacyTotals, 
   proposedTotals,
   legacyImageUrl,
   proposedImageUrl,
+  legacyTransportation,
+  proposedTransportation,
 }: ValidationReportProps) => {
   const reportRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -266,91 +286,208 @@ export const ValidationReport = ({
       {/* Side-by-Side Product Comparison */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Legacy Product Card */}
-        <div className="bento-box border-muted-foreground/30">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-4 h-4 rounded-full bg-muted-foreground" />
-            <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">Legacy Product</h3>
-          </div>
-          
-          {/* Image */}
-          <div className="overflow-hidden border border-border/50 bg-muted/20 mb-6">
-            <SignedImage
-              filePath={legacyImageUrl}
-              alt="Legacy product design"
-              className="w-full h-44 object-contain bg-background"
-              fallbackClassName="h-44"
-            />
+        <div className="space-y-4">
+          <div className="bento-box border-muted-foreground/30">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-4 h-4 rounded-full bg-muted-foreground" />
+              <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">Legacy Product</h3>
+            </div>
+            
+            {/* Image */}
+            <div className="overflow-hidden border border-border/50 bg-muted/20 mb-6">
+              <SignedImage
+                filePath={legacyImageUrl}
+                alt="Legacy product design"
+                className="w-full h-44 object-contain bg-background"
+                fallbackClassName="h-44"
+              />
+            </div>
+
+            {/* Eco-Indicators */}
+            <div className="grid grid-cols-2 gap-3">
+              {metrics.map((metric) => {
+                const value = legacyTotals[metric.key as keyof typeof legacyTotals];
+                const Icon = metric.icon;
+                return (
+                  <div key={metric.key} className="rounded-2xl bg-muted/30 p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Icon className={`h-4 w-4 ${metric.colorClass}`} />
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {metric.label}
+                      </span>
+                    </div>
+                    <p className="text-2xl font-bold text-foreground">
+                      {formatValue(value, metric.key === 'toxicity')}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Eco-Indicators */}
-          <div className="grid grid-cols-2 gap-3">
-            {metrics.map((metric) => {
-              const value = legacyTotals[metric.key as keyof typeof legacyTotals];
-              const Icon = metric.icon;
-              return (
-                <div key={metric.key} className="rounded-2xl bg-muted/30 p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Icon className={`h-4 w-4 ${metric.colorClass}`} />
-                    <span className="text-xs font-medium text-muted-foreground uppercase">
-                      {metric.label}
-                    </span>
+          {/* Legacy Transportation Box */}
+          <div className="bento-box border-muted-foreground/20 bg-muted/10">
+            <div className="flex items-center gap-3 mb-4">
+              {legacyTransportation?.modeId && getTransportModeById(legacyTransportation.modeId) ? (
+                getTransportIcon(getTransportModeById(legacyTransportation.modeId)!.icon, 'h-5 w-5 text-muted-foreground')
+              ) : (
+                <Truck className="h-5 w-5 text-muted-foreground" />
+              )}
+              <h4 className="text-sm font-bold text-foreground uppercase tracking-wide">Transportation</h4>
+            </div>
+            
+            {legacyTransportation?.result ? (
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl bg-muted/30 p-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Zap className="h-3.5 w-3.5 text-impact-energy" />
+                    <span className="text-xs text-muted-foreground uppercase">Energy</span>
                   </div>
-                  <p className="text-2xl font-bold text-foreground">
-                    {formatValue(value, metric.key === 'toxicity')}
+                  <p className="text-xl font-bold text-foreground">
+                    {formatValue(legacyTransportation.result.totalEnergy)}
                   </p>
-                  <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                  <p className="text-xs text-muted-foreground">MJ</p>
                 </div>
-              );
-            })}
+                <div className="rounded-xl bg-muted/30 p-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Leaf className="h-3.5 w-3.5 text-impact-gwp" />
+                    <span className="text-xs text-muted-foreground uppercase">Carbon</span>
+                  </div>
+                  <p className="text-xl font-bold text-foreground">
+                    {formatValue(legacyTransportation.result.totalCarbon)}
+                  </p>
+                  <p className="text-xs text-muted-foreground">kg CO₂e</p>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground italic">No transportation data added</p>
+            )}
+            {legacyTransportation?.modeId && getTransportModeById(legacyTransportation.modeId) && (
+              <p className="text-xs text-muted-foreground mt-3">
+                Mode: {getTransportModeById(legacyTransportation.modeId)!.name}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Proposed Redesign Card */}
-        <div className="bento-box border-primary/30 glow-sage">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-4 h-4 rounded-full bg-primary" />
-            <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">Proposed Redesign</h3>
-          </div>
-          
-          {/* Image */}
-          <div className="overflow-hidden border border-border/50 bg-muted/20 mb-6">
-            <SignedImage
-              filePath={proposedImageUrl}
-              alt="Proposed product design"
-              className="w-full h-44 object-contain bg-background"
-              fallbackClassName="h-44"
-            />
+        <div className="space-y-4">
+          <div className="bento-box border-primary/30 glow-sage">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-4 h-4 rounded-full bg-primary" />
+              <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">Proposed Redesign</h3>
+            </div>
+            
+            {/* Image */}
+            <div className="overflow-hidden border border-border/50 bg-muted/20 mb-6">
+              <SignedImage
+                filePath={proposedImageUrl}
+                alt="Proposed product design"
+                className="w-full h-44 object-contain bg-background"
+                fallbackClassName="h-44"
+              />
+            </div>
+
+            {/* Eco-Indicators with improvement badges */}
+            <div className="grid grid-cols-2 gap-3">
+              {metrics.map((metric) => {
+                const value = proposedTotals[metric.key as keyof typeof proposedTotals];
+                const improvement = improvements[metric.key as keyof typeof improvements];
+                const isPositive = improvement > 0;
+                const Icon = metric.icon;
+                return (
+                  <div key={metric.key} className="rounded-2xl bg-muted/30 p-4 relative">
+                    {improvement !== 0 && (
+                      <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-bold ${
+                        isPositive ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+                      }`}>
+                        {isPositive ? '↓' : '↑'}{Math.abs(improvement).toFixed(0)}%
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2 mb-2">
+                      <Icon className={`h-4 w-4 ${metric.colorClass}`} />
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {metric.label}
+                      </span>
+                    </div>
+                    <p className={`text-2xl font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
+                      {formatValue(value, metric.key === 'toxicity')}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Eco-Indicators with improvement badges */}
-          <div className="grid grid-cols-2 gap-3">
-            {metrics.map((metric) => {
-              const value = proposedTotals[metric.key as keyof typeof proposedTotals];
-              const improvement = improvements[metric.key as keyof typeof improvements];
-              const isPositive = improvement > 0;
-              const Icon = metric.icon;
+          {/* Proposed Transportation Box */}
+          <div className="bento-box border-primary/20 bg-primary/5">
+            <div className="flex items-center gap-3 mb-4">
+              {proposedTransportation?.modeId && getTransportModeById(proposedTransportation.modeId) ? (
+                getTransportIcon(getTransportModeById(proposedTransportation.modeId)!.icon, 'h-5 w-5 text-primary')
+              ) : (
+                <Truck className="h-5 w-5 text-primary" />
+              )}
+              <h4 className="text-sm font-bold text-foreground uppercase tracking-wide">Transportation</h4>
+            </div>
+            
+            {proposedTransportation?.result ? (() => {
+              const legacyEnergy = legacyTransportation?.result?.totalEnergy || 0;
+              const legacyCarbon = legacyTransportation?.result?.totalCarbon || 0;
+              const energyImprovement = legacyEnergy > 0 
+                ? ((legacyEnergy - proposedTransportation.result.totalEnergy) / legacyEnergy) * 100 
+                : 0;
+              const carbonImprovement = legacyCarbon > 0 
+                ? ((legacyCarbon - proposedTransportation.result.totalCarbon) / legacyCarbon) * 100 
+                : 0;
+              
               return (
-                <div key={metric.key} className="rounded-2xl bg-muted/30 p-4 relative">
-                  {improvement !== 0 && (
-                    <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-bold ${
-                      isPositive ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
-                    }`}>
-                      {isPositive ? '↓' : '↑'}{Math.abs(improvement).toFixed(0)}%
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-muted/30 p-3 relative">
+                    {energyImprovement !== 0 && (
+                      <div className={`absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                        energyImprovement > 0 ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+                      }`}>
+                        {energyImprovement > 0 ? '↓' : '↑'}{Math.abs(energyImprovement).toFixed(0)}%
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2 mb-1">
+                      <Zap className="h-3.5 w-3.5 text-impact-energy" />
+                      <span className="text-xs text-muted-foreground uppercase">Energy</span>
                     </div>
-                  )}
-                  <div className="flex items-center gap-2 mb-2">
-                    <Icon className={`h-4 w-4 ${metric.colorClass}`} />
-                    <span className="text-xs font-medium text-muted-foreground uppercase">
-                      {metric.label}
-                    </span>
+                    <p className={`text-xl font-bold ${energyImprovement > 0 ? 'text-primary' : energyImprovement < 0 ? 'text-destructive' : 'text-foreground'}`}>
+                      {formatValue(proposedTransportation.result.totalEnergy)}
+                    </p>
+                    <p className="text-xs text-muted-foreground">MJ</p>
                   </div>
-                  <p className={`text-2xl font-bold ${isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'}`}>
-                    {formatValue(value, metric.key === 'toxicity')}
-                  </p>
-                  <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                  <div className="rounded-xl bg-muted/30 p-3 relative">
+                    {carbonImprovement !== 0 && (
+                      <div className={`absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                        carbonImprovement > 0 ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+                      }`}>
+                        {carbonImprovement > 0 ? '↓' : '↑'}{Math.abs(carbonImprovement).toFixed(0)}%
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2 mb-1">
+                      <Leaf className="h-3.5 w-3.5 text-impact-gwp" />
+                      <span className="text-xs text-muted-foreground uppercase">Carbon</span>
+                    </div>
+                    <p className={`text-xl font-bold ${carbonImprovement > 0 ? 'text-primary' : carbonImprovement < 0 ? 'text-destructive' : 'text-foreground'}`}>
+                      {formatValue(proposedTransportation.result.totalCarbon)}
+                    </p>
+                    <p className="text-xs text-muted-foreground">kg CO₂e</p>
+                  </div>
                 </div>
               );
-            })}
+            })() : (
+              <p className="text-sm text-muted-foreground italic">No transportation data added</p>
+            )}
+            {proposedTransportation?.modeId && getTransportModeById(proposedTransportation.modeId) && (
+              <p className="text-xs text-muted-foreground mt-3">
+                Mode: {getTransportModeById(proposedTransportation.modeId)!.name}
+              </p>
+            )}
           </div>
         </div>
       </div>
