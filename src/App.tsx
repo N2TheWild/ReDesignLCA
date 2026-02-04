@@ -11,6 +11,7 @@ import Index from "./pages/Index";
 import Sources from "./pages/Sources";
 import Pricing from "./pages/Pricing";
 import MaterialLibrary from "./pages/MaterialLibrary";
+import CoatingsLibrary from "./pages/CoatingsLibrary";
 import Auth from "./pages/Auth";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
@@ -64,6 +65,11 @@ const AppRoutes = () => (
     <Route path="/library" element={
       <ProtectedRoute>
         <MaterialLibrary />
+      </ProtectedRoute>
+    } />
+    <Route path="/coatings" element={
+      <ProtectedRoute>
+        <CoatingsLibrary />
       </ProtectedRoute>
     } />
     <Route path="/calculator" element={
