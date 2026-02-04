@@ -132,6 +132,34 @@ const Sources = () => {
                   Positive values indicate <strong className="text-foreground">environmental improvement</strong>.
                 </p>
               </div>
+
+              {/* Transportation Impact */}
+              <div className="bento-box bg-impact-water/5 border-impact-water/20 md:col-span-2">
+                <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-impact-water" />
+                  Transportation Impact
+                </h4>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                      <LaTeX formula="E_{transport} = W \times D \times I_E \times \frac{100}{LF}" />
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      <strong className="text-foreground">Total Energy (MJ)</strong>: Weight (tonnes) × Distance (km) × Energy Intensity (MJ/tkm), 
+                      adjusted by Load Factor.
+                    </p>
+                  </div>
+                  <div>
+                    <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                      <LaTeX formula="C_{transport} = \frac{W \times D \times I_{CO_2}}{1000} \times \frac{100}{LF}" />
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      <strong className="text-foreground">Carbon (kg CO₂e)</strong>: Weight × Distance × CO₂ Intensity (g/tkm) ÷ 1000, 
+                      adjusted by Load Factor percentage.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -228,6 +256,93 @@ const Sources = () => {
                   for characterization of toxic impacts.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Transportation Data */}
+          <div className="bento-box">
+            <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
+              <span className="text-2xl">🚚</span>
+              Transportation & Logistics Data
+            </h3>
+            <div className="grid gap-4">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h4 className="text-lg font-bold text-foreground">EcoTransIT World</h4>
+                    <p className="text-sm text-muted-foreground">
+                      <em>Ecological Transport Information Tool</em>
+                    </p>
+                  </div>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">2024</span>
+                </div>
+                <p className="text-muted-foreground">
+                  Industry-standard methodology for calculating environmental impacts of freight transport. 
+                  Provides <strong className="text-foreground">energy consumption</strong> and <strong className="text-foreground">CO₂ emissions</strong> factors 
+                  per ton-kilometer (tkm) for road, rail, sea, and air freight.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h4 className="text-lg font-bold text-foreground">GLEC Framework</h4>
+                    <p className="text-sm text-muted-foreground">
+                      <em>Global Logistics Emissions Council</em>
+                    </p>
+                  </div>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">v3.0</span>
+                </div>
+                <p className="text-muted-foreground">
+                  The globally recognized methodology for harmonized calculation of logistics emissions. 
+                  Aligned with <strong className="text-foreground">ISO 14083</strong> standards for GHG quantification in transport.
+                </p>
+              </div>
+            </div>
+
+            {/* Transport Mode Reference Table */}
+            <div className="mt-6 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className="text-left py-2 font-semibold text-foreground">Transport Mode</th>
+                    <th className="text-right py-2 font-semibold text-foreground">Energy (MJ/tkm)</th>
+                    <th className="text-right py-2 font-semibold text-foreground">CO₂ (g/tkm)</th>
+                  </tr>
+                </thead>
+                <tbody className="text-muted-foreground">
+                  <tr className="border-b border-border/50">
+                    <td className="py-2">Cargo Ship (Ocean)</td>
+                    <td className="text-right">0.12</td>
+                    <td className="text-right">12</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="py-2">Rail (Freight)</td>
+                    <td className="text-right">0.35</td>
+                    <td className="text-right">35</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="py-2">Heavy Truck (32t - 40t)</td>
+                    <td className="text-right">1.2</td>
+                    <td className="text-right">110</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="py-2">Medium Truck (7.5t - 16t)</td>
+                    <td className="text-right">2.4</td>
+                    <td className="text-right">220</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="py-2">Air Freight (Short Haul)</td>
+                    <td className="text-right">12.5</td>
+                    <td className="text-right">1,100</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2">Air Freight (Long Haul)</td>
+                    <td className="text-right">7.8</td>
+                    <td className="text-right">650</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
