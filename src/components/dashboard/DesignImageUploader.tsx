@@ -10,6 +10,7 @@ interface DesignImageUploaderProps {
   tabType: 'legacy' | 'proposed';
   currentImageUrl: string | null;
   onImageUpdate: (url: string | null) => void;
+  compact?: boolean;
 }
 
 export const DesignImageUploader = ({
@@ -17,6 +18,7 @@ export const DesignImageUploader = ({
   tabType,
   currentImageUrl,
   onImageUpdate,
+  compact = false,
 }: DesignImageUploaderProps) => {
   const [isUploading, setIsUploading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -107,6 +109,75 @@ export const DesignImageUploader = ({
       setIsDeleting(false);
     }
   };
+
+  if (compact) {
+    return (
+      <div className="space-y-2">
+        {currentImageUrl ? (
+          <div className="relative group aspect-square overflow-hidden border border-border bg-muted/20 rounded-xl">
+            {isLoadingUrl ? (
+              <div className="w-full h-full flex items-center justify-center bg-background">
+                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              </div>
+            ) : signedUrl ? (
+              <img
+                src={signedUrl}
+                alt={`${tabType} design`}
+                className="w-full h-full object-cover bg-background"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-background">
+                <span className="text-xs text-muted-foreground">Failed to load</span>
+              </div>
+            )}
+            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={handleRemoveImage}
+                disabled={isDeleting}
+                className="h-8 text-xs"
+              >
+                {isDeleting ? (
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                ) : (
+                  <X className="h-3 w-3" />
+                )}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <label
+            className={`
+              flex flex-col items-center justify-center aspect-square 
+              border-2 border-dashed border-border rounded-xl
+              bg-muted/10 hover:bg-muted/20 transition-colors cursor-pointer
+              ${isUploading ? 'pointer-events-none opacity-50' : ''}
+            `}
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="hidden"
+              accept="image/*"
+              onChange={handleFileSelect}
+              disabled={isUploading}
+            />
+            {isUploading ? (
+              <Loader2 className="h-6 w-6 text-muted-foreground animate-spin" />
+            ) : (
+              <>
+                <ImageIcon className="h-8 w-8 text-muted-foreground mb-2" />
+                <span className="text-xs text-muted-foreground text-center px-2">
+                  Add Image
+                </span>
+              </>
+            )}
+          </label>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">
