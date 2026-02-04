@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Recycle, LayoutDashboard, Calculator, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush } from 'lucide-react';
+import { Recycle, LayoutDashboard, Calculator, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -23,6 +23,7 @@ const navItems = [
   { title: 'Calculator', url: '/calculator', icon: Calculator },
   { title: 'Sources', url: '/sources', icon: BookOpen },
   { title: 'Pricing', url: '/pricing', icon: CreditCard },
+  { title: 'Questions?', url: '/questions', icon: HelpCircle },
 ];
 
 export function AppSidebar() {
