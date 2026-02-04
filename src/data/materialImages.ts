@@ -13,16 +13,38 @@ import nickelImg from '@/assets/materials/nickel.jpg';
 import silverImg from '@/assets/materials/silver.jpg';
 import ironCastImg from '@/assets/materials/iron-cast.jpg';
 
-import plasticWhiteImg from '@/assets/materials/plastic-white.jpg';
-import plasticBlackImg from '@/assets/materials/plastic-black.jpg';
-import plasticClearImg from '@/assets/materials/plastic-clear.jpg';
-import plasticRecycledImg from '@/assets/materials/plastic-recycled.jpg';
-import siliconeImg from '@/assets/materials/silicone.jpg';
+// Plastics - each with distinct image
+import absImg from '@/assets/materials/abs.jpg';
+import polypropyleneImg from '@/assets/materials/polypropylene.jpg';
+import hdpeImg from '@/assets/materials/hdpe.jpg';
+import ldpeImg from '@/assets/materials/ldpe.jpg';
+import petImg from '@/assets/materials/pet.jpg';
+import rpetImg from '@/assets/materials/rpet.jpg';
+import pvcImg from '@/assets/materials/pvc.jpg';
+import polycarbonateImg from '@/assets/materials/polycarbonate.jpg';
 import nylonImg from '@/assets/materials/nylon.jpg';
-import acrylicImg from '@/assets/materials/acrylic.jpg';
+import hipsImg from '@/assets/materials/hips.jpg';
+import pomImg from '@/assets/materials/pom.jpg';
+import peekImg from '@/assets/materials/peek.jpg';
 import ptfeImg from '@/assets/materials/ptfe.jpg';
+import tpuImg from '@/assets/materials/tpu.jpg';
+import tpeImg from '@/assets/materials/tpe.jpg';
+import polyurethaneImg from '@/assets/materials/polyurethane.jpg';
+import evaImg from '@/assets/materials/eva.jpg';
 import epsFoamImg from '@/assets/materials/eps-foam.jpg';
+import celluloseAcetateImg from '@/assets/materials/cellulose-acetate.jpg';
+import asaImg from '@/assets/materials/asa.jpg';
+import pbtImg from '@/assets/materials/pbt.jpg';
+import ppsuImg from '@/assets/materials/ppsu.jpg';
+import lcpImg from '@/assets/materials/lcp.jpg';
+import pvaImg from '@/assets/materials/pva.jpg';
+import pmmaImg from '@/assets/materials/pmma.jpg';
+import siliconeImg from '@/assets/materials/silicone.jpg';
+import melamineImg from '@/assets/materials/melamine.jpg';
+import ionomerImg from '@/assets/materials/ionomer.jpg';
+import pclImg from '@/assets/materials/pcl.jpg';
 
+// Bio-based
 import bambooImg from '@/assets/materials/bamboo.jpg';
 import corkImg from '@/assets/materials/cork.jpg';
 import hardwoodImg from '@/assets/materials/hardwood.jpg';
@@ -41,6 +63,7 @@ import silkImg from '@/assets/materials/silk.jpg';
 import myceliumImg from '@/assets/materials/mycelium.jpg';
 import coconutFiberImg from '@/assets/materials/coconut-fiber.jpg';
 
+// Ceramics & Glass
 import glassImg from '@/assets/materials/glass.jpg';
 import ceramicImg from '@/assets/materials/ceramic.jpg';
 import carbonFiberImg from '@/assets/materials/carbon-fiber.jpg';
@@ -49,6 +72,7 @@ import graniteImg from '@/assets/materials/granite.jpg';
 import terracottaImg from '@/assets/materials/terracotta.jpg';
 import cementImg from '@/assets/materials/cement.jpg';
 
+// Electronics
 import pcbImg from '@/assets/materials/pcb.jpg';
 import batteryImg from '@/assets/materials/battery.jpg';
 import lcdImg from '@/assets/materials/lcd.jpg';
@@ -70,7 +94,7 @@ export const materialImages: Record<string, string> = {
   'titanium': titaniumImg,
   'zinc-diecast': zincImg,
   'nickel': nickelImg,
-  'tin': silverImg, // Uses silver as tin is similar silvery appearance
+  'tin': silverImg,
   'chromium': nickelImg,
   'tungsten': steelImg,
   'molybdenum': steelImg,
@@ -80,42 +104,42 @@ export const materialImages: Record<string, string> = {
   'pewter': silverImg,
   'graphite': ironCastImg,
   
-  // Plastics & Polymers
-  'abs': plasticBlackImg,
-  'asa': plasticBlackImg,
-  'polycarbonate': plasticClearImg,
-  'polypropylene': plasticWhiteImg,
-  'hdpe': plasticWhiteImg,
-  'ldpe': plasticWhiteImg,
-  'pet-virgin': plasticClearImg,
-  'rpet': plasticRecycledImg,
-  'pvc-rigid': plasticWhiteImg,
+  // Plastics & Polymers - each with accurate representation
+  'abs': absImg,
+  'asa': asaImg,
+  'polycarbonate': polycarbonateImg,
+  'polypropylene': polypropyleneImg,
+  'hdpe': hdpeImg,
+  'ldpe': ldpeImg,
+  'pet-virgin': petImg,
+  'rpet': rpetImg,
+  'pvc-rigid': pvcImg,
   'nylon-6': nylonImg,
   'nylon-66': nylonImg,
-  'hips': plasticWhiteImg,
-  'ps-general': plasticWhiteImg,
+  'hips': hipsImg,
+  'ps-general': pmmaImg, // Clear polystyrene similar to acrylic
   'eps': epsFoamImg,
   'epp': epsFoamImg,
-  'pbt': plasticWhiteImg,
-  'peek': plasticBlackImg,
+  'pbt': pbtImg,
+  'peek': peekImg,
   'ptfe': ptfeImg,
-  'ppsu': plasticClearImg,
-  'tpu': siliconeImg,
-  'tpe': siliconeImg,
-  'polyurethane': siliconeImg,
-  'pom': plasticWhiteImg,
+  'ppsu': ppsuImg,
+  'tpu': tpuImg,
+  'tpe': tpeImg,
+  'polyurethane': polyurethaneImg,
+  'pom': pomImg,
   'silicone': siliconeImg,
-  'pmma': acrylicImg,
-  'eva': plasticClearImg,
-  'pva': plasticClearImg,
-  'cellulose-acetate': plasticClearImg,
-  'pcl': plasticWhiteImg,
-  'melamine-formaldehyde': plasticWhiteImg,
-  'phenol-formaldehyde': plasticBlackImg,
-  'urea-formaldehyde': plasticWhiteImg,
-  'ionomer-resin': plasticClearImg,
-  'lcp': plasticBlackImg,
-  'smma': plasticClearImg,
+  'pmma': pmmaImg,
+  'eva': evaImg,
+  'pva': pvaImg,
+  'cellulose-acetate': celluloseAcetateImg,
+  'pcl': pclImg,
+  'melamine-formaldehyde': melamineImg,
+  'phenol-formaldehyde': pbtImg, // Dark brown similar to black PBT
+  'urea-formaldehyde': melamineImg,
+  'ionomer-resin': ionomerImg,
+  'lcp': lcpImg,
+  'smma': pmmaImg, // Clear like PMMA
   
   // Bio-Based & Natural
   'bamboo': bambooImg,
@@ -132,7 +156,7 @@ export const materialImages: Record<string, string> = {
   'maple': oakImg,
   'teak': teakImg,
   'walnut': walnutImg,
-  'birch': plywoodImg, // Birch is light colored like plywood
+  'birch': plywoodImg,
   'ash': oakImg,
   'aspen': bambooImg,
   'willow': bambooImg,
@@ -169,7 +193,7 @@ export const materialImages: Record<string, string> = {
   'concrete': concreteImg,
   'cement': cementImg,
   'granite': graniteImg,
-  'marble': glassImg, // Uses glass as marble generation failed
+  'marble': glassImg,
   'aluminium-oxide': ceramicImg,
   'silicon-carbide': carbonFiberImg,
   'boron-carbide': carbonFiberImg,
@@ -185,21 +209,21 @@ export const materialImages: Record<string, string> = {
   'gold-plating': goldImg,
   'silver-plating': silverImg,
   'neodymium-magnet': steelImg,
-  'epoxy-resin': plasticClearImg,
+  'epoxy-resin': polycarbonateImg,
   'solder': steelImg,
   'silicon-wafer': glassImg,
   'ferrite-core': steelImg,
   
   // Coatings & Paints
-  'waterborne-acrylic': acrylicImg,
-  'waterborne-latex': acrylicImg,
-  'solventborne-alkyd': acrylicImg,
-  'epoxy-coating': plasticClearImg,
-  'waterborne-epoxy': plasticClearImg,
-  'powder-coating': plasticWhiteImg,
-  'polyurethane-coating': plasticClearImg,
-  'zero-voc-interior': acrylicImg,
-  'architectural-primer': plasticWhiteImg,
+  'waterborne-acrylic': pmmaImg,
+  'waterborne-latex': pmmaImg,
+  'solventborne-alkyd': pmmaImg,
+  'epoxy-coating': polycarbonateImg,
+  'waterborne-epoxy': polycarbonateImg,
+  'powder-coating': polypropyleneImg,
+  'polyurethane-coating': polycarbonateImg,
+  'zero-voc-interior': pmmaImg,
+  'architectural-primer': hipsImg,
 };
 
 export const getMaterialImage = (materialId: string): string | undefined => {
