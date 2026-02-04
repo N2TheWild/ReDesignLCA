@@ -74,7 +74,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Send email to the owner
     const emailResponse = await resend.emails.send({
       from: "ReDesign LCA <onboarding@resend.dev>",
-      to: ["your-email@example.com"], // Replace with your actual email
+      to: ["irwindesigned@gmail.com"],
       reply_to: email,
       subject: `[ReDesign LCA Question] ${title}`,
       html: `
