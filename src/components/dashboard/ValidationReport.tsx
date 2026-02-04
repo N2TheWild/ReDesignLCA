@@ -1,4 +1,5 @@
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush, Download, Loader2 } from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -12,6 +13,10 @@ import {
   Pie,
 } from 'recharts';
 import { SignedImage } from './SignedImage';
+import { Button } from '@/components/ui/button';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
+import { toast } from 'sonner';
 
 interface ValidationReportProps {
   legacyTotals: {
@@ -52,6 +57,9 @@ export const ValidationReport = ({
   legacyImageUrl,
   proposedImageUrl,
 }: ValidationReportProps) => {
+  const reportRef = useRef<HTMLDivElement>(null);
+  const [isExporting, setIsExporting] = useState(false);
+
   // Calculate improvement percentages: ((Legacy - Redesign) / Legacy) * 100
   const calculateImprovement = (legacy: number, proposed: number) => {
     if (legacy === 0) return 0;
@@ -68,6 +76,56 @@ export const ValidationReport = ({
   // Calculate overall weighted improvement (average of the three main metrics)
   const overallImprovement = (improvements.gwp + improvements.energy + improvements.water) / 3;
   const isValidated = overallImprovement > 0;
+
+  const handleExportPDF = async () => {
+    if (!reportRef.current) return;
+    
+    setIsExporting(true);
+    try {
+      toast.info('Generating PDF report...');
+      
+      // Capture the report content
+      const canvas = await html2canvas(reportRef.current, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#0a0a0a', // Match dark background
+        logging: false,
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      const imgWidth = 210; // A4 width in mm
+      const pageHeight = 297; // A4 height in mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // Add first page
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      // Add additional pages if content is longer than one page
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      // Generate filename with date
+      const date = new Date().toISOString().split('T')[0];
+      pdf.save(`ReDesignLCA-Validation-Report-${date}.pdf`);
+      
+      toast.success('PDF report downloaded successfully!');
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      toast.error('Failed to generate PDF. Please try again.');
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const formatValue = (value: number, isToxicity = false) => {
     if (isToxicity) {
@@ -91,11 +149,37 @@ export const ValidationReport = ({
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Report Header */}
-      <div className="text-center mb-8">
-        <h1 className="hero-number text-gradient-sage mb-4">RedesignLab</h1>
-        <p className="text-lg text-muted-foreground">Sustainability Validation Report</p>
+      {/* Export Button */}
+      <div className="flex justify-end">
+        <Button
+          onClick={handleExportPDF}
+          disabled={isExporting}
+          className="bg-primary text-primary-foreground hover:bg-primary/90"
+        >
+          {isExporting ? (
+            <>
+              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              Generating PDF...
+            </>
+          ) : (
+            <>
+              <Download className="h-4 w-4 mr-2" />
+              Export PDF Report
+            </>
+          )}
+        </Button>
       </div>
+
+      {/* Report Content - wrapped in ref for PDF export */}
+      <div ref={reportRef} className="space-y-6 bg-background p-6 rounded-xl">
+        {/* Report Header */}
+        <div className="text-center mb-8">
+          <h1 className="hero-number text-gradient-sage mb-4">RedesignLab</h1>
+          <p className="text-lg text-muted-foreground">Sustainability Validation Report</p>
+          <p className="text-sm text-muted-foreground mt-2">
+            Generated on {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </p>
+        </div>
 
       {/* HERO: Validation Delta - The largest, most prominent element */}
       <div className={`bento-box-lg text-center ${isValidated ? 'glow-sage' : 'glow-rose'}`}>
@@ -607,16 +691,17 @@ export const ValidationReport = ({
       )}
 
       {/* Formula Explanation */}
-      <div className="bento-box bg-muted/20">
-        <p className="text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">Calculation Method:</span> Improvement % = ((Legacy − Redesign) / |Legacy|) × 100
-        </p>
-        <p className="text-sm text-muted-foreground mt-2">
-          Positive values indicate environmental improvement; negative values indicate increased impact.
-        </p>
-        <p className="text-sm text-muted-foreground mt-2">
-          <span className="font-semibold text-foreground">Total Impact Formula:</span> I<sub>total</sub> = (I<sub>material</sub> + I<sub>manufacturing</sub> + I<sub>finishing</sub>) × (1 + W<sub>factor</sub>)
-        </p>
+        <div className="bento-box bg-muted/20">
+          <p className="text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">Calculation Method:</span> Improvement % = ((Legacy − Redesign) / |Legacy|) × 100
+          </p>
+          <p className="text-sm text-muted-foreground mt-2">
+            Positive values indicate environmental improvement; negative values indicate increased impact.
+          </p>
+          <p className="text-sm text-muted-foreground mt-2">
+            <span className="font-semibold text-foreground">Total Impact Formula:</span> I<sub>total</sub> = (I<sub>material</sub> + I<sub>manufacturing</sub> + I<sub>finishing</sub>) × (1 + W<sub>factor</sub>)
+          </p>
+        </div>
       </div>
     </div>
   );
