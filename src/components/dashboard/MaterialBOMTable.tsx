@@ -493,10 +493,9 @@ export const MaterialBOMTable = ({
 
       {!isAdding && (
         <Button
-          variant="outline"
           size="lg"
           onClick={() => setIsAdding(true)}
-          className="w-full border-dashed border-primary text-primary hover:bg-primary/10 hover:text-primary font-bold text-base"
+          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-base"
         >
           <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
           Add Material
