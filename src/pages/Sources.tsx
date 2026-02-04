@@ -57,16 +57,19 @@ const Sources = () => {
 
           <div className="bento-box">
             <p className="text-muted-foreground mb-8">
-              To ensure accuracy, every component is analyzed through three distinct layers of impact:
+              To ensure accuracy, every component is analyzed through four distinct layers of impact:
             </p>
 
             {/* Main Formula */}
             <div className="rounded-2xl bg-muted/30 border border-border/50 p-8 my-8">
               <div className="text-center overflow-x-auto text-foreground">
                 <LaTeX 
-                  formula="I_{total} = \left( I_{material} + I_{manufacturing} + I_{finishing} \right) \times \left( 1 + W_{factor} \right)"
+                  formula="I_{total} = \left[ \left( I_{material} + I_{manufacturing} + I_{finishing} \right) \times \left( 1 + W_{factor} \right) \right] + I_{transport}"
                 />
               </div>
+              <p className="text-center text-sm text-muted-foreground mt-4">
+                Transportation is added separately as waste factor does not apply to logistics.
+              </p>
             </div>
 
             <Separator className="my-8 bg-border/50" />
