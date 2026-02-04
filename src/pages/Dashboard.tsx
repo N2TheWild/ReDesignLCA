@@ -60,8 +60,7 @@ const Dashboard = () => {
               </div>
 
               <p className="text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
-                Validate the environmental impact of your product redesigns with LCA-based analysis. 
-                Compare materials, manufacturing, and coatings to quantify carbon savings.
+                The intuitive Life Cycle Assessment Tool for designers and engineers. Measure, analyze, and reduce the environmental impact of your products by creating a product BOM, or compare an existing product.
               </p>
               
               <CreateProjectDialog onProjectCreated={(id) => setSelectedProjectId(id)} />
