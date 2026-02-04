@@ -490,11 +490,11 @@ export const ValidationReport = ({
           <h3 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
             Material vs. Manufacturing vs. Finishing Breakdown
           </h3>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-0 lg:grid-cols-2">
             {/* Legacy Breakdown */}
-            <div className="text-center">
-              <p className="text-sm font-medium text-muted-foreground mb-4">Legacy Product</p>
-              <div className="h-48">
+            <div className="flex flex-col items-center justify-center">
+              <p className="text-sm font-medium text-muted-foreground mb-2">Legacy Product</p>
+              <div className="w-full aspect-square max-w-[280px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -507,9 +507,62 @@ export const ValidationReport = ({
                       nameKey="name"
                       cx="50%"
                       cy="50%"
-                      outerRadius={70}
-                      label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                      labelLine={false}
+                      innerRadius="0%"
+                      outerRadius="85%"
+                      label={({ cx, cy, midAngle, innerRadius, outerRadius, percent, name }) => {
+                        const RADIAN = Math.PI / 180;
+                        const radius = (innerRadius + outerRadius) / 2;
+                        const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                        const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                        const percentValue = (percent * 100).toFixed(0);
+                        
+                        // If slice is too small (< 15%), use leader line
+                        if (percent < 0.15) {
+                          const outerX = cx + (outerRadius + 20) * Math.cos(-midAngle * RADIAN);
+                          const outerY = cy + (outerRadius + 20) * Math.sin(-midAngle * RADIAN);
+                          return (
+                            <text
+                              x={outerX}
+                              y={outerY}
+                              fill="hsl(var(--foreground))"
+                              textAnchor={outerX > cx ? 'start' : 'end'}
+                              dominantBaseline="central"
+                              className="text-xs font-medium"
+                            >
+                              {name} {percentValue}%
+                            </text>
+                          );
+                        }
+                        
+                        return (
+                          <text
+                            x={x}
+                            y={y}
+                            fill="hsl(var(--background))"
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            className="text-xs font-bold"
+                          >
+                            {name} {percentValue}%
+                          </text>
+                        );
+                      }}
+                      labelLine={({ cx, cy, midAngle, outerRadius, percent }) => {
+                        if (percent >= 0.15) return null;
+                        const RADIAN = Math.PI / 180;
+                        const startX = cx + outerRadius * Math.cos(-midAngle * RADIAN);
+                        const startY = cy + outerRadius * Math.sin(-midAngle * RADIAN);
+                        const endX = cx + (outerRadius + 15) * Math.cos(-midAngle * RADIAN);
+                        const endY = cy + (outerRadius + 15) * Math.sin(-midAngle * RADIAN);
+                        return (
+                          <path
+                            d={`M${startX},${startY}L${endX},${endY}`}
+                            stroke="hsl(var(--muted-foreground))"
+                            strokeWidth={1}
+                            fill="none"
+                          />
+                        );
+                      }}
                     />
                     <Tooltip 
                       formatter={(value: number) => [`${formatValue(value)} MJ`, '']}
@@ -522,28 +575,12 @@ export const ValidationReport = ({
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex flex-wrap justify-center gap-3 mt-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Package className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">Material: {formatValue(legacyTotals.materialEnergy)} MJ</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Wrench className="h-4 w-4 text-primary" />
-                  <span className="text-muted-foreground">Mfg: {formatValue(legacyTotals.processEnergy)} MJ</span>
-                </div>
-                {legacyTotals.finishingEnergy > 0 && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Paintbrush className="h-4 w-4 text-impact-water" />
-                    <span className="text-muted-foreground">Finish: {formatValue(legacyTotals.finishingEnergy)} MJ</span>
-                  </div>
-                )}
-              </div>
             </div>
 
             {/* Proposed Breakdown */}
-            <div className="text-center">
-              <p className="text-sm font-medium text-muted-foreground mb-4">Proposed Redesign</p>
-              <div className="h-48">
+            <div className="flex flex-col items-center justify-center">
+              <p className="text-sm font-medium text-muted-foreground mb-2">Proposed Redesign</p>
+              <div className="w-full aspect-square max-w-[280px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -556,9 +593,62 @@ export const ValidationReport = ({
                       nameKey="name"
                       cx="50%"
                       cy="50%"
-                      outerRadius={70}
-                      label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                      labelLine={false}
+                      innerRadius="0%"
+                      outerRadius="85%"
+                      label={({ cx, cy, midAngle, innerRadius, outerRadius, percent, name }) => {
+                        const RADIAN = Math.PI / 180;
+                        const radius = (innerRadius + outerRadius) / 2;
+                        const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                        const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                        const percentValue = (percent * 100).toFixed(0);
+                        
+                        // If slice is too small (< 15%), use leader line
+                        if (percent < 0.15) {
+                          const outerX = cx + (outerRadius + 20) * Math.cos(-midAngle * RADIAN);
+                          const outerY = cy + (outerRadius + 20) * Math.sin(-midAngle * RADIAN);
+                          return (
+                            <text
+                              x={outerX}
+                              y={outerY}
+                              fill="hsl(var(--foreground))"
+                              textAnchor={outerX > cx ? 'start' : 'end'}
+                              dominantBaseline="central"
+                              className="text-xs font-medium"
+                            >
+                              {name} {percentValue}%
+                            </text>
+                          );
+                        }
+                        
+                        return (
+                          <text
+                            x={x}
+                            y={y}
+                            fill="hsl(var(--background))"
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            className="text-xs font-bold"
+                          >
+                            {name} {percentValue}%
+                          </text>
+                        );
+                      }}
+                      labelLine={({ cx, cy, midAngle, outerRadius, percent }) => {
+                        if (percent >= 0.15) return null;
+                        const RADIAN = Math.PI / 180;
+                        const startX = cx + outerRadius * Math.cos(-midAngle * RADIAN);
+                        const startY = cy + outerRadius * Math.sin(-midAngle * RADIAN);
+                        const endX = cx + (outerRadius + 15) * Math.cos(-midAngle * RADIAN);
+                        const endY = cy + (outerRadius + 15) * Math.sin(-midAngle * RADIAN);
+                        return (
+                          <path
+                            d={`M${startX},${startY}L${endX},${endY}`}
+                            stroke="hsl(var(--muted-foreground))"
+                            strokeWidth={1}
+                            fill="none"
+                          />
+                        );
+                      }}
                     />
                     <Tooltip 
                       formatter={(value: number) => [`${formatValue(value)} MJ`, '']}
@@ -570,22 +660,6 @@ export const ValidationReport = ({
                     />
                   </PieChart>
                 </ResponsiveContainer>
-              </div>
-              <div className="flex flex-wrap justify-center gap-3 mt-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Package className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">Material: {formatValue(proposedTotals.materialEnergy)} MJ</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Wrench className="h-4 w-4 text-primary" />
-                  <span className="text-muted-foreground">Mfg: {formatValue(proposedTotals.processEnergy)} MJ</span>
-                </div>
-                {proposedTotals.finishingEnergy > 0 && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Paintbrush className="h-4 w-4 text-impact-water" />
-                    <span className="text-muted-foreground">Finish: {formatValue(proposedTotals.finishingEnergy)} MJ</span>
-                  </div>
-                )}
               </div>
             </div>
           </div>
