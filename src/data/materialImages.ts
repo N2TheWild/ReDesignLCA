@@ -92,6 +92,22 @@ export const materialImages: Record<string, string> = {
   'li-ion-battery': batteryImg,
   'gold-plating': goldImg,
   'silver-plating': goldImg,
+  'neodymium-magnet': steelImg,
+  'epoxy-resin': plasticClearImg,
+  'solder': steelImg,
+  'silicon-wafer': glassImg,
+  'ferrite-core': steelImg,
+  
+  // Coatings & Paints
+  'waterborne-acrylic': acrylicImg,
+  'waterborne-latex': acrylicImg,
+  'solventborne-alkyd': acrylicImg,
+  'epoxy-coating': plasticClearImg,
+  'waterborne-epoxy': plasticClearImg,
+  'powder-coating': plasticWhiteImg,
+  'polyurethane-coating': plasticClearImg,
+  'zero-voc-interior': acrylicImg,
+  'architectural-primer': plasticWhiteImg,
 };
 
 export const getMaterialImage = (materialId: string): string | undefined => {
