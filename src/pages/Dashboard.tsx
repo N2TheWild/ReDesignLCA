@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Recycle, BookOpen, Plus, ArrowUpRight, Leaf, Layers, Cloud, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProjects } from '@/hooks/useProjects';
+import { useProjectsMetrics } from '@/hooks/useProjectsMetrics';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';
 import { ProjectDetail } from '@/components/dashboard/ProjectDetail';
@@ -10,6 +11,17 @@ import { ProjectDetail } from '@/components/dashboard/ProjectDetail';
 const Dashboard = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const { data: projects = [], isLoading } = useProjects();
+  const { data: metrics } = useProjectsMetrics();
+
+  const formatMetricValue = (value: number, type: 'percent' | 'number') => {
+    if (type === 'percent') {
+      return `${value.toFixed(1)}%`;
+    }
+    if (value >= 1000) {
+      return `${(value / 1000).toFixed(1)}K`;
+    }
+    return value.toFixed(1);
+  };
 
   if (selectedProjectId) {
     return (
@@ -68,10 +80,12 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Stats Grid - Icons only until projects exist */}
+        {/* Stats Grid - Show real metrics when data exists */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           <div className="text-center">
-            {projects.length > 0 ? (
+            {metrics?.hasProposedData ? (
+              <span className="hero-metric text-primary">{formatMetricValue(metrics.carbonReduction, 'percent')}</span>
+            ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
               <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
@@ -81,7 +95,9 @@ const Dashboard = () => {
             <p className="text-sm text-muted-foreground mt-2">Carbon Reduction</p>
           </div>
           <div className="text-center">
-            {projects.length > 0 ? (
+            {metrics && metrics.materialsAnalyzed > 0 ? (
+              <span className="hero-metric text-foreground">{metrics.materialsAnalyzed}</span>
+            ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
               <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
@@ -91,7 +107,9 @@ const Dashboard = () => {
             <p className="text-sm text-muted-foreground mt-2">Materials Analyzed</p>
           </div>
           <div className="text-center">
-            {projects.length > 0 ? (
+            {metrics?.hasProposedData && metrics.co2Saved > 0 ? (
+              <span className="hero-metric text-primary">{formatMetricValue(metrics.co2Saved, 'number')}</span>
+            ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
               <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
@@ -101,14 +119,16 @@ const Dashboard = () => {
             <p className="text-sm text-muted-foreground mt-2">kg CO₂ Saved</p>
           </div>
           <div className="text-center">
-            {projects.length > 0 ? (
+            {metrics?.hasProposedData && metrics.energySaved > 0 ? (
+              <span className="hero-metric text-primary">{formatMetricValue(metrics.energySaved, 'number')}</span>
+            ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
               <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
                 <Zap className="h-6 w-6 text-muted-foreground" />
               </div>
             )}
-            <p className="text-sm text-muted-foreground mt-2">Energy Savings</p>
+            <p className="text-sm text-muted-foreground mt-2">MJ Energy Saved</p>
           </div>
         </div>
         
