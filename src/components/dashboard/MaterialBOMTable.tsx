@@ -492,24 +492,14 @@ export const MaterialBOMTable = ({
       </div>
 
       {!isAdding && (
-        <div className="flex gap-3">
-          <Button
-            size="lg"
-            onClick={() => setIsAdding(true)}
-            className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-base"
-          >
-            <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
-            Add Material
-          </Button>
-          <Button
-            size="lg"
-            onClick={() => setIsAdding(true)}
-            className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-base"
-          >
-            <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
-            Add Manufacturing
-          </Button>
-        </div>
+        <Button
+          size="lg"
+          onClick={() => setIsAdding(true)}
+          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-base"
+        >
+          <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
+          Add Material
+        </Button>
       )}
 
       {materials.length === 0 && !isAdding && (
