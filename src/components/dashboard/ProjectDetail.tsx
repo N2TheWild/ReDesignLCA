@@ -166,10 +166,9 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button 
-                      variant="outline" 
                       size="sm"
                       disabled={cloneMaterials.isPending}
-                      className="rounded-xl"
+                      className="bg-primary text-primary-foreground hover:bg-primary/90"
                     >
                       <Copy className="h-4 w-4 mr-2" />
                       Clone to Redesign
