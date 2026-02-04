@@ -89,14 +89,16 @@ const Dashboard = () => {
           </div>
         </div>
         
-        {/* Projects Section */}
-        <div className="mb-8">
-          <span className="code-label block mb-2">Your Projects</span>
-          <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold tracking-tight">Recent Projects</h3>
-            <span className="text-sm text-muted-foreground">{projects.length} project{projects.length !== 1 ? 's' : ''}</span>
+        {/* Projects Section - Only show header when projects exist */}
+        {projects.length > 0 && (
+          <div className="mb-8">
+            <span className="code-label block mb-2">Your Projects</span>
+            <div className="flex items-center justify-between">
+              <h3 className="text-2xl font-bold tracking-tight">Recent Projects</h3>
+              <span className="text-sm text-muted-foreground">{projects.length} project{projects.length !== 1 ? 's' : ''}</span>
+            </div>
           </div>
-        </div>
+        )}
 
         {isLoading ? (
           <div className="rounded-xl border border-border p-12 text-center bg-card">
