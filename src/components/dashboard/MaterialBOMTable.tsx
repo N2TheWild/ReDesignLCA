@@ -18,6 +18,7 @@ import {
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { ProcessSelector } from '@/components/calculator/ProcessSelector';
 import { FinishingSelector } from '@/components/calculator/FinishingSelector';
+import { TransportationCalculator } from '@/components/calculator/TransportationCalculator';
 import { getMaterialById } from '@/data/materials';
 import {
   calculateTotalProcessImpact,
@@ -501,6 +502,9 @@ export const MaterialBOMTable = ({
           Add Material
         </Button>
       )}
+
+      {/* Transportation Calculator */}
+      <TransportationCalculator />
 
       {materials.length === 0 && !isAdding && (
         <div className="text-center py-8 text-muted-foreground">
