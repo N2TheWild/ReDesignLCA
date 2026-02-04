@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Recycle, BookOpen, Plus, ArrowUpRight } from 'lucide-react';
+import { Recycle, BookOpen, Plus, ArrowUpRight, Leaf, Layers, Cloud, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProjects } from '@/hooks/useProjects';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
@@ -69,22 +69,46 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Stats Grid */}
+        {/* Stats Grid - Icons only until projects exist */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           <div className="text-center">
-            <span className="hero-metric text-foreground">45%</span>
+            {projects.length > 0 ? (
+              <span className="hero-metric text-foreground">—</span>
+            ) : (
+              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
+                <Leaf className="h-6 w-6 text-muted-foreground" />
+              </div>
+            )}
             <p className="text-sm text-muted-foreground mt-2">Carbon Reduction</p>
           </div>
           <div className="text-center">
-            <span className="hero-metric text-foreground">200+</span>
+            {projects.length > 0 ? (
+              <span className="hero-metric text-foreground">—</span>
+            ) : (
+              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
+                <Layers className="h-6 w-6 text-muted-foreground" />
+              </div>
+            )}
             <p className="text-sm text-muted-foreground mt-2">Materials Analyzed</p>
           </div>
           <div className="text-center">
-            <span className="hero-metric text-foreground">500M</span>
+            {projects.length > 0 ? (
+              <span className="hero-metric text-foreground">—</span>
+            ) : (
+              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
+                <Cloud className="h-6 w-6 text-muted-foreground" />
+              </div>
+            )}
             <p className="text-sm text-muted-foreground mt-2">kg CO₂ Saved</p>
           </div>
           <div className="text-center">
-            <span className="hero-metric text-foreground">25%</span>
+            {projects.length > 0 ? (
+              <span className="hero-metric text-foreground">—</span>
+            ) : (
+              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
+                <Zap className="h-6 w-6 text-muted-foreground" />
+              </div>
+            )}
             <p className="text-sm text-muted-foreground mt-2">Energy Savings</p>
           </div>
         </div>
