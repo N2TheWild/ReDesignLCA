@@ -24,6 +24,9 @@ const navItems = [
   { title: 'Calculator', url: '/calculator', icon: Calculator },
   { title: 'Sources', url: '/sources', icon: BookOpen },
   { title: 'Pricing', url: '/pricing', icon: CreditCard },
+];
+
+const bottomNavItems = [
   { title: 'Questions?', url: '/questions', icon: HelpCircle },
   { title: 'Account', url: '/profile', icon: UserCircle },
 ];
@@ -52,11 +55,32 @@ export function AppSidebar() {
       <SidebarSeparator />
 
       {/* Navigation */}
-      <SidebarContent>
-        <SidebarGroup>
+      <SidebarContent className="flex flex-col">
+        <SidebarGroup className="flex-1">
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => {
+                const isActive = location.pathname === item.url;
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild isActive={isActive}>
+                      <Link to={item.url} className="flex items-center gap-3">
+                        <item.icon className="h-4 w-4" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* Bottom Nav Items - Questions & Account */}
+        <SidebarGroup className="mt-auto">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {bottomNavItems.map((item) => {
                 const isActive = location.pathname === item.url;
                 return (
                   <SidebarMenuItem key={item.title}>
