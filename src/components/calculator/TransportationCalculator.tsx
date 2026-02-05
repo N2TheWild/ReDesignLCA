@@ -73,7 +73,7 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
   const [distanceUnit, setDistanceUnit] = useState<'km' | 'miles'>(value?.distanceUnit ?? 'km');
   const [loadFactor, setLoadFactor] = useState(value?.loadFactor ?? 100);
 
-  // Sync with external value
+  // Sync with external value when it changes
   useEffect(() => {
     if (value) {
       setModeId(value.modeId);
@@ -86,11 +86,10 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
     }
   }, [value]);
 
-  // Handle collapsible open/close - save initial values when opened for first time
-  const handleOpenChange = (open: boolean) => {
-    setIsOpen(open);
-    // If opening and no value exists yet, save the default values
-    if (open && !value && onChange) {
+  // Auto-save default values on mount if no value exists
+  // This ensures transportation data is always persisted for the ValidationReport
+  useEffect(() => {
+    if (!value && onChange) {
       onChange({
         modeId,
         weight,
@@ -100,6 +99,13 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
         loadFactor,
       });
     }
+    // Only run once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Handle collapsible open/close - save initial values when opened for first time
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open);
   };
 
   // Notify parent of changes
