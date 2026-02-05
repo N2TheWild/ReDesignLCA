@@ -67,7 +67,12 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const getTransportationData = (config: TransportationConfig | null | undefined) => {
     if (!config) return null;
     const result = calculateTransportationImpact(config);
-    return { modeId: config.modeId, result };
+    return { 
+      modeId: config.modeId, 
+      result,
+      distance: config.distance,
+      distanceUnit: config.distanceUnit,
+    };
   };
 
   const calculateTotals = (materials: ProjectMaterial[]) => {
