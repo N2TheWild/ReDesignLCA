@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush, Download, Loader2, Ship, TrainFront, Truck, Plane } from 'lucide-react';
+import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush, Download, Loader2, Ship, TrainFront, Truck, Plane, Clock } from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -57,6 +57,8 @@ interface ValidationReportProps {
   proposedImageUrl?: string | null;
   legacyTransportation?: TransportationData | null;
   proposedTransportation?: TransportationData | null;
+  legacyLifeExpectancy?: number | null;
+  proposedLifeExpectancy?: number | null;
 }
 
 const getTransportIcon = (iconName: string, className?: string) => {
@@ -76,6 +78,8 @@ export const ValidationReport = ({
   proposedImageUrl,
   legacyTransportation,
   proposedTransportation,
+  legacyLifeExpectancy,
+  proposedLifeExpectancy,
 }: ValidationReportProps) => {
   const reportRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -491,6 +495,151 @@ export const ValidationReport = ({
           </div>
         </div>
       </div>
+
+      {/* Life Expectancy & Annual Impact Section */}
+      {(legacyLifeExpectancy || proposedLifeExpectancy) && (
+        <div className="bento-box">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="rounded-xl p-2.5 bg-primary/20">
+              <Clock className="h-5 w-5 text-primary" />
+            </div>
+            <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">
+              Life Expectancy & Annual Impact
+            </h3>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2 mb-6">
+            {/* Legacy Life Expectancy */}
+            <div className="rounded-2xl bg-muted/30 p-5 border border-muted-foreground/20">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-3 h-3 rounded-full bg-muted-foreground" />
+                <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                  Legacy Product
+                </span>
+              </div>
+              <div className="text-4xl font-bold text-foreground mb-1">
+                {legacyLifeExpectancy || '—'} 
+                <span className="text-lg font-normal text-muted-foreground ml-2">
+                  {legacyLifeExpectancy === 1 ? 'year' : 'years'}
+                </span>
+              </div>
+              {legacyLifeExpectancy && legacyLifeExpectancy > 0 && (
+                <div className="mt-4 pt-4 border-t border-border/50">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Annual Impact</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <p className="text-lg font-bold text-foreground">
+                        {formatValue(legacyTotals.gwp / legacyLifeExpectancy)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">kg CO₂e/year</p>
+                    </div>
+                    <div>
+                      <p className="text-lg font-bold text-foreground">
+                        {formatValue(legacyTotals.energy / legacyLifeExpectancy)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">MJ/year</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Proposed Life Expectancy */}
+            <div className="rounded-2xl bg-primary/10 p-5 border border-primary/30">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-3 h-3 rounded-full bg-primary" />
+                <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                  Proposed Redesign
+                </span>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-4xl font-bold text-foreground">
+                  {proposedLifeExpectancy || '—'}
+                </span>
+                <span className="text-lg font-normal text-muted-foreground">
+                  {proposedLifeExpectancy === 1 ? 'year' : 'years'}
+                </span>
+                {legacyLifeExpectancy && proposedLifeExpectancy && proposedLifeExpectancy > legacyLifeExpectancy && (
+                  <span className="ml-2 px-2 py-1 rounded-full text-xs font-bold bg-primary text-primary-foreground">
+                    +{((proposedLifeExpectancy - legacyLifeExpectancy) / legacyLifeExpectancy * 100).toFixed(0)}% longer
+                  </span>
+                )}
+              </div>
+              {proposedLifeExpectancy && proposedLifeExpectancy > 0 && (
+                <div className="mt-4 pt-4 border-t border-primary/20">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Annual Impact</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="relative">
+                      {legacyLifeExpectancy && legacyLifeExpectancy > 0 && (() => {
+                        const legacyAnnualGwp = legacyTotals.gwp / legacyLifeExpectancy;
+                        const proposedAnnualGwp = proposedTotals.gwp / proposedLifeExpectancy;
+                        const improvement = ((legacyAnnualGwp - proposedAnnualGwp) / legacyAnnualGwp) * 100;
+                        if (improvement !== 0) {
+                          return (
+                            <div className={`absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                              improvement > 0 ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+                            }`}>
+                              {improvement > 0 ? '↓' : '↑'}{Math.abs(improvement).toFixed(0)}%
+                            </div>
+                          );
+                        }
+                        return null;
+                      })()}
+                      <p className="text-lg font-bold text-primary">
+                        {formatValue(proposedTotals.gwp / proposedLifeExpectancy)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">kg CO₂e/year</p>
+                    </div>
+                    <div className="relative">
+                      {legacyLifeExpectancy && legacyLifeExpectancy > 0 && (() => {
+                        const legacyAnnualEnergy = legacyTotals.energy / legacyLifeExpectancy;
+                        const proposedAnnualEnergy = proposedTotals.energy / proposedLifeExpectancy;
+                        const improvement = ((legacyAnnualEnergy - proposedAnnualEnergy) / legacyAnnualEnergy) * 100;
+                        if (improvement !== 0) {
+                          return (
+                            <div className={`absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                              improvement > 0 ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+                            }`}>
+                              {improvement > 0 ? '↓' : '↑'}{Math.abs(improvement).toFixed(0)}%
+                            </div>
+                          );
+                        }
+                        return null;
+                      })()}
+                      <p className="text-lg font-bold text-primary">
+                        {formatValue(proposedTotals.energy / proposedLifeExpectancy)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">MJ/year</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Longevity Insight */}
+          {legacyLifeExpectancy && proposedLifeExpectancy && legacyLifeExpectancy > 0 && proposedLifeExpectancy > 0 && (
+            <div className="rounded-xl bg-muted/20 p-4 border border-border/50">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">Longevity Insight:</span>{' '}
+                {(() => {
+                  const legacyAnnualGwp = legacyTotals.gwp / legacyLifeExpectancy;
+                  const proposedAnnualGwp = proposedTotals.gwp / proposedLifeExpectancy;
+                  const annualImprovement = ((legacyAnnualGwp - proposedAnnualGwp) / legacyAnnualGwp) * 100;
+                  
+                  if (annualImprovement > 0) {
+                    return `The proposed design reduces annual carbon impact by ${annualImprovement.toFixed(1)}%, demonstrating the value of designing for longevity and reducing planned obsolescence.`;
+                  } else if (annualImprovement < 0) {
+                    return `Despite design changes, the annual carbon impact increased by ${Math.abs(annualImprovement).toFixed(1)}%. Consider extending the product lifespan or reducing material impact to improve sustainability.`;
+                  } else {
+                    return 'The annual carbon impact remains unchanged between designs.';
+                  }
+                })()}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Stacked Bar Chart - Clean Bento Style */}
       <div className="bento-box">

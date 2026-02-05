@@ -103,8 +103,10 @@ export type Database = {
           description: string | null
           id: string
           legacy_image_url: string | null
+          legacy_life_expectancy: number | null
           name: string
           proposed_image_url: string | null
+          proposed_life_expectancy: number | null
           updated_at: string
           user_id: string | null
         }
@@ -113,8 +115,10 @@ export type Database = {
           description?: string | null
           id?: string
           legacy_image_url?: string | null
+          legacy_life_expectancy?: number | null
           name: string
           proposed_image_url?: string | null
+          proposed_life_expectancy?: number | null
           updated_at?: string
           user_id?: string | null
         }
@@ -123,8 +127,10 @@ export type Database = {
           description?: string | null
           id?: string
           legacy_image_url?: string | null
+          legacy_life_expectancy?: number | null
           name?: string
           proposed_image_url?: string | null
+          proposed_life_expectancy?: number | null
           updated_at?: string
           user_id?: string | null
         }
