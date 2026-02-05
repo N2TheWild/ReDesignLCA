@@ -6,10 +6,12 @@ import { WeightInput } from '@/components/calculator/WeightInput';
 import { IndicatorCard } from '@/components/calculator/IndicatorCard';
 import { ComparisonPanel } from '@/components/calculator/ComparisonPanel';
 import { ImpactChart } from '@/components/calculator/ImpactChart';
+ import { useUnitStore, weightConversions } from '@/stores/unitStore';
 
 const Index = () => {
   const [selectedMaterialId, setSelectedMaterialId] = useState<string>('');
   const [weight, setWeight] = useState<number>(1);
+   const { weightUnit } = useUnitStore();
 
   const selectedMaterial = getMaterialById(selectedMaterialId);
 
@@ -24,6 +26,9 @@ const Index = () => {
   };
 
   const impact = calculateImpact(selectedMaterial);
+   
+   // Get dynamic unit label for display
+   const unitLabel = weightConversions[weightUnit].shortLabel;
 
   return (
     <div className="min-h-screen bg-background">
@@ -80,7 +85,7 @@ const Index = () => {
               <IndicatorCard
                 title="Global Warming Potential"
                 value={impact.gwp}
-                unit="kg CO₂e"
+               unit={`kg CO₂e/${unitLabel}`}
                 icon={Leaf}
                 variant="gwp"
                 isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
@@ -89,7 +94,7 @@ const Index = () => {
               <IndicatorCard
                 title="Energy Consumption"
                 value={impact.energy}
-                unit="MJ"
+               unit={`MJ/${unitLabel}`}
                 icon={Zap}
                 variant="energy"
                 size="large"
@@ -97,14 +102,14 @@ const Index = () => {
               <IndicatorCard
                 title="Water Usage"
                 value={impact.water}
-                unit="L"
+               unit={`L/${unitLabel}`}
                 icon={Droplet}
                 variant="water"
               />
               <IndicatorCard
                 title="Human Toxicity"
                 value={impact.toxicity}
-                unit="CTUh"
+               unit={`CTUh/${unitLabel}`}
                 icon={Skull}
                 variant="toxicity"
               />
