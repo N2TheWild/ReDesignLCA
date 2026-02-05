@@ -780,7 +780,7 @@ export const ValidationReport = ({
             {/* Legacy Breakdown */}
             <div className="flex flex-col items-center justify-center">
               <p className="text-sm font-medium text-muted-foreground mb-2">Legacy Product</p>
-              <div className="w-full aspect-square max-w-[280px]">
+              <div className="w-full aspect-square max-w-[336px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -866,7 +866,7 @@ export const ValidationReport = ({
             {/* Proposed Breakdown */}
             <div className="flex flex-col items-center justify-center">
               <p className="text-sm font-medium text-muted-foreground mb-2">Proposed Redesign</p>
-              <div className="w-full aspect-square max-w-[280px]">
+              <div className="w-full aspect-square max-w-[336px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
