@@ -86,6 +86,22 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
     }
   }, [value]);
 
+  // Handle collapsible open/close - save initial values when opened for first time
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open);
+    // If opening and no value exists yet, save the default values
+    if (open && !value && onChange) {
+      onChange({
+        modeId,
+        weight,
+        weightUnit,
+        distance,
+        distanceUnit,
+        loadFactor,
+      });
+    }
+  };
+
   // Notify parent of changes
   const handleChange = (updates: Partial<typeof value>) => {
     const newConfig = {
@@ -168,7 +184,7 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
   };
 
   return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+    <Collapsible open={isOpen} onOpenChange={handleOpenChange}>
       <CollapsibleTrigger asChild>
         <Button
           variant="lime"
