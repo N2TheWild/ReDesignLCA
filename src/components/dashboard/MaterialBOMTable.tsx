@@ -27,6 +27,7 @@ import { FinishingSelector } from '@/components/calculator/FinishingSelector';
 import { TransportationCalculator } from '@/components/calculator/TransportationCalculator';
 import { LifeExpectancyInput } from './LifeExpectancyInput';
 import { getMaterialById } from '@/data/materials';
+import type { TransportationConfig } from '@/hooks/useProjects';
 import {
   calculateTotalProcessImpact,
   getEffectiveWeight,
@@ -57,6 +58,8 @@ interface MaterialBOMTableProps {
   isLoading: boolean;
   lifeExpectancy?: number | null;
   onLifeExpectancyChange?: (years: number | null) => void;
+  transportation?: TransportationConfig | null;
+  onTransportationChange?: (config: TransportationConfig) => void;
 }
 
 /**
@@ -120,6 +123,8 @@ export const MaterialBOMTable = ({
   isLoading,
   lifeExpectancy,
   onLifeExpectancyChange,
+  transportation,
+  onTransportationChange,
 }: MaterialBOMTableProps) => {
   const [isAdding, setIsAdding] = useState(false);
   const [newMaterialId, setNewMaterialId] = useState('');
@@ -571,7 +576,10 @@ export const MaterialBOMTable = ({
       )}
 
       {/* Transportation Calculator */}
-      <TransportationCalculator />
+      <TransportationCalculator 
+        value={transportation}
+        onChange={onTransportationChange}
+      />
 
       {/* Life Expectancy Input */}
       {onLifeExpectancyChange && (

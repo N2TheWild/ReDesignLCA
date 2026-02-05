@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useEffect } from 'react';
 import { Ship, TrainFront, Truck, Plane, Leaf, Zap, ChevronDown, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -45,16 +46,88 @@ const getCategoryColor = (category: TransportMode['category']) => {
 
 interface TransportationCalculatorProps {
   compact?: boolean;
+  value?: {
+    modeId: string;
+    weight: number;
+    weightUnit: 'kg' | 'tonnes';
+    distance: number;
+    distanceUnit: 'km' | 'miles';
+    loadFactor: number;
+  } | null;
+  onChange?: (config: {
+    modeId: string;
+    weight: number;
+    weightUnit: 'kg' | 'tonnes';
+    distance: number;
+    distanceUnit: 'km' | 'miles';
+    loadFactor: number;
+  }) => void;
 }
 
-export const TransportationCalculator = ({ compact = false }: TransportationCalculatorProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [modeId, setModeId] = useState('heavy-truck');
-  const [weight, setWeight] = useState(1);
-  const [weightUnit, setWeightUnit] = useState<'kg' | 'tonnes'>('tonnes');
-  const [distance, setDistance] = useState(500);
-  const [distanceUnit, setDistanceUnit] = useState<'km' | 'miles'>('km');
-  const [loadFactor, setLoadFactor] = useState(100);
+export const TransportationCalculator = ({ compact = false, value, onChange }: TransportationCalculatorProps) => {
+  const [isOpen, setIsOpen] = useState(value !== null && value !== undefined);
+  const [modeId, setModeId] = useState(value?.modeId ?? 'heavy-truck');
+  const [weight, setWeight] = useState(value?.weight ?? 1);
+  const [weightUnit, setWeightUnit] = useState<'kg' | 'tonnes'>(value?.weightUnit ?? 'tonnes');
+  const [distance, setDistance] = useState(value?.distance ?? 500);
+  const [distanceUnit, setDistanceUnit] = useState<'km' | 'miles'>(value?.distanceUnit ?? 'km');
+  const [loadFactor, setLoadFactor] = useState(value?.loadFactor ?? 100);
+
+  // Sync with external value
+  useEffect(() => {
+    if (value) {
+      setModeId(value.modeId);
+      setWeight(value.weight);
+      setWeightUnit(value.weightUnit);
+      setDistance(value.distance);
+      setDistanceUnit(value.distanceUnit);
+      setLoadFactor(value.loadFactor);
+      setIsOpen(true);
+    }
+  }, [value]);
+
+  // Notify parent of changes
+  const handleChange = (updates: Partial<typeof value>) => {
+    const newConfig = {
+      modeId: updates.modeId ?? modeId,
+      weight: updates.weight ?? weight,
+      weightUnit: updates.weightUnit ?? weightUnit,
+      distance: updates.distance ?? distance,
+      distanceUnit: updates.distanceUnit ?? distanceUnit,
+      loadFactor: updates.loadFactor ?? loadFactor,
+    };
+    onChange?.(newConfig);
+  };
+
+  const handleModeChange = (newModeId: string) => {
+    setModeId(newModeId);
+    handleChange({ modeId: newModeId });
+  };
+
+  const handleWeightChange = (newWeight: number) => {
+    setWeight(newWeight);
+    handleChange({ weight: newWeight });
+  };
+
+  const handleWeightUnitChange = (newUnit: 'kg' | 'tonnes') => {
+    setWeightUnit(newUnit);
+    handleChange({ weightUnit: newUnit });
+  };
+
+  const handleDistanceChange = (newDistance: number) => {
+    setDistance(newDistance);
+    handleChange({ distance: newDistance });
+  };
+
+  const handleDistanceUnitChange = (newUnit: 'km' | 'miles') => {
+    setDistanceUnit(newUnit);
+    handleChange({ distanceUnit: newUnit });
+  };
+
+  const handleLoadFactorChange = (newLoadFactor: number) => {
+    setLoadFactor(newLoadFactor);
+    handleChange({ loadFactor: newLoadFactor });
+  };
 
   const selectedMode = transportModes.find((m) => m.id === modeId);
 
@@ -117,7 +190,7 @@ export const TransportationCalculator = ({ compact = false }: TransportationCalc
               <Label className="text-xs uppercase tracking-wide text-muted-foreground">
                 Transport Mode
               </Label>
-              <Select value={modeId} onValueChange={setModeId}>
+              <Select value={modeId} onValueChange={handleModeChange}>
                 <SelectTrigger className="bg-background">
                   <SelectValue>
                     {selectedMode && (
@@ -153,12 +226,12 @@ export const TransportationCalculator = ({ compact = false }: TransportationCalc
                 <Input
                   type="number"
                   value={weight}
-                  onChange={(e) => setWeight(Math.max(0, Number(e.target.value)))}
+                  onChange={(e) => handleWeightChange(Math.max(0, Number(e.target.value)))}
                   className="flex-1 bg-background"
                   min={0}
                   step={0.1}
                 />
-                <Select value={weightUnit} onValueChange={(v) => setWeightUnit(v as 'kg' | 'tonnes')}>
+                <Select value={weightUnit} onValueChange={(v) => handleWeightUnitChange(v as 'kg' | 'tonnes')}>
                   <SelectTrigger className="w-24 bg-background">
                     <SelectValue />
                   </SelectTrigger>
@@ -179,12 +252,12 @@ export const TransportationCalculator = ({ compact = false }: TransportationCalc
                 <Input
                   type="number"
                   value={distance}
-                  onChange={(e) => setDistance(Math.max(0, Number(e.target.value)))}
+                  onChange={(e) => handleDistanceChange(Math.max(0, Number(e.target.value)))}
                   className="flex-1 bg-background"
                   min={0}
                   step={10}
                 />
-                <Select value={distanceUnit} onValueChange={(v) => setDistanceUnit(v as 'km' | 'miles')}>
+                <Select value={distanceUnit} onValueChange={(v) => handleDistanceUnitChange(v as 'km' | 'miles')}>
                   <SelectTrigger className="w-24 bg-background">
                     <SelectValue />
                   </SelectTrigger>
@@ -203,7 +276,7 @@ export const TransportationCalculator = ({ compact = false }: TransportationCalc
               </Label>
               <Slider
                 value={[loadFactor]}
-                onValueChange={(v) => setLoadFactor(v[0])}
+                onValueChange={(v) => handleLoadFactorChange(v[0])}
                 min={50}
                 max={100}
                 step={5}
