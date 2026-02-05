@@ -104,9 +104,11 @@ export type Database = {
           id: string
           legacy_image_url: string | null
           legacy_life_expectancy: number | null
+          legacy_transportation: Json | null
           name: string
           proposed_image_url: string | null
           proposed_life_expectancy: number | null
+          proposed_transportation: Json | null
           updated_at: string
           user_id: string | null
         }
@@ -116,9 +118,11 @@ export type Database = {
           id?: string
           legacy_image_url?: string | null
           legacy_life_expectancy?: number | null
+          legacy_transportation?: Json | null
           name: string
           proposed_image_url?: string | null
           proposed_life_expectancy?: number | null
+          proposed_transportation?: Json | null
           updated_at?: string
           user_id?: string | null
         }
@@ -128,9 +132,11 @@ export type Database = {
           id?: string
           legacy_image_url?: string | null
           legacy_life_expectancy?: number | null
+          legacy_transportation?: Json | null
           name?: string
           proposed_image_url?: string | null
           proposed_life_expectancy?: number | null
+          proposed_transportation?: Json | null
           updated_at?: string
           user_id?: string | null
         }

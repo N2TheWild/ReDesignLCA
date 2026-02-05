@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 
 export interface Project {
   id: string;
@@ -9,10 +10,43 @@ export interface Project {
   proposed_image_url: string | null;
   legacy_life_expectancy: number | null;
   proposed_life_expectancy: number | null;
+  legacy_transportation: TransportationConfig | null;
+  proposed_transportation: TransportationConfig | null;
   user_id: string | null;
   created_at: string;
   updated_at: string;
 }
+
+export interface TransportationConfig {
+  modeId: string;
+  weight: number;
+  weightUnit: 'kg' | 'tonnes';
+  distance: number;
+  distanceUnit: 'km' | 'miles';
+  loadFactor: number;
+}
+
+// Helper to safely parse transportation config from JSON
+const parseTransportationConfig = (json: Json | null): TransportationConfig | null => {
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
+  const obj = json as Record<string, unknown>;
+  if (typeof obj.modeId !== 'string' || typeof obj.weight !== 'number') return null;
+  return {
+    modeId: obj.modeId as string,
+    weight: obj.weight as number,
+    weightUnit: (obj.weightUnit as 'kg' | 'tonnes') || 'kg',
+    distance: (obj.distance as number) || 0,
+    distanceUnit: (obj.distanceUnit as 'km' | 'miles') || 'km',
+    loadFactor: (obj.loadFactor as number) || 100,
+  };
+};
+
+// Helper to transform raw DB row to Project
+const transformProject = (row: any): Project => ({
+  ...row,
+  legacy_transportation: parseTransportationConfig(row.legacy_transportation),
+  proposed_transportation: parseTransportationConfig(row.proposed_transportation),
+});
 
 export interface ProjectMaterial {
   id: string;
@@ -39,7 +73,7 @@ export const useProjects = () => {
         .order('created_at', { ascending: false });
       
       if (error) throw error;
-      return data as Project[];
+      return (data || []).map(transformProject);
     },
   });
 };
@@ -56,7 +90,7 @@ export const useProject = (id: string | undefined) => {
         .maybeSingle();
       
       if (error) throw error;
-      return data as Project | null;
+      return data ? transformProject(data) : null;
     },
     enabled: !!id,
   });
@@ -100,7 +134,7 @@ export const useCreateProject = () => {
         .single();
       
       if (error) throw error;
-      return data as Project;
+      return transformProject(data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['projects'] });
@@ -113,15 +147,23 @@ export const useUpdateProject = () => {
   
   return useMutation({
     mutationFn: async ({ id, ...updates }: Partial<Project> & { id: string }) => {
+      // Convert TransportationConfig to JSON for Supabase
+      const dbUpdates: Record<string, unknown> = { ...updates };
+      if ('legacy_transportation' in updates) {
+        dbUpdates.legacy_transportation = updates.legacy_transportation as unknown as Json;
+      }
+      if ('proposed_transportation' in updates) {
+        dbUpdates.proposed_transportation = updates.proposed_transportation as unknown as Json;
+      }
       const { data, error } = await supabase
         .from('projects')
-        .update(updates)
+        .update(dbUpdates)
         .eq('id', id)
         .select()
         .single();
       
       if (error) throw error;
-      return data as Project;
+      return transformProject(data);
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['projects'] });

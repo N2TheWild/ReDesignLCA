@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial } from '@/hooks/useProjects';
+import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial, TransportationConfig } from '@/hooks/useProjects';
+import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
 import { ValidationReport } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
@@ -48,6 +49,25 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
     } catch (error) {
       console.error('Failed to update life expectancy:', error);
     }
+  };
+
+  const handleTransportationChange = async (tabType: 'legacy' | 'proposed', config: TransportationConfig) => {
+    try {
+      const updateData = tabType === 'legacy' 
+        ? { id: projectId, legacy_transportation: config }
+        : { id: projectId, proposed_transportation: config };
+      await updateProject.mutateAsync(updateData);
+      refetchProject();
+    } catch (error) {
+      console.error('Failed to update transportation:', error);
+    }
+  };
+
+  // Calculate transportation results for ValidationReport
+  const getTransportationData = (config: TransportationConfig | null | undefined) => {
+    if (!config) return null;
+    const result = calculateTransportationImpact(config);
+    return { modeId: config.modeId, result };
   };
 
   const calculateTotals = (materials: ProjectMaterial[]) => {
@@ -227,6 +247,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   isLoading={legacyLoading}
                   lifeExpectancy={project?.legacy_life_expectancy}
                   onLifeExpectancyChange={(years) => handleLifeExpectancyChange('legacy', years)}
+                  transportation={project?.legacy_transportation}
+                  onTransportationChange={(config) => handleTransportationChange('legacy', config)}
                 />
               </div>
             </div>
@@ -271,6 +293,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   isLoading={proposedLoading}
                   lifeExpectancy={project?.proposed_life_expectancy}
                   onLifeExpectancyChange={(years) => handleLifeExpectancyChange('proposed', years)}
+                  transportation={project?.proposed_transportation}
+                  onTransportationChange={(config) => handleTransportationChange('proposed', config)}
                 />
               </div>
             </div>
@@ -285,6 +309,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             proposedImageUrl={currentProposedImage}
             legacyLifeExpectancy={project?.legacy_life_expectancy}
             proposedLifeExpectancy={project?.proposed_life_expectancy}
+            legacyTransportation={getTransportationData(project?.legacy_transportation)}
+            proposedTransportation={getTransportationData(project?.proposed_transportation)}
           />
         </TabsContent>
       </Tabs>
