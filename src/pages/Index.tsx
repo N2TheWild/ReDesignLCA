@@ -51,6 +51,19 @@ const Index = () => {
 
       {/* Main Content */}
       <main className="container max-w-7xl mx-auto px-4 py-8">
+         {/* Instructions */}
+         <div className="text-center mb-8">
+           <div className="rounded-2xl bg-primary/20 p-5 inline-flex mb-4">
+             <Recycle className="h-10 w-10 text-primary" strokeWidth={1} />
+           </div>
+           <p className="text-lg text-muted-foreground mb-1">
+             Select a material to see its environmental impact
+           </p>
+           <p className="text-muted-foreground">
+             Choose from {materials.length} materials across 5 categories
+           </p>
+         </div>
+ 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Input Section - Glassmorphism Sidebar */}
           <div className="lg:col-span-4 space-y-6">
@@ -123,21 +136,6 @@ const Index = () => {
             {/* Impact Chart */}
             {selectedMaterial && weight > 0 && (
               <ImpactChart material={selectedMaterial} weight={weight} />
-            )}
-
-            {/* Empty State */}
-            {!selectedMaterial && (
-              <div className="bento-box-lg text-center py-16">
-                <div className="rounded-2xl bg-primary/20 p-5 inline-flex mb-6">
-                  <Recycle className="h-12 w-12 text-primary" strokeWidth={1} />
-                </div>
-                <p className="text-xl text-muted-foreground mb-2">
-                  Select a material to see its environmental impact
-                </p>
-                <p className="text-muted-foreground">
-                  Choose from {materials.length} materials across 5 categories
-                </p>
-              </div>
             )}
           </div>
         </div>
