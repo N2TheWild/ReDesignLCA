@@ -53,9 +53,6 @@ const Index = () => {
       <main className="container max-w-7xl mx-auto px-4 py-8">
          {/* Instructions */}
          <div className="text-center mb-8">
-           <div className="rounded-2xl bg-primary/20 p-5 inline-flex mb-4">
-             <Recycle className="h-10 w-10 text-primary" strokeWidth={1} />
-           </div>
            <p className="text-lg text-muted-foreground mb-1">
              Select a material to see its environmental impact
            </p>
