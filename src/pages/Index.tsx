@@ -65,7 +65,7 @@ const Index = () => {
             {/* Data Source */}
             <div className="bento-box bg-muted/20">
               <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">Data Sources:</span> ICE Database & IDEMAT 2026
+                <span className="font-semibold text-foreground">Data Sources:</span> ICE, IDEMAT, Ecoinvent & UL SPOT
               </p>
               <p className="text-sm text-muted-foreground mt-2">
                 All values per 1kg of material
