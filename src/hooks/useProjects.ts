@@ -7,6 +7,8 @@ export interface Project {
   description: string | null;
   legacy_image_url: string | null;
   proposed_image_url: string | null;
+  legacy_life_expectancy: number | null;
+  proposed_life_expectancy: number | null;
   user_id: string | null;
   created_at: string;
   updated_at: string;

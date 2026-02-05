@@ -25,6 +25,7 @@ import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { ProcessSelector } from '@/components/calculator/ProcessSelector';
 import { FinishingSelector } from '@/components/calculator/FinishingSelector';
 import { TransportationCalculator } from '@/components/calculator/TransportationCalculator';
+import { LifeExpectancyInput } from './LifeExpectancyInput';
 import { getMaterialById } from '@/data/materials';
 import {
   calculateTotalProcessImpact,
@@ -54,6 +55,8 @@ interface MaterialBOMTableProps {
   tabType: 'legacy' | 'proposed';
   materials: ProjectMaterial[];
   isLoading: boolean;
+  lifeExpectancy?: number | null;
+  onLifeExpectancyChange?: (years: number | null) => void;
 }
 
 /**
@@ -115,6 +118,8 @@ export const MaterialBOMTable = ({
   tabType,
   materials,
   isLoading,
+  lifeExpectancy,
+  onLifeExpectancyChange,
 }: MaterialBOMTableProps) => {
   const [isAdding, setIsAdding] = useState(false);
   const [newMaterialId, setNewMaterialId] = useState('');
@@ -567,6 +572,14 @@ export const MaterialBOMTable = ({
 
       {/* Transportation Calculator */}
       <TransportationCalculator />
+
+      {/* Life Expectancy Input */}
+      {onLifeExpectancyChange && (
+        <LifeExpectancyInput
+          value={lifeExpectancy ?? null}
+          onChange={onLifeExpectancyChange}
+        />
+      )}
 
       {materials.length === 0 && !isAdding && (
         <div className="text-center py-8 text-muted-foreground">

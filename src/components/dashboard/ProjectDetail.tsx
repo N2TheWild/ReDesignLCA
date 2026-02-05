@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useProject, useProjectMaterials, useCloneMaterialsToProposed, ProjectMaterial } from '@/hooks/useProjects';
+import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial } from '@/hooks/useProjects';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
 import { ValidationReport } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
@@ -29,6 +29,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const { data: legacyMaterials = [], isLoading: legacyLoading } = useProjectMaterials(projectId, 'legacy');
   const { data: proposedMaterials = [], isLoading: proposedLoading } = useProjectMaterials(projectId, 'proposed');
   const cloneMaterials = useCloneMaterialsToProposed();
+  const updateProject = useUpdateProject();
   
   const [legacyImage, setLegacyImage] = useState<string | null>(null);
   const [proposedImage, setProposedImage] = useState<string | null>(null);
@@ -36,6 +37,18 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   // Sync local state with project data
   const currentLegacyImage = legacyImage ?? project?.legacy_image_url ?? null;
   const currentProposedImage = proposedImage ?? project?.proposed_image_url ?? null;
+
+  const handleLifeExpectancyChange = async (tabType: 'legacy' | 'proposed', years: number | null) => {
+    try {
+      const updateData = tabType === 'legacy' 
+        ? { id: projectId, legacy_life_expectancy: years }
+        : { id: projectId, proposed_life_expectancy: years };
+      await updateProject.mutateAsync(updateData);
+      refetchProject();
+    } catch (error) {
+      console.error('Failed to update life expectancy:', error);
+    }
+  };
 
   const calculateTotals = (materials: ProjectMaterial[]) => {
     return materials.reduce(
@@ -212,6 +225,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   tabType="legacy"
                   materials={legacyMaterials}
                   isLoading={legacyLoading}
+                  lifeExpectancy={project?.legacy_life_expectancy}
+                  onLifeExpectancyChange={(years) => handleLifeExpectancyChange('legacy', years)}
                 />
               </div>
             </div>
@@ -254,6 +269,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   tabType="proposed"
                   materials={proposedMaterials}
                   isLoading={proposedLoading}
+                  lifeExpectancy={project?.proposed_life_expectancy}
+                  onLifeExpectancyChange={(years) => handleLifeExpectancyChange('proposed', years)}
                 />
               </div>
             </div>
@@ -266,6 +283,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             proposedTotals={proposedTotals}
             legacyImageUrl={currentLegacyImage}
             proposedImageUrl={currentProposedImage}
+            legacyLifeExpectancy={project?.legacy_life_expectancy}
+            proposedLifeExpectancy={project?.proposed_life_expectancy}
           />
         </TabsContent>
       </Tabs>
