@@ -22,6 +22,8 @@ import { TransportationResult, getTransportModeById } from '@/data/transportatio
 interface TransportationData {
   modeId: string;
   result: TransportationResult | null;
+  distance: number;
+  distanceUnit: 'km' | 'miles';
 }
 
 interface ValidationReportProps {
@@ -369,7 +371,7 @@ export const ValidationReport = ({
             )}
             {legacyTransportation?.modeId && getTransportModeById(legacyTransportation.modeId) && (
               <p className="text-xs text-muted-foreground mt-3">
-                Mode: {getTransportModeById(legacyTransportation.modeId)!.name}
+                Mode: {getTransportModeById(legacyTransportation.modeId)!.name} • {legacyTransportation.distance.toLocaleString()} {legacyTransportation.distanceUnit}
               </p>
             )}
           </div>
@@ -489,7 +491,7 @@ export const ValidationReport = ({
             )}
             {proposedTransportation?.modeId && getTransportModeById(proposedTransportation.modeId) && (
               <p className="text-xs text-muted-foreground mt-3">
-                Mode: {getTransportModeById(proposedTransportation.modeId)!.name}
+                Mode: {getTransportModeById(proposedTransportation.modeId)!.name} • {proposedTransportation.distance.toLocaleString()} {proposedTransportation.distanceUnit}
               </p>
             )}
           </div>
