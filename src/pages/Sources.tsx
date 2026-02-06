@@ -64,11 +64,11 @@ const Sources = () => {
             <div className="rounded-2xl bg-muted/30 border border-border/50 p-8 my-8">
               <div className="text-center overflow-x-auto text-foreground">
                 <LaTeX 
-                  formula="I_{total} = \left[ \left( I_{material} + I_{manufacturing} + I_{finishing} \right) \times \left( 1 + W_{factor} \right) \right] + I_{transport}"
+                  formula="I_{total} = \left[ \left( I_{material} + I_{manufacturing} + I_{finishing} + I_{components} \right) \times \left( 1 + W_{factor} \right) \right] + I_{transport}"
                 />
               </div>
               <p className="text-center text-sm text-muted-foreground mt-4">
-                Transportation is added separately as waste factor does not apply to logistics.
+                Components (subassemblies) are pre-calculated lifecycle impacts. Transportation is added separately as waste factor does not apply to logistics.
               </p>
             </div>
 
@@ -118,6 +118,21 @@ const Sources = () => {
                 <p className="text-sm text-muted-foreground">
                   Accounts for <strong className="text-foreground">subtractive processes</strong> where material is removed. 
                   A 50% waste factor means 1.5 kg raw material for 1 kg finished part.
+                </p>
+              </div>
+
+              {/* Subassembly Impact */}
+              <div className="bento-box bg-primary/5 border-primary/20">
+                <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-primary" />
+                  Subassembly Impact
+                </h4>
+                <div className="bg-muted/30 rounded-xl p-4 mb-4 overflow-x-auto">
+                  <LaTeX formula="I_{components} = \sum Q_i \times F_i" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Sum of all <strong className="text-foreground">pre-calculated component impacts</strong> (motors, PCBs, batteries) 
+                  multiplied by their quantity. Uses cradle-to-gate factors from manufacturer EPDs.
                 </p>
               </div>
 
@@ -257,6 +272,64 @@ const Sources = () => {
                 <p className="text-muted-foreground">
                   The scientific basis for our Human Toxicity calculations, representing the global standard 
                   for characterization of toxic impacts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Subassembly / Component Data */}
+          <div className="bento-box">
+            <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
+              <span className="text-2xl">🔌</span>
+              Subassembly & Component Data
+            </h3>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h4 className="text-lg font-bold text-foreground">Ecoinvent</h4>
+                    <p className="text-sm text-muted-foreground">
+                      <em>Electrical Components Database</em>
+                    </p>
+                  </div>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">v3.10</span>
+                </div>
+                <p className="text-muted-foreground">
+                  Provides cradle-to-gate factors for <strong className="text-foreground">electric motors, PCBs, batteries</strong>, 
+                  and other electronic components based on global manufacturing averages.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h4 className="text-lg font-bold text-foreground">Manufacturer EPDs</h4>
+                    <p className="text-sm text-muted-foreground">
+                      <em>Environmental Product Declarations</em>
+                    </p>
+                  </div>
+                  <span className="text-xs bg-info/20 text-info px-3 py-1.5 rounded-full font-semibold">Verified</span>
+                </div>
+                <p className="text-muted-foreground">
+                  Third-party verified declarations from component manufacturers. Used for 
+                  <strong className="text-foreground"> high-accuracy component-level</strong> carbon footprints.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/50 p-5 bg-muted/20 hover:bg-muted/30 transition-colors md:col-span-2">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h4 className="text-lg font-bold text-foreground">GaBi Database</h4>
+                    <p className="text-sm text-muted-foreground">
+                      <em>Sphera LCA Database</em>
+                    </p>
+                  </div>
+                  <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">2024</span>
+                </div>
+                <p className="text-muted-foreground">
+                  Industry-leading database for complex assemblies including <strong className="text-foreground">heating elements, 
+                  sensors, displays</strong>, and integrated circuits. Provides complete lifecycle data from raw material 
+                  extraction through manufacturing.
                 </p>
               </div>
             </div>
