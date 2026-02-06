@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Search, Filter, X, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { Search, Filter, X, ChevronDown, ArrowUpRight, Footprints } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -21,7 +21,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { materials, Material, categoryLabels, categoryOrder, MaterialCategory, DataQuality, dataQualityLabels } from '@/data/materials';
+import { materials, Material, categoryLabels, categoryOrder, MaterialCategory, DataQuality, dataQualityLabels, isFootwearMaterial } from '@/data/materials';
 import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
@@ -210,6 +210,23 @@ const getUseCases = (material: Material): string => {
     'solder': 'PCB assembly, plumbing joints, jewelry making, electronic repairs, tin cans',
     'silicon-wafer': 'Computer processors, memory chips, solar cells, MEMS sensors, LEDs',
     'ferrite-core': 'Power transformers, inductors, EMI filters, RFID tags, wireless chargers',
+    
+    // FOOTWEAR-SPECIFIC MATERIALS
+    'synthetic-leather-pu': 'Sneaker uppers, dress shoe panels, vegan boots, athletic footwear, handbags',
+    'synthetic-leather-pvc': 'Budget sneakers, rain boots, work boots, dance shoes, sandal straps',
+    'cotton-canvas': 'Converse-style sneakers, espadrilles, casual shoes, boat shoes, slip-ons',
+    'polyester-fabric': 'Running shoes, athletic trainers, hiking boots, cycling shoes, sneaker linings',
+    'knit-polyester': 'Nike Flyknit, Adidas Primeknit, running shoes, slip-on sneakers, sock shoes',
+    'pu-foam': 'Running shoe midsoles, basketball shoes, work boots, hiking boots, orthopedic insoles',
+    'bio-eva': 'Eco-friendly flip-flops, sustainable sneakers, yoga sandals, kids shoes',
+    'synthetic-rubber': 'Outsoles, cleats, hiking boots, work boots, basketball shoes',
+    'carbon-rubber': 'High-durability outsoles, running shoes, tennis shoes, trail runners',
+    'recycled-rubber': 'Sustainable sneakers, eco-sandals, upcycled footwear, playground surfaces',
+    'pinatex': 'Vegan dress shoes, sustainable sneakers, handbags, watch straps, wallets',
+    'apple-leather': 'Luxury vegan footwear, sustainable fashion, accessories, upholstery',
+    'recycled-cotton': 'Eco sneaker uppers, casual shoes, espadrilles, canvas shoes, linings',
+    'recycled-wool': 'Allbirds-style runners, insoles, sustainable slippers, winter boots',
+    'algae-foam': 'Sustainable flip-flops, yoga mats, insoles, eco-friendly midsoles',
   };
   
   return useCases[material.id] || 'Industrial Applications';
@@ -282,6 +299,7 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
   const materialImage = getMaterialImage(material.id);
   const { weightUnit } = useUnitStore();
   const unitLabel = weightConversions[weightUnit].shortLabel;
+  const isFootwear = isFootwearMaterial(material.id);
   
   // Convert values based on selected unit
   const convertedGwp = convertWeight(material.gwp, weightUnit);
@@ -305,6 +323,20 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
             className="w-full h-full object-cover"
           />
           <div className="absolute top-2 right-2 flex items-center gap-1.5">
+            {isFootwear && (
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="bg-background/80 backdrop-blur-sm rounded p-1">
+                      <Footprints className="h-3 w-3 text-primary" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent side="left" className="text-xs">
+                    Footwear Material
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
             {material.impactLevel === 'low-impact' && (
               <Badge className="bg-success text-success-foreground text-[10px] font-medium px-2 py-0.5">
                 Eco

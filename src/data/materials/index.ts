@@ -8,7 +8,11 @@ import { bioBased } from './bio-based';
 import { ceramicsGlassMaterials } from './ceramics-glass';
 import { electronicsMaterials } from './electronics';
 import { coatingsMaterials } from './coatings';
+import { footwearMaterials, footwearMaterialIds } from './footwear';
 import { Material, MaterialCategory, categoryLabels, DataQuality, dataQualityLabels } from './types';
+
+// Re-export footwear material IDs for use in UI
+export { footwearMaterialIds };
 
 // Combine all materials into a single array
 export const materials: Material[] = [
@@ -18,6 +22,7 @@ export const materials: Material[] = [
   ...ceramicsGlassMaterials,
   ...electronicsMaterials,
   ...coatingsMaterials,
+  ...footwearMaterials,
 ];
 
 // Calculate industry averages from all materials
@@ -47,4 +52,9 @@ export const searchMaterials = (query: string): Material[] => {
     m.name.toLowerCase().includes(lowerQuery) ||
     categoryLabels[m.category].toLowerCase().includes(lowerQuery)
   );
+};
+
+// Check if a material is footwear-relevant
+export const isFootwearMaterial = (materialId: string): boolean => {
+  return footwearMaterialIds.includes(materialId);
 };

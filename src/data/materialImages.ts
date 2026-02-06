@@ -224,6 +224,23 @@ export const materialImages: Record<string, string> = {
   'polyurethane-coating': polycarbonateImg,
   'zero-voc-interior': pmmaImg,
   'architectural-primer': hipsImg,
+  
+  // Footwear-Specific Materials
+  'synthetic-leather-pu': polycarbonateImg,
+  'synthetic-leather-pvc': pvcImg,
+  'cotton-canvas': cardboardImg,
+  'polyester-fabric': nylonImg,
+  'knit-polyester': nylonImg,
+  'pu-foam': polyurethaneImg,
+  'bio-eva': evaImg,
+  'synthetic-rubber': rubberImg,
+  'carbon-rubber': rubberImg,
+  'recycled-rubber': rubberImg,
+  'pinatex': myceliumImg,
+  'apple-leather': myceliumImg,
+  'recycled-cotton': cardboardImg,
+  'recycled-wool': woolImg,
+  'algae-foam': plaImg,
 };
 
 export const getMaterialImage = (materialId: string): string | undefined => {
