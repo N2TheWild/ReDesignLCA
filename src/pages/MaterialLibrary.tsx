@@ -230,7 +230,17 @@ const getUseCases = (material: Material): string => {
     'algae-foam': 'Sustainable flip-flops, yoga mats, insoles, eco-friendly midsoles',
   };
   
-  return useCases[material.id] || 'Industrial Applications';
+  let useCase = useCases[material.id] || 'Industrial Applications';
+  
+  // Add "Shoes" to the beginning for footwear materials if not already mentioned
+  if (isFootwearMaterial(material.id)) {
+    const lowerCase = useCase.toLowerCase();
+    if (!lowerCase.includes('shoe') && !lowerCase.includes('boot') && !lowerCase.includes('sneaker') && !lowerCase.includes('sandal') && !lowerCase.includes('footwear')) {
+      useCase = 'Shoes, ' + useCase;
+    }
+  }
+  
+  return useCase;
 };
 
 const allCharacteristics = Array.from(
