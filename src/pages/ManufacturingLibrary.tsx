@@ -341,18 +341,18 @@ export default function ManufacturingLibrary() {
               open={isExpanded}
               onOpenChange={() => toggleCategory(categoryId)}
             >
-              <CollapsibleTrigger className="w-full flex items-center justify-between p-4 bg-card border border-foreground/30 hover:border-foreground transition-colors">
+              <CollapsibleTrigger className="w-full flex items-center justify-between p-4 bg-primary border border-primary hover:bg-primary/90 transition-colors">
                 <div className="text-left">
-                  <h2 className="font-bold text-base">{category.name}</h2>
-                  <p className="text-xs text-muted-foreground">{category.description}</p>
+                  <h2 className="font-bold text-lg text-primary-foreground">{category.name}</h2>
+                  <p className="text-xs text-primary-foreground/70">{category.description}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge className="bg-primary-foreground/20 text-primary-foreground text-xs border-0">
                     {categoryProcesses.length}
                   </Badge>
                   <ChevronDown
                     className={cn(
-                      "h-5 w-5 text-muted-foreground transition-transform",
+                      "h-5 w-5 text-primary-foreground transition-transform",
                       isExpanded && "rotate-180"
                     )}
                   />

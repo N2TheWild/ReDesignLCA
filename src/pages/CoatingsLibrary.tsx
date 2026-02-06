@@ -491,14 +491,14 @@ export default function CoatingsLibrary() {
           if (categoryCoatings.length === 0) return null;
 
           return (
-            <Collapsible key={category} className="border border-foreground/20 bg-card">
-              <CollapsibleTrigger className="w-full px-4 py-3 flex items-center justify-between hover:bg-secondary/50 transition-colors">
+            <Collapsible key={category} className="border border-primary bg-card">
+              <CollapsibleTrigger className="w-full px-4 py-3 flex items-center justify-between bg-primary hover:bg-primary/90 transition-colors">
                 <div className="flex items-center gap-3">
-                  <Paintbrush className="h-4 w-4 text-primary" />
-                  <span className="font-bold text-sm">{finishingCategoryLabels[category]}</span>
-                  <span className="text-xs text-muted-foreground">{categoryCoatings.length} coatings</span>
+                  <Paintbrush className="h-4 w-4 text-primary-foreground" />
+                  <span className="font-bold text-base text-primary-foreground">{finishingCategoryLabels[category]}</span>
+                  <span className="text-xs text-primary-foreground/70">{categoryCoatings.length} coatings</span>
                 </div>
-                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                <ChevronDown className="h-4 w-4 text-primary-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <div className="p-4 pt-0 border-t border-foreground/10">
