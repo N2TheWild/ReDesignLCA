@@ -3,8 +3,10 @@ import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-rea
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial, TransportationConfig } from '@/hooks/useProjects';
+import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
 import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
+import { SubassemblyTable } from './SubassemblyTable';
 import { ValidationReport } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
 import { toast } from 'sonner';
@@ -29,6 +31,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const { data: project, isLoading: projectLoading, refetch: refetchProject } = useProject(projectId);
   const { data: legacyMaterials = [], isLoading: legacyLoading } = useProjectMaterials(projectId, 'legacy');
   const { data: proposedMaterials = [], isLoading: proposedLoading } = useProjectMaterials(projectId, 'proposed');
+  const { data: legacySubassemblies = [] } = useProjectSubassemblies(projectId, 'legacy');
+  const { data: proposedSubassemblies = [] } = useProjectSubassemblies(projectId, 'proposed');
   const cloneMaterials = useCloneMaterialsToProposed();
   const updateProject = useUpdateProject();
   
@@ -103,8 +107,33 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
     );
   };
 
-  const legacyTotals = calculateTotals(legacyMaterials);
-  const proposedTotals = calculateTotals(proposedMaterials);
+  const legacyMaterialTotals = calculateTotals(legacyMaterials);
+  const proposedMaterialTotals = calculateTotals(proposedMaterials);
+  
+  // Calculate subassembly totals
+  const legacySubTotals = calculateSubassemblyTotals(legacySubassemblies);
+  const proposedSubTotals = calculateSubassemblyTotals(proposedSubassemblies);
+  
+  // Combine material and subassembly totals for validation report
+  const legacyTotals = {
+    ...legacyMaterialTotals,
+    gwp: legacyMaterialTotals.gwp + legacySubTotals.gwp,
+    energy: legacyMaterialTotals.energy + legacySubTotals.energy,
+    water: legacyMaterialTotals.water + legacySubTotals.water,
+    componentsGwp: legacySubTotals.gwp,
+    componentsEnergy: legacySubTotals.energy,
+    componentsWater: legacySubTotals.water,
+  };
+  
+  const proposedTotals = {
+    ...proposedMaterialTotals,
+    gwp: proposedMaterialTotals.gwp + proposedSubTotals.gwp,
+    energy: proposedMaterialTotals.energy + proposedSubTotals.energy,
+    water: proposedMaterialTotals.water + proposedSubTotals.water,
+    componentsGwp: proposedSubTotals.gwp,
+    componentsEnergy: proposedSubTotals.energy,
+    componentsWater: proposedSubTotals.water,
+  };
 
   const calculateSavings = (legacy: number, proposed: number) => {
     if (legacy === 0) return 0;
@@ -255,6 +284,9 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   transportation={project?.legacy_transportation}
                   onTransportationChange={(config) => handleTransportationChange('legacy', config)}
                 />
+                
+                {/* Subassemblies Section */}
+                <SubassemblyTable projectId={projectId} tabType="legacy" />
               </div>
             </div>
           </div>
@@ -301,6 +333,9 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   transportation={project?.proposed_transportation}
                   onTransportationChange={(config) => handleTransportationChange('proposed', config)}
                 />
+                
+                {/* Subassemblies Section */}
+                <SubassemblyTable projectId={projectId} tabType="proposed" />
               </div>
             </div>
           </div>
