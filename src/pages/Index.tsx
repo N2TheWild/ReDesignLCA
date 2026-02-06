@@ -110,6 +110,7 @@ const Index = () => {
                   variant="gwp"
                   isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
                   size="large"
+                  whiteBackground
                 />
                 <IndicatorCard
                   title="Energy Consumption"
@@ -118,6 +119,7 @@ const Index = () => {
                   icon={Zap}
                   variant="energy"
                   size="large"
+                  whiteBackground
                 />
                 <IndicatorCard
                   title="Water Usage"
@@ -125,6 +127,7 @@ const Index = () => {
                   unit={`L/${unitLabel}`}
                   icon={Droplet}
                   variant="water"
+                  whiteBackground
                 />
                 <IndicatorCard
                   title="Human Toxicity"
@@ -132,6 +135,7 @@ const Index = () => {
                   unit={`CTUh/${unitLabel}`}
                   icon={Skull}
                   variant="toxicity"
+                  whiteBackground
                 />
               </div>
 

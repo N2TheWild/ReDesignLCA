@@ -9,6 +9,7 @@ interface IndicatorCardProps {
   variant: 'gwp' | 'energy' | 'water' | 'toxicity';
   isNegative?: boolean;
   size?: 'default' | 'large';
+  whiteBackground?: boolean;
 }
 
 const variantStyles = {
@@ -71,14 +72,17 @@ export function IndicatorCard({
   variant,
   isNegative = false,
   size = 'default',
+  whiteBackground = false,
 }: IndicatorCardProps) {
   const formattedValue = formatValue(value, variant);
 
   return (
     <div
       className={cn(
-        'relative rounded-xl border bg-card p-6 transition-all hover:shadow-md',
-        variantStyles[variant]
+        'relative rounded-xl border p-6 transition-all hover:shadow-md',
+        whiteBackground 
+          ? 'bg-white border-border/50' 
+          : cn('bg-card', variantStyles[variant])
       )}
     >
       <div className="flex flex-col h-full">
