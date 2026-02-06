@@ -26,6 +26,7 @@ import { ProcessSelector } from '@/components/calculator/ProcessSelector';
 import { FinishingSelector } from '@/components/calculator/FinishingSelector';
 import { TransportationCalculator } from '@/components/calculator/TransportationCalculator';
 import { LifeExpectancyInput } from './LifeExpectancyInput';
+import { SubassemblyTable } from './SubassemblyTable';
 import { getMaterialById } from '@/data/materials';
 import type { TransportationConfig } from '@/hooks/useProjects';
 import {
@@ -574,6 +575,9 @@ export const MaterialBOMTable = ({
           Add Material
         </Button>
       )}
+
+      {/* Subassemblies Section */}
+      <SubassemblyTable projectId={projectId} tabType={tabType} />
 
       {/* Transportation Calculator */}
       <TransportationCalculator 
