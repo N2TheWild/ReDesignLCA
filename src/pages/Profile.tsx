@@ -1,13 +1,18 @@
 import { useState } from 'react';
-import { User, Mail, Calendar, CreditCard, Crown, Shield, ExternalLink, Loader2 } from 'lucide-react';
+import { User, Mail, Calendar, CreditCard, Crown, Shield, ExternalLink, Loader2, KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUserStore, SubscriptionPlan } from '@/stores/userStore';
 import { useCustomerPortal } from '@/hooks/useCustomerPortal';
 import { useCheckout } from '@/hooks/useCheckout';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 import { format } from 'date-fns';
 
 const getPlanDetails = (plan: SubscriptionPlan) => {
@@ -42,9 +47,67 @@ const Profile = () => {
   const isPremium = useUserStore((state) => state.isPremium());
   const { openCustomerPortal, isLoading: isPortalLoading } = useCustomerPortal();
   const { initiateCheckout, isLoading: isCheckoutLoading } = useCheckout();
+  
+  // Password update state
+  const [showPasswordDialog, setShowPasswordDialog] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
 
   const planDetails = getPlanDetails(subscriptionPlan);
   const accountCreated = user?.created_at ? new Date(user.created_at) : null;
+
+  const handleUpdatePassword = async () => {
+    setPasswordError('');
+    
+    // Validation
+    if (newPassword.length < 8) {
+      setPasswordError('Password must be at least 8 characters');
+      return;
+    }
+    
+    if (!/[A-Z]/.test(newPassword)) {
+      setPasswordError('Password must contain at least one uppercase letter');
+      return;
+    }
+    
+    if (!/[a-z]/.test(newPassword)) {
+      setPasswordError('Password must contain at least one lowercase letter');
+      return;
+    }
+    
+    if (!/[0-9]/.test(newPassword)) {
+      setPasswordError('Password must contain at least one number');
+      return;
+    }
+    
+    if (newPassword !== confirmPassword) {
+      setPasswordError('Passwords do not match');
+      return;
+    }
+    
+    setIsUpdatingPassword(true);
+    
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword
+      });
+      
+      if (error) {
+        toast.error(error.message);
+      } else {
+        toast.success('Password updated successfully');
+        setShowPasswordDialog(false);
+        setNewPassword('');
+        setConfirmPassword('');
+      }
+    } catch (error) {
+      toast.error('Failed to update password');
+    } finally {
+      setIsUpdatingPassword(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -237,18 +300,89 @@ const Profile = () => {
               </div>
             </div>
           </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground mb-4">
-              Your account is secured with email and password authentication. 
-              To change your password, use the "Forgot Password" option on the login screen.
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Your account is secured with email and password authentication.
             </p>
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-2 text-sm mb-4">
               <div className="w-2 h-2 rounded-full bg-success" />
               <span className="text-muted-foreground">Password authentication enabled</span>
             </div>
+            <Button 
+              onClick={() => setShowPasswordDialog(true)}
+              variant="outline"
+            >
+              <KeyRound className="h-4 w-4 mr-2" />
+              Update Password
+            </Button>
           </CardContent>
         </Card>
       </div>
+
+      {/* Password Update Dialog */}
+      <Dialog open={showPasswordDialog} onOpenChange={setShowPasswordDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Update Password</DialogTitle>
+            <DialogDescription>
+              Enter your new password below. Password must be at least 8 characters with uppercase, lowercase, and numbers.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="new-password">New Password</Label>
+              <Input
+                id="new-password"
+                type="password"
+                placeholder="••••••••"
+                value={newPassword}
+                onChange={(e) => {
+                  setNewPassword(e.target.value);
+                  setPasswordError('');
+                }}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Input
+                id="confirm-password"
+                type="password"
+                placeholder="••••••••"
+                value={confirmPassword}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  setPasswordError('');
+                }}
+              />
+            </div>
+            {passwordError && (
+              <p className="text-sm text-destructive">{passwordError}</p>
+            )}
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setShowPasswordDialog(false);
+                setNewPassword('');
+                setConfirmPassword('');
+                setPasswordError('');
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleUpdatePassword}
+              disabled={isUpdatingPassword || !newPassword || !confirmPassword}
+            >
+              {isUpdatingPassword ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : null}
+              Update Password
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
