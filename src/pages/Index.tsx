@@ -156,6 +156,108 @@ const Index = () => {
         </div>
       </main>
 
+      {/* Metrics Explainer Section */}
+      <section className="bg-card border-t border-border/50">
+        <div className="container max-w-7xl mx-auto px-4 py-12">
+          <h2 className="text-2xl font-bold text-foreground text-center mb-2">
+            Understanding Environmental Impact Metrics
+          </h2>
+          <p className="text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
+            These metrics help quantify the environmental footprint of materials. Here's what they mean in everyday terms.
+          </p>
+          
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {/* CO2 Equivalent */}
+            <div className="p-6 rounded-xl border border-border bg-background">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-impact-gwp/10">
+                  <Leaf className="h-5 w-5 text-impact-gwp" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-foreground">kg CO₂e</h3>
+                  <p className="text-xs text-muted-foreground">Global Warming Potential</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Carbon dioxide equivalent measures greenhouse gas emissions contributing to climate change.
+              </p>
+              <div className="p-3 rounded-lg bg-muted/50">
+                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-semibold text-impact-gwp">1 kg CO₂e</span> = driving a car ~4 miles, or what 0.05 acres of forest absorbs in a year
+                </p>
+              </div>
+            </div>
+
+            {/* Energy */}
+            <div className="p-6 rounded-xl border border-border bg-background">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-impact-energy/10">
+                  <Zap className="h-5 w-5 text-impact-energy" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-foreground">MJ</h3>
+                  <p className="text-xs text-muted-foreground">Energy Consumption</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Megajoules measure the total energy required to produce a material, from extraction to processing.
+              </p>
+              <div className="p-3 rounded-lg bg-muted/50">
+                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-semibold text-impact-energy">1 MJ</span> = running a 100W lightbulb for ~3 hours, or charging a smartphone ~30 times
+                </p>
+              </div>
+            </div>
+
+            {/* Water */}
+            <div className="p-6 rounded-xl border border-border bg-background">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-impact-water/10">
+                  <Droplet className="h-5 w-5 text-impact-water" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-foreground">L</h3>
+                  <p className="text-xs text-muted-foreground">Water Usage</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Liters of water consumed or polluted during the material's production lifecycle.
+              </p>
+              <div className="p-3 rounded-lg bg-muted/50">
+                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-semibold text-impact-water">10 L</span> = a 2-minute shower, or filling ~50 drinking glasses
+                </p>
+              </div>
+            </div>
+
+            {/* Toxicity */}
+            <div className="p-6 rounded-xl border border-border bg-background">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-impact-toxicity/10">
+                  <Skull className="h-5 w-5 text-impact-toxicity" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-foreground">CTUh</h3>
+                  <p className="text-xs text-muted-foreground">Human Toxicity</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Comparative Toxic Units measure potential health impacts from toxic substance exposure.
+              </p>
+              <div className="p-3 rounded-lg bg-muted/50">
+                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-semibold text-impact-toxicity">1×10⁻⁶ CTUh</span> = statistical health risk equivalent to smoking ~0.1 cigarettes
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="border-t border-border/50 bg-card/30 mt-auto">
         <div className="container max-w-7xl mx-auto px-4 py-6">
