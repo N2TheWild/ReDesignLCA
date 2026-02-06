@@ -20,6 +20,7 @@ import {
   ManufacturingProcess,
   ProcessCategory,
 } from '@/data/manufacturing';
+import { getProcessImage } from '@/data/processImages';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 
@@ -92,6 +93,7 @@ function DataQualityIndicator({ quality, showLabel = false }: { quality: 1 | 2 |
 // Process Card
 function ProcessCard({ process, onClick }: { process: ManufacturingProcess; onClick: () => void }) {
   const gwp = process.energy * process.gwpFactor;
+  const processImage = getProcessImage(process.id);
 
   return (
     <button
@@ -101,9 +103,19 @@ function ProcessCard({ process, onClick }: { process: ManufacturingProcess; onCl
         "transition-all hover:border-foreground focus:outline-none focus:border-primary"
       )}
     >
-      {/* Category Header */}
-      <div className="relative h-16 w-full overflow-hidden border-b border-foreground/20 bg-secondary/50 flex items-center justify-center">
-        <Factory className="h-8 w-8 text-muted-foreground/50" />
+      {/* Process Image or Category Header */}
+      <div className="relative h-24 w-full overflow-hidden border-b border-foreground/20">
+        {processImage ? (
+          <img 
+            src={processImage} 
+            alt={process.name}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-secondary/50 flex items-center justify-center">
+            <Factory className="h-8 w-8 text-muted-foreground/50" />
+          </div>
+        )}
         <div className="absolute top-2 right-2 flex items-center gap-1.5">
           {process.hasWasteFactor && (
             <Badge className="bg-warning/20 text-warning text-[10px] font-medium px-2 py-0.5">
