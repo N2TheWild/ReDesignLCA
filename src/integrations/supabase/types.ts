@@ -97,6 +97,54 @@ export type Database = {
           },
         ]
       }
+      project_subassemblies: {
+        Row: {
+          created_at: string
+          id: string
+          notes: string | null
+          project_id: string
+          quantity: number
+          subassembly_id: string
+          tab_type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          notes?: string | null
+          project_id: string
+          quantity?: number
+          subassembly_id: string
+          tab_type?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          notes?: string | null
+          project_id?: string
+          quantity?: number
+          subassembly_id?: string
+          tab_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_subassemblies_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_subassemblies_subassembly_id_fkey"
+            columns: ["subassembly_id"]
+            isOneToOne: false
+            referencedRelation: "subassemblies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       projects: {
         Row: {
           created_at: string
@@ -139,6 +187,48 @@ export type Database = {
           proposed_transportation?: Json | null
           updated_at?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      subassemblies: {
+        Row: {
+          category: string | null
+          created_at: string
+          data_source: string | null
+          description: string | null
+          embodied_carbon: number
+          embodied_energy: number
+          embodied_water: number | null
+          functional_unit: string
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          data_source?: string | null
+          description?: string | null
+          embodied_carbon: number
+          embodied_energy: number
+          embodied_water?: number | null
+          functional_unit?: string
+          id?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          data_source?: string | null
+          description?: string | null
+          embodied_carbon?: number
+          embodied_energy?: number
+          embodied_water?: number | null
+          functional_unit?: string
+          id?: string
+          name?: string
+          updated_at?: string
         }
         Relationships: []
       }
