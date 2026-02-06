@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search, Filter, X, ChevronDown, Paintbrush, Wind } from 'lucide-react';
+import { getCoatingImage } from '@/data/coatingImages';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -116,6 +117,7 @@ function CoatingCard({ coating, onClick }: { coating: FinishingCoating; onClick:
   const characteristics = getCharacteristics(coating);
   const { areaUnit } = useUnitStore();
   const unitLabel = areaConversions[areaUnit].shortLabel;
+  const coatingImage = getCoatingImage(coating.id);
   
   // Convert values based on selected unit
   const convertedGwp = convertArea(coating.gwp, areaUnit);
@@ -142,8 +144,18 @@ function CoatingCard({ coating, onClick }: { coating: FinishingCoating; onClick:
       )}
     >
       {/* Coating Visual Header */}
-      <div className="relative h-20 w-full overflow-hidden border-b border-foreground/20 bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center">
-        <Paintbrush className="h-8 w-8 text-muted-foreground/50" />
+      <div className="relative h-24 w-full overflow-hidden border-b border-foreground/20">
+        {coatingImage ? (
+          <img 
+            src={coatingImage} 
+            alt={coating.name} 
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center">
+            <Paintbrush className="h-8 w-8 text-muted-foreground/50" />
+          </div>
+        )}
         <div className="absolute top-2 right-2">
           {getVocBadge()}
         </div>
