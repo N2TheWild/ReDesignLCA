@@ -16,6 +16,7 @@ import ManufacturingLibrary from "./pages/ManufacturingLibrary";
 import Questions from "./pages/Questions";
 import Profile from "./pages/Profile";
 import Auth from "./pages/Auth";
+import Splash from "./pages/Splash";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
@@ -35,7 +36,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   }
   
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    return <Navigate to="/splash" replace />;
   }
   
   return (
@@ -57,6 +58,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
 const AppRoutes = () => (
   <Routes>
+    <Route path="/splash" element={<Splash />} />
     <Route path="/auth" element={<Auth />} />
     <Route path="/forgot-password" element={<ForgotPassword />} />
     <Route path="/reset-password" element={<ResetPassword />} />
