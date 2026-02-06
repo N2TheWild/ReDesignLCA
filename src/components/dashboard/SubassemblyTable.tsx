@@ -128,22 +128,25 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
   };
   
   return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen} className="mt-6">
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger asChild>
-        <button className="flex items-center gap-2 w-full text-left py-3 px-4 bg-secondary/50 hover:bg-secondary transition-colors border border-border/50 rounded-t-lg">
-          <ChevronDown className={cn("h-4 w-4 transition-transform", isOpen && "rotate-180")} />
-          <Cpu className="h-4 w-4 text-primary" />
-          <span className="font-medium text-sm uppercase tracking-wide">Subassemblies / Components</span>
+        <Button
+          variant="lime"
+          size="lg"
+          className="w-full font-bold text-base justify-center"
+        >
+          <Plus className="h-5 w-5 mr-2" />
+          Subassemblies
           {projectSubassemblies.length > 0 && (
-            <span className="ml-auto text-xs text-muted-foreground">
-              {projectSubassemblies.length} item{projectSubassemblies.length !== 1 ? 's' : ''} • 
-              {' '}{formatValue(totals.gwp)} kgCO₂e
+            <span className="ml-2 text-sm font-normal opacity-80">
+              ({projectSubassemblies.length} • {formatValue(totals.gwp)} kgCO₂e)
             </span>
           )}
-        </button>
+          <ChevronDown className={cn("h-4 w-4 ml-2 transition-transform", isOpen && "rotate-180")} />
+        </Button>
       </CollapsibleTrigger>
       
-      <CollapsibleContent className="border border-t-0 border-border/50 rounded-b-lg p-4 bg-card">
+      <CollapsibleContent className="mt-4 border border-border bg-card p-4">
         {/* Add Subassembly Form */}
         <div className="flex gap-3 mb-4">
           <Select value={selectedSubassembly} onValueChange={setSelectedSubassembly}>

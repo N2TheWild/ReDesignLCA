@@ -6,7 +6,6 @@ import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdate
 import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
 import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
-import { SubassemblyTable } from './SubassemblyTable';
 import { ValidationReport } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
 import { toast } from 'sonner';
@@ -284,9 +283,6 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   transportation={project?.legacy_transportation}
                   onTransportationChange={(config) => handleTransportationChange('legacy', config)}
                 />
-                
-                {/* Subassemblies Section */}
-                <SubassemblyTable projectId={projectId} tabType="legacy" />
               </div>
             </div>
           </div>
@@ -333,9 +329,6 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   transportation={project?.proposed_transportation}
                   onTransportationChange={(config) => handleTransportationChange('proposed', config)}
                 />
-                
-                {/* Subassemblies Section */}
-                <SubassemblyTable projectId={projectId} tabType="proposed" />
               </div>
             </div>
           </div>
