@@ -533,9 +533,13 @@ export default function MaterialLibrary() {
 
   const filteredMaterials = useMemo(() => {
     return materials.filter((material) => {
+      const lowerQuery = searchQuery.toLowerCase();
+      const useCases = getUseCases(material).toLowerCase();
+      
       const matchesSearch = searchQuery === '' || 
-        material.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        categoryLabels[material.category].toLowerCase().includes(searchQuery.toLowerCase());
+        material.name.toLowerCase().includes(lowerQuery) ||
+        categoryLabels[material.category].toLowerCase().includes(lowerQuery) ||
+        useCases.includes(lowerQuery);
       
       const materialChars = getCharacteristics(material);
       const matchesCharacteristics = selectedCharacteristics.length === 0 ||
