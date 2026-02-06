@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search, Filter, X, ChevronDown, ArrowUpRight } from 'lucide-react';
+import shoeIcon from '@/assets/icons/shoe-icon.png';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -327,24 +328,12 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="bg-background/80 backdrop-blur-sm rounded p-1.5">
-                      <svg 
-                        className="h-8 w-8 text-primary"
-                        viewBox="0 0 24 24" 
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M2 18h20c0-2-1-3-3-3h-4l-1-3c-.5-1.5-1.5-3-4-3-2 0-3 1-4 3l-1 2c-1.5.5-2.5 1.5-3 4z"/>
-                        <path d="M4 18c0 1.1.9 2 2 2s2-.9 2-2"/>
-                        <path d="M16 18c0 1.1.9 2 2 2s2-.9 2-2"/>
-                        <path d="M11 9l1-1"/>
-                        <path d="M13 8l1-1"/>
-                        <path d="M15 7l1-1"/>
-                      </svg>
+                    <div className="bg-background/80 backdrop-blur-sm rounded p-1">
+                      <img 
+                        src={shoeIcon} 
+                        alt="Footwear material"
+                        className="h-6 w-6 object-contain"
+                      />
                     </div>
                   </TooltipTrigger>
                   <TooltipContent side="left" className="text-xs">
