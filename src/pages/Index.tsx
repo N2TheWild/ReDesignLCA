@@ -6,7 +6,8 @@ import { WeightInput } from '@/components/calculator/WeightInput';
 import { IndicatorCard } from '@/components/calculator/IndicatorCard';
 import { ComparisonPanel } from '@/components/calculator/ComparisonPanel';
 import { ImpactChart } from '@/components/calculator/ImpactChart';
- import { useUnitStore, weightConversions } from '@/stores/unitStore';
+import { useUnitStore, weightConversions } from '@/stores/unitStore';
+import splashHero from '@/assets/splash-hero.png';
 
 const Index = () => {
   const [selectedMaterialId, setSelectedMaterialId] = useState<string>('');
@@ -49,91 +50,101 @@ const Index = () => {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="container max-w-7xl mx-auto px-4 py-8">
-         {/* Instructions */}
-         <div className="text-center mb-8">
-           <p className="text-lg text-muted-foreground mb-1">
-             Select a material to see its environmental impact
-           </p>
-           <p className="text-muted-foreground">
-             Choose from {materials.length} materials across 5 categories
-           </p>
-         </div>
- 
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Input Section - Glassmorphism Sidebar */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bento-box glass-strong">
-              <h2 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
-                Material Input
-              </h2>
-              <div className="space-y-6">
-                <MaterialSelector
-                  value={selectedMaterialId}
-                  onValueChange={setSelectedMaterialId}
-                />
-                <WeightInput value={weight} onChange={setWeight} />
+      {/* Main Content with Background Image */}
+      <main className="relative">
+        {/* Background Image with Tint */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${splashHero})` }}
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        
+        {/* Content */}
+        <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
+          {/* Instructions */}
+          <div className="text-center mb-8">
+            <p className="text-lg text-white/90 mb-1">
+              Select a material to see its environmental impact
+            </p>
+            <p className="text-white/70">
+              Choose from {materials.length} materials across 5 categories
+            </p>
+          </div>
+  
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Input Section - Glassmorphism Sidebar */}
+            <div className="lg:col-span-4 space-y-6">
+              <div className="bento-box glass-strong bg-card/80 backdrop-blur-xl">
+                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
+                  Material Input
+                </h2>
+                <div className="space-y-6">
+                  <MaterialSelector
+                    value={selectedMaterialId}
+                    onValueChange={setSelectedMaterialId}
+                  />
+                  <WeightInput value={weight} onChange={setWeight} />
+                </div>
+              </div>
+
+              {/* Data Source */}
+              <div className="bento-box bg-card/80 backdrop-blur-xl">
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-semibold text-foreground">Data Sources:</span> ICE, IDEMAT, Ecoinvent & UL SPOT
+                </p>
+                <p className="text-sm text-muted-foreground mt-2">
+                  All values per 1kg of material
+                </p>
               </div>
             </div>
 
-            {/* Data Source */}
-            <div className="bento-box bg-muted/20">
-              <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">Data Sources:</span> ICE, IDEMAT, Ecoinvent & UL SPOT
-              </p>
-              <p className="text-sm text-muted-foreground mt-2">
-                All values per 1kg of material
-              </p>
+            {/* Results Section */}
+            <div className="lg:col-span-8 space-y-6">
+              {/* Indicator Cards - Bento Grid */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <IndicatorCard
+                  title="Global Warming Potential"
+                  value={impact.gwp}
+                  unit={`kg CO₂e/${unitLabel}`}
+                  icon={Leaf}
+                  variant="gwp"
+                  isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
+                  size="large"
+                />
+                <IndicatorCard
+                  title="Energy Consumption"
+                  value={impact.energy}
+                  unit={`MJ/${unitLabel}`}
+                  icon={Zap}
+                  variant="energy"
+                  size="large"
+                />
+                <IndicatorCard
+                  title="Water Usage"
+                  value={impact.water}
+                  unit={`L/${unitLabel}`}
+                  icon={Droplet}
+                  variant="water"
+                />
+                <IndicatorCard
+                  title="Human Toxicity"
+                  value={impact.toxicity}
+                  unit={`CTUh/${unitLabel}`}
+                  icon={Skull}
+                  variant="toxicity"
+                />
+              </div>
+
+              {/* What If Comparison */}
+              {selectedMaterial && weight > 0 && (
+                <ComparisonPanel selectedMaterial={selectedMaterial} weight={weight} />
+              )}
+
+              {/* Impact Chart */}
+              {selectedMaterial && weight > 0 && (
+                <ImpactChart material={selectedMaterial} weight={weight} />
+              )}
             </div>
-          </div>
-
-          {/* Results Section */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Indicator Cards - Bento Grid */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <IndicatorCard
-                title="Global Warming Potential"
-                value={impact.gwp}
-               unit={`kg CO₂e/${unitLabel}`}
-                icon={Leaf}
-                variant="gwp"
-                isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
-                size="large"
-              />
-              <IndicatorCard
-                title="Energy Consumption"
-                value={impact.energy}
-               unit={`MJ/${unitLabel}`}
-                icon={Zap}
-                variant="energy"
-                size="large"
-              />
-              <IndicatorCard
-                title="Water Usage"
-                value={impact.water}
-               unit={`L/${unitLabel}`}
-                icon={Droplet}
-                variant="water"
-              />
-              <IndicatorCard
-                title="Human Toxicity"
-                value={impact.toxicity}
-               unit={`CTUh/${unitLabel}`}
-                icon={Skull}
-                variant="toxicity"
-              />
-            </div>
-
-            {/* What If Comparison */}
-            {selectedMaterial && weight > 0 && (
-              <ComparisonPanel selectedMaterial={selectedMaterial} weight={weight} />
-            )}
-
-            {/* Impact Chart */}
-            {selectedMaterial && weight > 0 && (
-              <ImpactChart material={selectedMaterial} weight={weight} />
-            )}
           </div>
         </div>
       </main>
