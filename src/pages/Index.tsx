@@ -34,7 +34,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header - Centered */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-10">
+      <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl">
         <div className="container max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-col items-center text-center">
             <div className="rounded-2xl gradient-sage p-3 mb-3">
