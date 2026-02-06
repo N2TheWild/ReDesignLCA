@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Leaf, Zap, Droplet, Skull, Recycle } from 'lucide-react';
+import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Cigarette, Equal } from 'lucide-react';
 import { getMaterialById, Material, materials } from '@/data/materials';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { WeightInput } from '@/components/calculator/WeightInput';
@@ -181,11 +181,30 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Carbon dioxide equivalent measures greenhouse gas emissions contributing to climate change.
               </p>
-              <div className="p-3 rounded-lg bg-muted/50">
-                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-impact-gwp">1 kg CO₂e</span> = driving a car ~4 miles, or what 0.05 acres of forest absorbs in a year
-                </p>
+              {/* Visual Comparison */}
+              <div className="p-4 rounded-xl bg-impact-gwp/5 border border-impact-gwp/20">
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <div className="flex flex-col items-center">
+                    <span className="text-2xl font-bold text-impact-gwp">1</span>
+                    <span className="text-xs text-muted-foreground">kg CO₂e</span>
+                  </div>
+                  <Equal className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-col items-center gap-1">
+                    <Car className="h-8 w-8 text-impact-gwp" />
+                    <span className="text-xs text-muted-foreground text-center">4 miles</span>
+                  </div>
+                </div>
+                <div className="border-t border-impact-gwp/20 pt-3 mt-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="text-xs text-muted-foreground">or absorbed by</span>
+                    <div className="flex gap-0.5">
+                      {[...Array(3)].map((_, i) => (
+                        <TreeDeciduous key={i} className="h-5 w-5 text-impact-gwp/70" />
+                      ))}
+                    </div>
+                    <span className="text-xs text-muted-foreground">/ year</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -203,11 +222,30 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Megajoules measure the total energy required to produce a material, from extraction to processing.
               </p>
-              <div className="p-3 rounded-lg bg-muted/50">
-                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-impact-energy">1 MJ</span> = running a 100W lightbulb for ~3 hours, or charging a smartphone ~30 times
-                </p>
+              {/* Visual Comparison */}
+              <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20">
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <div className="flex flex-col items-center">
+                    <span className="text-2xl font-bold text-impact-energy">1</span>
+                    <span className="text-xs text-muted-foreground">MJ</span>
+                  </div>
+                  <Equal className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-col items-center gap-1">
+                    <Lightbulb className="h-8 w-8 text-impact-energy" />
+                    <span className="text-xs text-muted-foreground text-center">3 hours</span>
+                  </div>
+                </div>
+                <div className="border-t border-impact-energy/20 pt-3 mt-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="text-xs text-muted-foreground">or</span>
+                    <div className="flex gap-0.5">
+                      {[...Array(4)].map((_, i) => (
+                        <Smartphone key={i} className="h-4 w-4 text-impact-energy/70" />
+                      ))}
+                    </div>
+                    <span className="text-xs text-muted-foreground">×30 charges</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -225,11 +263,30 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Liters of water consumed or polluted during the material's production lifecycle.
               </p>
-              <div className="p-3 rounded-lg bg-muted/50">
-                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-impact-water">10 L</span> = a 2-minute shower, or filling ~50 drinking glasses
-                </p>
+              {/* Visual Comparison */}
+              <div className="p-4 rounded-xl bg-impact-water/5 border border-impact-water/20">
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <div className="flex flex-col items-center">
+                    <span className="text-2xl font-bold text-impact-water">10</span>
+                    <span className="text-xs text-muted-foreground">Liters</span>
+                  </div>
+                  <Equal className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-col items-center gap-1">
+                    <ShowerHead className="h-8 w-8 text-impact-water" />
+                    <span className="text-xs text-muted-foreground text-center">2 min</span>
+                  </div>
+                </div>
+                <div className="border-t border-impact-water/20 pt-3 mt-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="text-xs text-muted-foreground">or</span>
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, i) => (
+                        <GlassWater key={i} className="h-4 w-4 text-impact-water/70" />
+                      ))}
+                    </div>
+                    <span className="text-xs text-muted-foreground">×50</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -247,11 +304,24 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Comparative Toxic Units measure potential health impacts from toxic substance exposure.
               </p>
-              <div className="p-3 rounded-lg bg-muted/50">
-                <p className="text-xs font-medium text-foreground mb-1">Everyday Comparison:</p>
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-impact-toxicity">1×10⁻⁶ CTUh</span> = statistical health risk equivalent to smoking ~0.1 cigarettes
-                </p>
+              {/* Visual Comparison */}
+              <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20">
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <div className="flex flex-col items-center">
+                    <span className="text-lg font-bold text-impact-toxicity">10⁻⁶</span>
+                    <span className="text-xs text-muted-foreground">CTUh</span>
+                  </div>
+                  <Equal className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-col items-center gap-1">
+                    <Cigarette className="h-8 w-8 text-impact-toxicity" />
+                    <span className="text-xs text-muted-foreground text-center">0.1×</span>
+                  </div>
+                </div>
+                <div className="border-t border-impact-toxicity/20 pt-3 mt-2">
+                  <p className="text-xs text-muted-foreground text-center">
+                    Statistical health risk equivalent
+                  </p>
+                </div>
               </div>
             </div>
           </div>
