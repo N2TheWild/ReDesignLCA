@@ -331,10 +331,19 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
                       <svg 
                         className="h-4 w-4 text-primary" 
                         viewBox="0 0 24 24" 
-                        fill="currentColor"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                         xmlns="http://www.w3.org/2000/svg"
                       >
-                        <path d="M21.5 15c-.3-1.2-1.3-2-2.5-2h-3.5l-.7-2.1c-.2-.6-.5-1.2-.9-1.6-.4-.5-1-.8-1.6-.8H6c-1.1 0-2.1.6-2.6 1.5L2 13v5c0 1.1.9 2 2 2h1c.2.6.8 1 1.5 1s1.3-.4 1.5-1h8c.2.6.8 1 1.5 1s1.3-.4 1.5-1h1c1.1 0 2-.9 2-2v-2c0-.4-.2-.7-.5-1z"/>
+                        <path d="M2 18h20c0-2-1-3-3-3h-4l-1-3c-.5-1.5-1.5-3-4-3-2 0-3 1-4 3l-1 2c-1.5.5-2.5 1.5-3 4z"/>
+                        <path d="M4 18c0 1.1.9 2 2 2s2-.9 2-2"/>
+                        <path d="M16 18c0 1.1.9 2 2 2s2-.9 2-2"/>
+                        <path d="M11 9l1-1"/>
+                        <path d="M13 8l1-1"/>
+                        <path d="M15 7l1-1"/>
                       </svg>
                     </div>
                   </TooltipTrigger>
