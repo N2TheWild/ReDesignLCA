@@ -115,12 +115,9 @@ const Splash = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-4 tracking-tight">
             REDESIGN LCA
           </h1>
-          <p className="text-primary-foreground/90 text-lg md:text-xl leading-relaxed mb-6">
-            The intuitive Life Cycle Assessment Tool for designers and engineers. 
-            Measure, analyze, and reduce the environmental impact of your products.
-          </p>
-          <p className="text-primary-foreground/80 text-base md:text-lg">
-            Create a product BOM, compare designs, and generate comprehensive sustainability reports.
+          <p className="text-primary-foreground/90 text-lg md:text-xl leading-relaxed">
+            The intuitive Environmental Impact Assessment Tool for designers and engineers. 
+            Measure, analyze, and reduce the environmental impact of your products by creating a product BOM, or compare an existing product.
           </p>
           
           <Button 
