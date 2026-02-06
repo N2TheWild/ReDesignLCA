@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Search, Filter, X, ChevronDown, ArrowUpRight, Footprints } from 'lucide-react';
+import { Search, Filter, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -327,8 +327,15 @@ function MaterialCard({ material, onClick }: { material: Material; onClick: () =
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="bg-background/80 backdrop-blur-sm rounded p-1">
-                      <Footprints className="h-3 w-3 text-primary" />
+                    <div className="bg-background/80 backdrop-blur-sm rounded p-1.5">
+                      <svg 
+                        className="h-4 w-4 text-primary" 
+                        viewBox="0 0 24 24" 
+                        fill="currentColor"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M21.5 15c-.3-1.2-1.3-2-2.5-2h-3.5l-.7-2.1c-.2-.6-.5-1.2-.9-1.6-.4-.5-1-.8-1.6-.8H6c-1.1 0-2.1.6-2.6 1.5L2 13v5c0 1.1.9 2 2 2h1c.2.6.8 1 1.5 1s1.3-.4 1.5-1h8c.2.6.8 1 1.5 1s1.3-.4 1.5-1h1c1.1 0 2-.9 2-2v-2c0-.4-.2-.7-.5-1z"/>
+                      </svg>
                     </div>
                   </TooltipTrigger>
                   <TooltipContent side="left" className="text-xs">
