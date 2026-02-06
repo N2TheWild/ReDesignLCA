@@ -53,17 +53,17 @@
  
    return (
      <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-       <CollapsibleTrigger asChild>
-         <Button
-           variant="outline"
-           size="lg"
-           className="w-full font-bold text-base justify-center border-primary/50 hover:border-primary hover:bg-primary/10"
-         >
-           <Plus className="h-5 w-5 mr-2" />
-           Life Expectancy
-           <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-         </Button>
-       </CollapsibleTrigger>
+        <CollapsibleTrigger asChild>
+          <Button
+            variant="lime"
+            size="lg"
+            className="w-full font-bold text-base justify-center"
+          >
+            <Plus className="h-5 w-5 mr-2" />
+            Life Expectancy
+            <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+          </Button>
+        </CollapsibleTrigger>
  
        <CollapsibleContent className="mt-4">
          <div className="border border-border bg-card p-6 space-y-4">
