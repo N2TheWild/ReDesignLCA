@@ -62,13 +62,9 @@ const Index = () => {
         {/* Content */}
         <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
           {/* Description with dark tinted background */}
-          <div className="relative -mx-4 px-4 py-8 mb-8">
-            {/* 80% black tint spanning full width */}
-            <div className="absolute inset-0 bg-black/80 -mx-[calc(50vw-50%)] px-[calc(50vw-50%)]" 
-                 style={{ left: 'calc(-50vw + 50%)', right: 'calc(-50vw + 50%)' }} />
-            
+          <div className="relative py-8 mb-8 -mx-4 px-4 bg-black/80">
             {/* Instructions text */}
-            <div className="relative z-10 text-center">
+            <div className="text-center">
               <p className="text-lg text-white/90 mb-1">
                 Select a material to see its environmental impact
               </p>
