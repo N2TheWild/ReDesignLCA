@@ -62,7 +62,7 @@ const Index = () => {
         {/* Content */}
         <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
           {/* Description with dark tinted background */}
-          <div className="relative py-8 mb-8 -mx-4 px-4 bg-black/80">
+          <div className="relative py-8 mb-8 -mx-4 px-4 bg-black/65">
             {/* Instructions text */}
             <div className="text-center">
               <p className="text-lg text-white/90 mb-1">
