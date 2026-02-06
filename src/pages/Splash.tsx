@@ -36,15 +36,6 @@ const Splash = () => {
     },
   });
 
-  // Show signup popup after 2 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSignup(true);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
