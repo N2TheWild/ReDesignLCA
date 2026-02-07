@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Recycle, BookOpen, Plus, ArrowUpRight, Leaf, Layers, Cloud, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProjects } from '@/hooks/useProjects';
@@ -12,6 +12,15 @@ const Dashboard = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const { data: projects = [], isLoading } = useProjects();
   const { data: metrics } = useProjectsMetrics();
+  const location = useLocation();
+
+  // Reset selectedProjectId when navigating to dashboard root via sidebar
+  useEffect(() => {
+    if (location.key !== 'default') {
+      // Navigation occurred, reset to project list view
+      setSelectedProjectId(null);
+    }
+  }, [location.key]);
 
   const formatMetricValue = (value: number, type: 'percent' | 'number') => {
     if (type === 'percent') {
