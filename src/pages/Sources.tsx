@@ -80,7 +80,6 @@ const Sources = () => {
           iconBgColor="bg-destructive/20"
           iconColor="text-destructive"
           title="Hurdles for Closing The Loop"
-          defaultOpen={true}
         >
           <div className="bento-box border-destructive/30">
             <h3 className="text-xl font-bold text-foreground mb-4">Statement on Real-World Recycling Constraints for LCA</h3>
@@ -134,7 +133,6 @@ const Sources = () => {
           iconBgColor="bg-primary/20"
           iconColor="text-primary"
           title="Strategies for Designing for Circularity"
-          defaultOpen={true}
         >
           <div className="bento-box border-primary/30">
             <p className="text-muted-foreground leading-relaxed mb-6">
