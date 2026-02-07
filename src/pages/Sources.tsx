@@ -34,6 +34,61 @@ const Sources = () => {
       <div className="min-h-screen bg-background">
 
       <main className="container max-w-5xl px-4 py-12 space-y-10 animate-fade-in">
+        {/* Hurdles for Closing The Loop */}
+        <section className="space-y-6">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-destructive/20 p-3">
+              <AlertTriangle className="h-7 w-7 text-destructive" />
+            </div>
+            <h2 className="text-3xl font-bold text-foreground">Hurdles for Closing The Loop</h2>
+          </div>
+          
+          <div className="bento-box border-destructive/30">
+            <h3 className="text-xl font-bold text-foreground mb-4">Statement on Real-World Recycling Constraints for LCA</h3>
+            <div className="space-y-4 text-muted-foreground leading-relaxed">
+              <p>
+                When utilizing LCA tools to validate product circularity, it is critical to distinguish between 
+                <strong className="text-foreground"> theoretical recyclability</strong> and <strong className="text-foreground">actual material recovery realities</strong>. 
+                Effective circular design must account for the constraints of current waste management infrastructure, 
+                which often renders "design for recycling" ineffective if not aligned with market realities.
+              </p>
+              
+              <div className="rounded-xl bg-muted/30 border border-border/50 p-4">
+                <h4 className="font-bold text-foreground mb-2">The "Core Four" Dominance</h4>
+                <p>
+                  Currently, global recycling infrastructure is primarily optimized for only four material streams that possess 
+                  high economic value and established end-markets: <strong className="text-foreground">Aluminum</strong>, 
+                  <strong className="text-foreground"> Steel</strong>, <strong className="text-foreground">PET Plastic (#1)</strong>, and 
+                  <strong className="text-foreground"> high-quality Cardboard</strong>. Design scenarios relying on other materials 
+                  reaching a closed-loop scenario should be scrutinized.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-muted/30 border border-border/50 p-4">
+                <h4 className="font-bold text-foreground mb-2">The "Wishcycling" Impact</h4>
+                <p>
+                  Consumers frequently place non-recyclable items into curbside bins based on intent rather than capability. 
+                  This "wishcycling" introduces contaminants that degrade the quality of viable recyclables and increases processing costs.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-muted/30 border border-border/50 p-4">
+                <h4 className="font-bold text-foreground mb-2">Facility Rejection Drivers</h4>
+                <p>
+                  Materials are routinely discarded at Material Recovery Facilities (MRFs) due to a lack of viable secondary markets, 
+                  high cost of separation, or technical difficulty in reprocessing (e.g., mixed plastics, flexible films, food-soiled fiber).
+                </p>
+              </div>
+
+              <p className="pt-2 border-t border-border/50">
+                To accurately model product circularity, LCA practitioners must map their material choices against the 
+                <strong className="text-foreground"> functional capabilities of recycling infrastructure</strong>, rather than 
+                assuming 100% recovery based on material type alone.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Methodology Overview */}
         <section className="space-y-6">
           <div className="flex items-center gap-4">
