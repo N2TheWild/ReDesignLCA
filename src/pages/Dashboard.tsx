@@ -61,14 +61,19 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Fixed Parallax Background Image */}
-      <div 
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat bg-accent -z-10"
-        style={{ backgroundImage: `url(${splashHero})` }}
-      />
-      {/* Fixed Dark Overlay */}
-      <div className="fixed inset-0 bg-black/30 -z-10" />
+    <div className="min-h-screen">
+      {/* Hero Section with Background Image */}
+      <div className="relative">
+        {/* Fixed Parallax Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-accent"
+          style={{ 
+            backgroundImage: `url(${splashHero})`,
+            backgroundAttachment: 'fixed'
+          }}
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/30" />
         
         {/* Content over background */}
         <div className="relative z-10">
@@ -153,90 +158,92 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-      
-      {/* Projects Section - Below the hero background */}
-      <main className="container max-w-5xl mx-auto px-6 py-12 bg-background relative z-10">
-        
-        {/* Projects Section - Only show header when projects exist */}
-        {projects.length > 0 && (
-          <div className="mb-8">
-            <span className="code-label block mb-2">Your Projects</span>
-            <div className="flex items-center justify-between">
-              <h3 className="text-2xl font-bold tracking-tight">Recent Projects</h3>
-              <span className="text-sm text-muted-foreground">{projects.length} project{projects.length !== 1 ? 's' : ''}</span>
-            </div>
-          </div>
-        )}
+      </div>
 
-        {isLoading ? (
-          <div className="rounded-xl border border-border p-12 text-center bg-card">
-            <span className="text-muted-foreground">Loading projects...</span>
-          </div>
-        ) : projects.length === 0 ? (
-          <div className="rounded-2xl bg-card border border-border overflow-hidden">
-            {/* Empty state */}
-          <div className="p-8 md:p-12">
-            <span className="code-label block mb-4">How This Works</span>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="bg-primary/10 p-4 rounded-xl">
-                <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold tracking-tight">Creating Your First Project</h3>
-                <p className="text-muted-foreground">Transform sustainable design decisions into data-backed reports</p>
+      {/* Projects Section - White background below hero */}
+      <main className="bg-background">
+        <div className="container max-w-5xl mx-auto px-6 py-12">
+          {/* Projects Section - Only show header when projects exist */}
+          {projects.length > 0 && (
+            <div className="mb-8">
+              <span className="code-label block mb-2">Your Projects</span>
+              <div className="flex items-center justify-between">
+                <h3 className="text-2xl font-bold tracking-tight">Recent Projects</h3>
+                <span className="text-sm text-muted-foreground">{projects.length} project{projects.length !== 1 ? 's' : ''}</span>
               </div>
             </div>
+          )}
 
-            <div className="grid md:grid-cols-3 gap-6 my-8">
-              <div className="hydra-card p-6">
-                <span className="corner-dot corner-dot-tr" />
-                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
-                  <span className="text-lg font-bold text-muted-foreground">01</span>
-                </div>
-                <h4 className="font-semibold mb-2">Define Your Product</h4>
-                <p className="text-sm text-muted-foreground">Add Materials, Manufacturing Process, and Coatings</p>
-              </div>
-              <div className="hydra-card p-6">
-                <span className="corner-dot corner-dot-tr" />
-                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
-                  <span className="text-lg font-bold text-muted-foreground">02</span>
-                </div>
-                <h4 className="font-semibold mb-2">Design Alternative</h4>
-                <p className="text-sm text-muted-foreground">Add your proposed, lower impact redesign</p>
-              </div>
-              <div className="hydra-card p-6">
-                <span className="corner-dot corner-dot-tr" />
-                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
-                  <span className="text-lg font-bold text-muted-foreground">03</span>
-                </div>
-                <h4 className="font-semibold mb-2">Generate Report</h4>
-                <p className="text-sm text-muted-foreground">Get side-by-side comparison with savings data</p>
-              </div>
+          {isLoading ? (
+            <div className="rounded-xl border border-border p-12 text-center bg-card">
+              <span className="text-muted-foreground">Loading projects...</span>
             </div>
+          ) : projects.length === 0 ? (
+            <div className="rounded-2xl bg-card border border-border overflow-hidden">
+              {/* Empty state */}
+              <div className="p-8 md:p-12">
+                <span className="code-label block mb-4">How This Works</span>
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="bg-primary/10 p-4 rounded-xl">
+                    <Recycle className="h-8 w-8 text-primary" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold tracking-tight">Creating Your First Project</h3>
+                    <p className="text-muted-foreground">Transform sustainable design decisions into data-backed reports</p>
+                  </div>
+                </div>
 
-              <CreateProjectDialog 
-                onProjectCreated={(id) => setSelectedProjectId(id)}
-                trigger={
-                  <Button className="gap-2">
-                    <Plus className="h-4 w-4" />
-                    Create First Project
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Button>
-                }
-              />
+                <div className="grid md:grid-cols-3 gap-6 my-8">
+                  <div className="hydra-card p-6">
+                    <span className="corner-dot corner-dot-tr" />
+                    <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                      <span className="text-lg font-bold text-muted-foreground">01</span>
+                    </div>
+                    <h4 className="font-semibold mb-2">Define Your Product</h4>
+                    <p className="text-sm text-muted-foreground">Add Materials, Manufacturing Process, and Coatings</p>
+                  </div>
+                  <div className="hydra-card p-6">
+                    <span className="corner-dot corner-dot-tr" />
+                    <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                      <span className="text-lg font-bold text-muted-foreground">02</span>
+                    </div>
+                    <h4 className="font-semibold mb-2">Design Alternative</h4>
+                    <p className="text-sm text-muted-foreground">Add your proposed, lower impact redesign</p>
+                  </div>
+                  <div className="hydra-card p-6">
+                    <span className="corner-dot corner-dot-tr" />
+                    <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4">
+                      <span className="text-lg font-bold text-muted-foreground">03</span>
+                    </div>
+                    <h4 className="font-semibold mb-2">Generate Report</h4>
+                    <p className="text-sm text-muted-foreground">Get side-by-side comparison with savings data</p>
+                  </div>
+                </div>
+
+                <CreateProjectDialog 
+                  onProjectCreated={(id) => setSelectedProjectId(id)}
+                  trigger={
+                    <Button className="gap-2">
+                      <Plus className="h-4 w-4" />
+                      Create First Project
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Button>
+                  }
+                />
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={setSelectedProjectId}
-              />
-            ))}
-          </div>
-        )}
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onSelect={setSelectedProjectId}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </main>
 
       {/* Footer */}
