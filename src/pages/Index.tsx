@@ -61,14 +61,14 @@ const Index = () => {
         
         {/* Content */}
         <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
-          {/* Description with dark tinted background */}
-          <div className="relative py-8 mb-8 -mx-4 px-4 bg-black/65">
+          {/* Description with muted background */}
+          <div className="relative py-8 mb-8 -mx-4 px-4 bg-muted">
             {/* Instructions text */}
             <div className="text-center">
-              <p className="text-lg text-white/90 mb-1">
+              <p className="text-lg text-foreground mb-1">
                 Select a material to see its environmental impact
               </p>
-              <p className="text-white/70">
+              <p className="text-muted-foreground">
                 Choose from {materials.length} materials across 5 categories
               </p>
             </div>
