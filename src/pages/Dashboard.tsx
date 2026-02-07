@@ -93,7 +93,7 @@ const Dashboard = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           <div className="text-center">
             {metrics?.hasProposedData ? (
-              <span className="hero-metric text-primary">{formatMetricValue(metrics.carbonReduction, 'percent')}</span>
+              <span className="hero-metric text-muted-foreground">{formatMetricValue(metrics.carbonReduction, 'percent')}</span>
             ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
@@ -117,7 +117,7 @@ const Dashboard = () => {
           </div>
           <div className="text-center">
             {metrics?.hasProposedData && metrics.co2Saved > 0 ? (
-              <span className="hero-metric text-primary">{formatMetricValue(metrics.co2Saved, 'number')}</span>
+              <span className="hero-metric text-muted-foreground">{formatMetricValue(metrics.co2Saved, 'number')}</span>
             ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
@@ -129,7 +129,7 @@ const Dashboard = () => {
           </div>
           <div className="text-center">
             {metrics?.hasProposedData && metrics.energySaved > 0 ? (
-              <span className="hero-metric text-primary">{formatMetricValue(metrics.energySaved, 'number')}</span>
+              <span className="hero-metric text-muted-foreground">{formatMetricValue(metrics.energySaved, 'number')}</span>
             ) : projects.length > 0 ? (
               <span className="hero-metric text-foreground">—</span>
             ) : (
