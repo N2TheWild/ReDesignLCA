@@ -127,12 +127,18 @@ export const MaterialBOMTable = ({
   transportation,
   onTransportationChange,
 }: MaterialBOMTableProps) => {
+  const [isTableOpen, setIsTableOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [newMaterialId, setNewMaterialId] = useState('');
   const [newWeight, setNewWeight] = useState(1);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editWeight, setEditWeight] = useState(1);
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
+
+  const handleAddMaterialClick = () => {
+    setIsTableOpen(true);
+    setIsAdding(true);
+  };
 
   const addMaterial = useAddProjectMaterial();
   const updateMaterial = useUpdateProjectMaterial();
@@ -284,297 +290,304 @@ export const MaterialBOMTable = ({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-border overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead className="w-8"></TableHead>
-              <TableHead className="font-semibold">Material</TableHead>
-              <TableHead className="text-right font-semibold">
-                <DropdownMenu>
-                  <DropdownMenuTrigger className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
-                    Weight ({weightLabel})
-                    <ChevronDown className="h-3 w-3" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="bg-popover border border-border z-50">
-                    {(Object.keys(weightConversions) as WeightUnit[]).map((unit) => (
-                      <DropdownMenuItem
-                        key={unit}
-                        onClick={() => setWeightUnit(unit)}
-                        className={weightUnit === unit ? 'bg-primary/20 text-primary' : ''}
-                      >
-                        {weightConversions[unit].label} ({weightConversions[unit].shortLabel})
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </TableHead>
-              <TableHead className="text-right font-semibold">GWP (kg CO₂e)</TableHead>
-              <TableHead className="text-right font-semibold">Energy (MJ)</TableHead>
-              <TableHead className="text-right font-semibold">
-                <DropdownMenu>
-                  <DropdownMenuTrigger className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
-                    Water ({volumeLabel})
-                    <ChevronDown className="h-3 w-3" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="bg-popover border border-border z-50">
-                    {(Object.keys(volumeConversions) as VolumeUnit[]).map((unit) => (
-                      <DropdownMenuItem
-                        key={unit}
-                        onClick={() => setVolumeUnit(unit)}
-                        className={volumeUnit === unit ? 'bg-primary/20 text-primary' : ''}
-                      >
-                        {volumeConversions[unit].label} ({volumeConversions[unit].shortLabel})
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </TableHead>
-              <TableHead className="text-right font-semibold">Toxicity (CTUh)</TableHead>
-              <TableHead className="w-20"></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {materials.map((pm) => {
-              const material = getMaterialById(pm.material_id);
-              const isEditing = editingId === pm.id;
-              const isExpanded = expandedRows.has(pm.id);
-              const impact = calculateFullImpact(pm);
-              const hasProcesses = pm.processes && pm.processes.length > 0;
+      {/* Materials Table Collapsible Section */}
+      <Collapsible open={isTableOpen} onOpenChange={setIsTableOpen}>
+        <div className="flex items-center justify-between">
+          <CollapsibleTrigger asChild>
+            <button className="flex items-center gap-2 text-left group hover:opacity-80 transition-opacity">
+              {isTableOpen ? (
+                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+              ) : (
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+              )}
+              <span className="font-semibold text-sm uppercase tracking-wide">
+                Materials
+              </span>
+              {materials.length > 0 && (
+                <span className="text-xs text-muted-foreground">
+                  ({materials.length} item{materials.length !== 1 ? 's' : ''})
+                </span>
+              )}
+            </button>
+          </CollapsibleTrigger>
+          <Button
+            size="sm"
+            onClick={handleAddMaterialClick}
+            className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
+          >
+            <Plus className="h-4 w-4 mr-1" strokeWidth={2.5} />
+            Add Material
+          </Button>
+        </div>
 
-              return (
-                <>
-                  <TableRow key={pm.id} className={hasProcesses ? 'border-b-0' : ''}>
-                    <TableCell className="w-8 p-2">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
-                        onClick={() => toggleRow(pm.id)}
-                      >
-                        {isExpanded ? (
-                          <ChevronDown className="h-4 w-4" />
-                        ) : (
-                          <ChevronRight className="h-4 w-4" />
-                        )}
-                      </Button>
-                    </TableCell>
-                    <TableCell className="font-medium">
-                      <div>
-                        {material?.name || pm.material_id}
-                        {hasProcesses && (
-                          <span className="ml-2 text-xs text-muted-foreground">
-                            +{pm.processes.length} process{pm.processes.length > 1 ? 'es' : ''}
-                          </span>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {isEditing ? (
-                        <Input
-                          type="number"
-                          value={editWeight}
-                          onChange={(e) => setEditWeight(Number(e.target.value))}
-                          className="w-20 h-8 text-right ml-auto"
-                          min={0.01}
-                          step={0.1}
-                        />
-                      ) : (
-                        formatValue(convertWeightValue(pm.weight, weightUnit))
+        <CollapsibleContent className="mt-3">
+          <div className="rounded-lg border border-border overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/50">
+                  <TableHead className="w-8"></TableHead>
+                  <TableHead className="font-semibold">Material</TableHead>
+                  <TableHead className="text-right font-semibold">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+                        Weight ({weightLabel})
+                        <ChevronDown className="h-3 w-3" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="bg-popover border border-border z-50">
+                        {(Object.keys(weightConversions) as WeightUnit[]).map((unit) => (
+                          <DropdownMenuItem
+                            key={unit}
+                            onClick={() => setWeightUnit(unit)}
+                            className={weightUnit === unit ? 'bg-primary/20 text-primary' : ''}
+                          >
+                            {weightConversions[unit].label} ({weightConversions[unit].shortLabel})
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableHead>
+                  <TableHead className="text-right font-semibold">GWP (kg CO₂e)</TableHead>
+                  <TableHead className="text-right font-semibold">Energy (MJ)</TableHead>
+                  <TableHead className="text-right font-semibold">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+                        Water ({volumeLabel})
+                        <ChevronDown className="h-3 w-3" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="bg-popover border border-border z-50">
+                        {(Object.keys(volumeConversions) as VolumeUnit[]).map((unit) => (
+                          <DropdownMenuItem
+                            key={unit}
+                            onClick={() => setVolumeUnit(unit)}
+                            className={volumeUnit === unit ? 'bg-primary/20 text-primary' : ''}
+                          >
+                            {volumeConversions[unit].label} ({volumeConversions[unit].shortLabel})
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableHead>
+                  <TableHead className="text-right font-semibold">Toxicity (CTUh)</TableHead>
+                  <TableHead className="w-20"></TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {materials.map((pm) => {
+                  const material = getMaterialById(pm.material_id);
+                  const isEditing = editingId === pm.id;
+                  const isExpanded = expandedRows.has(pm.id);
+                  const impact = calculateFullImpact(pm);
+                  const hasProcesses = pm.processes && pm.processes.length > 0;
+
+                  return (
+                    <>
+                      <TableRow key={pm.id} className={hasProcesses ? 'border-b-0' : ''}>
+                        <TableCell className="w-8 p-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6"
+                            onClick={() => toggleRow(pm.id)}
+                          >
+                            {isExpanded ? (
+                              <ChevronDown className="h-4 w-4" />
+                            ) : (
+                              <ChevronRight className="h-4 w-4" />
+                            )}
+                          </Button>
+                        </TableCell>
+                        <TableCell className="font-medium">
+                          <div>
+                            {material?.name || pm.material_id}
+                            {hasProcesses && (
+                              <span className="ml-2 text-xs text-muted-foreground">
+                                +{pm.processes.length} process{pm.processes.length > 1 ? 'es' : ''}
+                              </span>
+                            )}
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {isEditing ? (
+                            <Input
+                              type="number"
+                              value={editWeight}
+                              onChange={(e) => setEditWeight(Number(e.target.value))}
+                              className="w-20 h-8 text-right ml-auto"
+                              min={0.01}
+                              step={0.1}
+                            />
+                          ) : (
+                            formatValue(convertWeightValue(pm.weight, weightUnit))
+                          )}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatValue(impact.gwp)}
+                          {impact.processGwp > 0 && (
+                            <span className="block text-xs text-muted-foreground">
+                              (+{formatValue(impact.processGwp)} mfg)
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatValue(impact.energy)}
+                          {impact.processEnergy > 0 && (
+                            <span className="block text-xs text-muted-foreground">
+                              (+{formatValue(impact.processEnergy)} mfg)
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatValue(convertVolume(impact.water, volumeUnit))}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatValue(impact.toxicity, true)}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-1 justify-end">
+                            {isEditing ? (
+                              <>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-7 w-7"
+                                  onClick={() => handleUpdate(pm.id)}
+                                >
+                                  <Check className="h-4 w-4 text-primary" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-7 w-7"
+                                  onClick={() => setEditingId(null)}
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </>
+                            ) : (
+                              <>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-7 w-7"
+                                  onClick={() => {
+                                    setEditingId(pm.id);
+                                    setEditWeight(pm.weight);
+                                  }}
+                                >
+                                  <Edit2 className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-7 w-7"
+                                  onClick={() => handleDelete(pm.id)}
+                                >
+                                  <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                      {/* Expanded row for processes and finishing */}
+                      {isExpanded && (
+                        <TableRow key={`${pm.id}-processes`} className="bg-muted/20">
+                          <TableCell></TableCell>
+                          <TableCell colSpan={7} className="py-3">
+                            <div className="space-y-4">
+                              <ProcessSelector
+                                processes={pm.processes || []}
+                                onProcessesChange={(processes) => handleProcessChange(pm, processes)}
+                                wasteFactor={pm.waste_factor || 0}
+                                onWasteFactorChange={(wf) => handleWasteFactorChange(pm, wf)}
+                              />
+                              <FinishingSelector
+                                coatingId={pm.coating_id || null}
+                                surfaceArea={pm.surface_area || 0}
+                                onCoatingChange={(coating_id) => handleFinishingChange(pm, coating_id, pm.surface_area || 0)}
+                                onSurfaceAreaChange={(surface_area) => handleFinishingChange(pm, pm.coating_id || null, surface_area)}
+                              />
+                            </div>
+                          </TableCell>
+                        </TableRow>
                       )}
+                    </>
+                  );
+                })}
+
+                {/* Add new material row */}
+                {isAdding && (
+                  <TableRow>
+                    <TableCell></TableCell>
+                    <TableCell>
+                      <MaterialSelector value={newMaterialId} onValueChange={setNewMaterialId} />
                     </TableCell>
                     <TableCell className="text-right">
-                      {formatValue(impact.gwp)}
-                      {impact.processGwp > 0 && (
-                        <span className="block text-xs text-muted-foreground">
-                          (+{formatValue(impact.processGwp)} mfg)
-                        </span>
-                      )}
+                      <Input
+                        type="number"
+                        value={newWeight}
+                        onChange={(e) => setNewWeight(Number(e.target.value))}
+                        className="w-20 h-8 text-right ml-auto"
+                        min={0.01}
+                        step={0.1}
+                      />
                     </TableCell>
-                    <TableCell className="text-right">
-                      {formatValue(impact.energy)}
-                      {impact.processEnergy > 0 && (
-                        <span className="block text-xs text-muted-foreground">
-                          (+{formatValue(impact.processEnergy)} mfg)
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {formatValue(convertVolume(impact.water, volumeUnit))}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {formatValue(impact.toxicity, true)}
-                    </TableCell>
+                    <TableCell colSpan={4}></TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1 justify-end">
-                        {isEditing ? (
-                          <>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7"
-                              onClick={() => handleUpdate(pm.id)}
-                            >
-                              <Check className="h-4 w-4 text-primary" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7"
-                              onClick={() => setEditingId(null)}
-                            >
-                              <X className="h-4 w-4" />
-                            </Button>
-                          </>
-                        ) : (
-                          <>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7"
-                              onClick={() => {
-                                setEditingId(pm.id);
-                                setEditWeight(pm.weight);
-                              }}
-                            >
-                              <Edit2 className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7"
-                              onClick={() => handleDelete(pm.id)}
-                            >
-                              <Trash2 className="h-4 w-4 text-destructive" />
-                            </Button>
-                          </>
-                        )}
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={handleAdd}
+                          disabled={addMaterial.isPending}
+                        >
+                          <Check className="h-4 w-4 text-primary" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={() => {
+                            setIsAdding(false);
+                            setNewMaterialId('');
+                            setNewWeight(1);
+                          }}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
                       </div>
                     </TableCell>
                   </TableRow>
-                  {/* Expanded row for processes and finishing */}
-                  {isExpanded && (
-                    <TableRow key={`${pm.id}-processes`} className="bg-muted/20">
-                      <TableCell></TableCell>
-                      <TableCell colSpan={7} className="py-3">
-                        <div className="space-y-4">
-                          {/* Manufacturing Processes */}
-                          <div className="pl-2 border-l-2 border-primary/30">
-                            <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
-                              Manufacturing Processes
-                            </p>
-                            <ProcessSelector
-                              processes={pm.processes || []}
-                              wasteFactor={pm.waste_factor || 0}
-                              onProcessesChange={(processes) => handleProcessChange(pm, processes)}
-                              onWasteFactorChange={(wf) => handleWasteFactorChange(pm, wf)}
-                            />
-                          </div>
-                          
-                          {/* Surface Finishing */}
-                          <div className="pl-2 border-l-2 border-impact-water/30">
-                            <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
-                              Surface Finishing
-                            </p>
-                            <FinishingSelector
-                              coatingId={pm.coating_id}
-                              surfaceArea={pm.surface_area || 0}
-                              onCoatingChange={(coating_id) => handleFinishingChange(pm, coating_id, pm.surface_area || 0)}
-                              onSurfaceAreaChange={(surface_area) => handleFinishingChange(pm, pm.coating_id, surface_area)}
-                              compact
-                            />
-                            {impact.finishingGwp > 0 && (
-                              <p className="text-xs text-muted-foreground mt-2">
-                                Finishing adds: {formatValue(impact.finishingGwp)} kg CO₂e • {formatValue(impact.finishingEnergy)} MJ
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </>
-              );
-            })}
+                )}
 
-            {/* Add new row */}
-            {isAdding && (
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell>
-                  <MaterialSelector
-                    value={newMaterialId}
-                    onValueChange={setNewMaterialId}
-                  />
-                </TableCell>
-                <TableCell className="text-right">
-                  <Input
-                    type="number"
-                    value={newWeight}
-                    onChange={(e) => setNewWeight(Number(e.target.value))}
-                    className="w-20 h-8 text-right ml-auto border-primary focus:border-primary focus:ring-primary"
-                    min={0.01}
-                    step={0.1}
-                  />
-                </TableCell>
-                <TableCell colSpan={4}></TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-1 justify-end">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={handleAdd}
-                      disabled={addMaterial.isPending}
-                    >
-                      <Check className="h-4 w-4 text-primary" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={() => {
-                        setIsAdding(false);
-                        setNewMaterialId('');
-                        setNewWeight(1);
-                      }}
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            )}
+                {/* Totals row */}
+                {materials.length > 0 && (
+                  <TableRow className="bg-muted/30 font-semibold">
+                    <TableCell></TableCell>
+                    <TableCell>Total</TableCell>
+                    <TableCell className="text-right">
+                      {formatValue(convertWeightValue(materials.reduce((sum, pm) => sum + pm.weight, 0), weightUnit))}
+                    </TableCell>
+                    <TableCell className="text-right">{formatValue(totals.gwp)}</TableCell>
+                    <TableCell className="text-right">{formatValue(totals.energy)}</TableCell>
+                    <TableCell className="text-right">{formatValue(convertVolume(totals.water, volumeUnit))}</TableCell>
+                    <TableCell className="text-right">{formatValue(totals.toxicity, true)}</TableCell>
+                    <TableCell></TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
 
-            {/* Totals row */}
-            {materials.length > 0 && (
-              <TableRow className="bg-muted/30 font-semibold">
-                <TableCell></TableCell>
-                <TableCell>Total</TableCell>
-                <TableCell className="text-right">
-                  {formatValue(convertWeightValue(materials.reduce((sum, pm) => sum + pm.weight, 0), weightUnit))}
-                </TableCell>
-                <TableCell className="text-right">{formatValue(totals.gwp)}</TableCell>
-                <TableCell className="text-right">{formatValue(totals.energy)}</TableCell>
-                <TableCell className="text-right">{formatValue(convertVolume(totals.water, volumeUnit))}</TableCell>
-                <TableCell className="text-right">{formatValue(totals.toxicity, true)}</TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
-
-      {!isAdding && (
-        <Button
-          size="lg"
-          onClick={() => setIsAdding(true)}
-          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-base"
-        >
-          <Plus className="h-5 w-5 mr-2" strokeWidth={2.5} />
-          Add Material
-        </Button>
-      )}
+          {materials.length === 0 && !isAdding && (
+            <div className="text-center py-8 text-muted-foreground">
+              <p>No materials added yet.</p>
+              <p className="text-sm">Click "Add Material" to start building your BOM.</p>
+            </div>
+          )}
+        </CollapsibleContent>
+      </Collapsible>
 
       {/* Subassemblies Section */}
       <SubassemblyTable projectId={projectId} tabType={tabType} />
@@ -591,13 +604,6 @@ export const MaterialBOMTable = ({
           value={lifeExpectancy ?? null}
           onChange={onLifeExpectancyChange}
         />
-      )}
-
-      {materials.length === 0 && !isAdding && (
-        <div className="text-center py-8 text-muted-foreground">
-          <p>No materials added yet.</p>
-          <p className="text-sm">Click "Add Material" to start building your BOM.</p>
-        </div>
       )}
     </div>
   );
