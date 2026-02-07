@@ -85,6 +85,64 @@ const Sources = () => {
                 <strong className="text-foreground"> functional capabilities of recycling infrastructure</strong>, rather than 
                 assuming 100% recovery based on material type alone.
               </p>
+
+              <p className="pt-4">
+                Building upon the reality of current recycling limitations, designing for circularity requires a shift from 
+                simply aiming for "recyclability" to ensuring materials remain in the economy. Here are key strategies for 
+                LCA practitioners and designers to implement:
+              </p>
+            </div>
+
+            <h3 className="text-xl font-bold text-foreground mt-8 mb-4">Strategies for Designing for Circularity</h3>
+            
+            <div className="space-y-4">
+              <div className="rounded-xl bg-primary/10 border border-primary/30 p-4">
+                <h4 className="font-bold text-foreground mb-2">1. Prioritize Material Simplicity (Monomaterials)</h4>
+                <ul className="text-muted-foreground space-y-2 list-disc list-inside">
+                  <li>Design products using a <strong className="text-foreground">single material type</strong> (e.g., all-polyethylene packaging). This eliminates the need for complex separation, which is the primary reason mixed plastics are landfilled.</li>
+                  <li>Avoid laminates (e.g., plastic bonded to aluminum foil), as these are technically difficult and expensive to separate.</li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl bg-primary/10 border border-primary/30 p-4">
+                <h4 className="font-bold text-foreground mb-2">2. Design for Disassembly</h4>
+                <p className="text-muted-foreground">
+                  Use <strong className="text-foreground">mechanical fasteners</strong> (screws, snaps) rather than adhesives or welding. 
+                  This allows components to be easily separated, repaired, or replaced, extending the product's life and 
+                  facilitating material recovery at end-of-life.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-primary/10 border border-primary/30 p-4">
+                <h4 className="font-bold text-foreground mb-2">3. Design for Material Value Retention</h4>
+                <ul className="text-muted-foreground space-y-2 list-disc list-inside">
+                  <li>Focus on materials with <strong className="text-foreground">high economic value</strong> and established secondary markets (the "Core Four" mentioned earlier).</li>
+                  <li>If using plastics, utilize high-demand resins like <strong className="text-foreground">PET or HDPE</strong>, and avoid additives (dyes, fillers) that degrade the quality of the recycled resin.</li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl bg-primary/10 border border-primary/30 p-4">
+                <h4 className="font-bold text-foreground mb-2">4. Implement Circular Business Models</h4>
+                <p className="text-muted-foreground">
+                  Design for <strong className="text-foreground">reuse, remanufacturing, or leasing</strong> rather than just recycling. 
+                  Keeping a product intact is far more energy-efficient and retains more value than breaking it down into raw materials.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-info/10 border border-info/30 p-4">
+                <h4 className="font-bold text-foreground mb-2">5. Validate via "End-of-Life" Modeling in LCA</h4>
+                <p className="text-muted-foreground">
+                  Instead of assuming 100% recycling, use your LCA tool to model <strong className="text-foreground">realistic scenarios</strong> where 
+                  a portion of the material is lost during sorting or cannot find a market. This provides a more honest assessment 
+                  of the product's true circular impact.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-muted/50 border border-border p-4 mt-6">
+                <p className="text-muted-foreground italic text-center">
+                  Would you like me to develop a specific LCA scenario comparing a monomaterial design to a composite design for your product?
+                </p>
+              </div>
             </div>
           </div>
         </section>
