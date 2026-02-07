@@ -97,7 +97,7 @@ const Dashboard = () => {
                   </div>
 
                   <p className="text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
-                    The intuitive Life Cycle Assessment Tool for designers and engineers. Measure, analyze, and reduce the environmental impact of your products by creating a product BOM, or compare an existing product.
+                    The intuitive Environmental Impact Assessment Tool for designers and engineers. Measure, analyze, and reduce the environmental impact of your products by creating a product BOM, or compare an existing product.
                   </p>
                   
                   <CreateProjectDialog onProjectCreated={(id) => setSelectedProjectId(id)} />
