@@ -189,11 +189,12 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
       {/* Report Content - wrapped in ref for PDF export */}
       <div ref={reportRef} className="space-y-6 bg-background p-6 rounded-xl">
         {/* Report Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 flex flex-col items-center">
           <h1 className="hero-number text-gradient-sage mb-4">ReDesign Report</h1>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="text-sm text-muted-foreground">
             Generated on {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
+          <div className="w-full max-w-[280px] h-px bg-border mt-4" />
         </div>
 
       {/* HERO: Validation Delta - The largest, most prominent element */}
