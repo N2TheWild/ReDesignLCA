@@ -57,17 +57,6 @@ const Index = () => {
         
         {/* Content */}
         <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
-          {/* Description with muted background */}
-          <div className="relative py-8 mb-8 -mx-4 px-4 bg-muted">
-            <div className="text-center">
-              <p className="text-lg text-foreground mb-1">
-                Compare two materials to find the better environmental choice
-              </p>
-              <p className="text-muted-foreground">
-                Select materials and adjust weights to see detailed impact comparisons
-              </p>
-            </div>
-          </div>
   
           {/* Side-by-Side Material Inputs */}
           <div className="grid gap-6 lg:grid-cols-2 mb-6">
