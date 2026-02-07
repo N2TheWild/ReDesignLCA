@@ -1,35 +1,15 @@
 import { useState } from 'react';
-import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Cigarette, Equal } from 'lucide-react';
-import { getMaterialById, Material, materials } from '@/data/materials';
-import { MaterialSelector } from '@/components/calculator/MaterialSelector';
-import { WeightInput } from '@/components/calculator/WeightInput';
-import { IndicatorCard } from '@/components/calculator/IndicatorCard';
-import { ComparisonPanel } from '@/components/calculator/ComparisonPanel';
-import { ImpactChart } from '@/components/calculator/ImpactChart';
-import { useUnitStore, weightConversions } from '@/stores/unitStore';
+import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Cigarette, Equal, ArrowLeftRight } from 'lucide-react';
+import { materials } from '@/data/materials';
+import { MaterialComparisonCard } from '@/components/calculator/MaterialComparisonCard';
+import { ComparisonSummary } from '@/components/calculator/ComparisonSummary';
 import splashHero from '@/assets/splash-hero.png';
 
 const Index = () => {
-  const [selectedMaterialId, setSelectedMaterialId] = useState<string>('');
-  const [weight, setWeight] = useState<number>(1);
-   const { weightUnit } = useUnitStore();
-
-  const selectedMaterial = getMaterialById(selectedMaterialId);
-
-  const calculateImpact = (material: Material | undefined) => {
-    if (!material) return { gwp: 0, energy: 0, water: 0, toxicity: 0 };
-    return {
-      gwp: material.gwp * weight,
-      energy: material.energy * weight,
-      water: material.water * weight,
-      toxicity: material.toxicity * weight,
-    };
-  };
-
-  const impact = calculateImpact(selectedMaterial);
-   
-   // Get dynamic unit label for display
-   const unitLabel = weightConversions[weightUnit].shortLabel;
+  const [materialAId, setMaterialAId] = useState<string>('');
+  const [materialBId, setMaterialBId] = useState<string>('');
+  const [weightA, setWeightA] = useState<number>(1);
+  const [weightB, setWeightB] = useState<number>(1);
 
   return (
     <div className="min-h-screen bg-background">
@@ -38,13 +18,13 @@ const Index = () => {
         <div className="container max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-col items-center text-center">
             <div className="rounded-2xl gradient-sage p-3 mb-3">
-              <Recycle className="h-6 w-6 text-primary-foreground" strokeWidth={1.5} />
+              <ArrowLeftRight className="h-6 w-6 text-primary-foreground" strokeWidth={1.5} />
             </div>
-            <h1 className="text-xl font-bold text-foreground">Material LCA Calculator</h1>
-            <p className="text-sm text-muted-foreground mt-1">Life Cycle Assessment for Product Designers</p>
+            <h1 className="text-xl font-bold text-foreground">Material Comparison Tool</h1>
+            <p className="text-sm text-muted-foreground mt-1">Compare environmental impacts side-by-side</p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-2xl mt-3">
               <span className="font-bold text-foreground">{materials.length}</span>
-              <span>materials</span>
+              <span>materials available</span>
             </div>
           </div>
         </div>
@@ -63,95 +43,52 @@ const Index = () => {
         <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
           {/* Description with muted background */}
           <div className="relative py-8 mb-8 -mx-4 px-4 bg-muted">
-            {/* Instructions text */}
             <div className="text-center">
               <p className="text-lg text-foreground mb-1">
-                Select a material to see its environmental impact
+                Compare two materials to find the better environmental choice
               </p>
               <p className="text-muted-foreground">
-                Choose from {materials.length} materials across 5 categories
+                Select materials and adjust weights to see detailed impact comparisons
               </p>
             </div>
           </div>
   
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* Input Section - Glassmorphism Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="bento-box glass-strong bg-card/80 backdrop-blur-xl">
-                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide mb-6">
-                  Material Input
-                </h2>
-                <div className="space-y-6">
-                  <MaterialSelector
-                    value={selectedMaterialId}
-                    onValueChange={setSelectedMaterialId}
-                  />
-                  <WeightInput value={weight} onChange={setWeight} />
-                </div>
-              </div>
+          {/* Side-by-Side Comparison */}
+          <div className="grid gap-6 lg:grid-cols-2 mb-8">
+            <MaterialComparisonCard
+              label="Material A"
+              variant="a"
+              selectedMaterialId={materialAId}
+              onMaterialChange={setMaterialAId}
+              weight={weightA}
+              onWeightChange={setWeightA}
+            />
+            <MaterialComparisonCard
+              label="Material B"
+              variant="b"
+              selectedMaterialId={materialBId}
+              onMaterialChange={setMaterialBId}
+              weight={weightB}
+              onWeightChange={setWeightB}
+            />
+          </div>
 
-              {/* Data Source */}
-              <div className="bento-box bg-card/80 backdrop-blur-xl">
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-foreground">Data Sources:</span> ICE, IDEMAT, Ecoinvent & UL SPOT
-                </p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  All values per 1kg of material
-                </p>
-              </div>
-            </div>
+          {/* Comparison Summary */}
+          <ComparisonSummary
+            materialAId={materialAId}
+            materialBId={materialBId}
+            weightA={weightA}
+            weightB={weightB}
+          />
 
-            {/* Results Section */}
-            <div className="lg:col-span-8 space-y-6">
-              {/* Indicator Cards - Bento Grid */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <IndicatorCard
-                  title="Global Warming Potential"
-                  value={impact.gwp}
-                  unit={`kg CO₂e/${unitLabel}`}
-                  icon={Leaf}
-                  variant="gwp"
-                  isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
-                  size="large"
-                  whiteBackground
-                />
-                <IndicatorCard
-                  title="Energy Consumption"
-                  value={impact.energy}
-                  unit={`MJ/${unitLabel}`}
-                  icon={Zap}
-                  variant="energy"
-                  size="large"
-                  whiteBackground
-                />
-                <IndicatorCard
-                  title="Water Usage"
-                  value={impact.water}
-                  unit={`L/${unitLabel}`}
-                  icon={Droplet}
-                  variant="water"
-                  whiteBackground
-                />
-                <IndicatorCard
-                  title="Human Toxicity"
-                  value={impact.toxicity}
-                  unit={`CTUh/${unitLabel}`}
-                  icon={Skull}
-                  variant="toxicity"
-                  whiteBackground
-                />
-              </div>
-
-              {/* What If Comparison */}
-              {selectedMaterial && weight > 0 && (
-                <ComparisonPanel selectedMaterial={selectedMaterial} weight={weight} />
-              )}
-
-              {/* Impact Chart */}
-              {selectedMaterial && weight > 0 && (
-                <ImpactChart material={selectedMaterial} weight={weight} />
-              )}
-            </div>
+          {/* Data Source */}
+          <div className="mt-8 rounded-xl bg-card/80 backdrop-blur-xl p-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">Data Sources:</span> ICE, IDEMAT, Ecoinvent & UL SPOT
+            </p>
+            <p className="text-sm text-muted-foreground mt-2">
+              All values per 1kg of material
+            </p>
           </div>
         </div>
       </main>
@@ -181,7 +118,6 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Carbon dioxide equivalent measures greenhouse gas emissions contributing to climate change.
               </p>
-              {/* Visual Comparison */}
               <div className="p-4 rounded-xl bg-impact-gwp/5 border border-impact-gwp/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
@@ -222,7 +158,6 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Megajoules measure the total energy required to produce a material, from extraction to processing.
               </p>
-              {/* Visual Comparison */}
               <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
@@ -263,7 +198,6 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Liters of water consumed or polluted during the material's production lifecycle.
               </p>
-              {/* Visual Comparison */}
               <div className="p-4 rounded-xl bg-impact-water/5 border border-impact-water/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
@@ -304,7 +238,6 @@ const Index = () => {
               <p className="text-sm text-muted-foreground mb-4">
                 Comparative Toxic Units measure potential health impacts from toxic substance exposure.
               </p>
-              {/* Visual Comparison */}
               <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
