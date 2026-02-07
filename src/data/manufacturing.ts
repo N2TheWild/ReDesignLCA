@@ -29,6 +29,7 @@ export interface ManufacturingProcess {
   energy: number; // MJ/kg
   gwpFactor: number; // kg CO2e/MJ (conversion factor from energy to carbon)
   description: string;
+  useCases?: string; // Real-world product examples
   hasWasteFactor?: boolean; // Subtractive processes have waste factor
   dataQuality: 1 | 2 | 3; // 1 = Estimated, 2 = Literature, 3 = Primary source
   source?: string;
@@ -84,6 +85,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 20, // MJ/kg - Gutowski 2006
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Computer-controlled subtractive manufacturing from solid stock',
+    useCases: 'MacBook unibody, aerospace brackets, engine blocks, medical implants',
     hasWasteFactor: true,
     dataQuality: 3,
     source: 'Gutowski CIRP 2006',
@@ -95,6 +97,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 15, // MJ/kg - Manual machining, lower overhead
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Manual or semi-automatic machining operations',
+    useCases: 'Custom parts, repair work, prototype components, small batch production',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
@@ -106,6 +109,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 12, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Rotational cutting of cylindrical parts',
+    useCases: 'Shafts, bolts, bushings, pulleys, automotive axles',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
@@ -117,6 +121,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 150, // MJ/kg - High energy, precise process
     gwpFactor: ENERGY_TO_CARBON,
     description: 'High-energy electron beam material removal in vacuum',
+    useCases: 'Turbine blades, cooling holes in jet engines, micro-holes in fuel injectors',
     hasWasteFactor: true,
     dataQuality: 1,
     source: 'IDEMAT 2024',
@@ -128,6 +133,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 25, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Thermal cutting using ionized gas plasma',
+    useCases: 'Steel fabrication, shipbuilding, structural steel, heavy equipment',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'Ashby 2012',
@@ -139,6 +145,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 60, // MJ/kg - Gutowski data shows high energy for precision grinding
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Abrasive material removal for precision finishing',
+    useCases: 'Bearing races, gears, cutting tools, optical lenses, valve seats',
     hasWasteFactor: true,
     dataQuality: 3,
     source: 'Gutowski CIRP 2006',
@@ -154,6 +161,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2, // MJ/kg - Low energy forming
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Sheet metal forming with dies',
+    useCases: 'Car body panels, appliance housings, electrical enclosures, bottle caps',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -164,6 +172,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 35, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Thermal cutting using focused laser beam',
+    useCases: 'Signage, electronics enclosures, architectural panels, jewelry',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'IDEMAT 2024',
@@ -175,6 +184,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 40, // MJ/kg - High pressure pump energy
     gwpFactor: ENERGY_TO_CARBON,
     description: 'High-pressure abrasive water jet cutting',
+    useCases: 'Tile inlays, gaskets, aerospace composites, stone countertops',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'IDEMAT 2024',
@@ -186,6 +196,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 200, // MJ/kg - Very slow, high precision
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Electrical discharge machining with wire electrode',
+    useCases: 'Injection mold tooling, die making, precision gears, medical devices',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'Gutowski CIRP 2006',
@@ -197,6 +208,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 1.5, // MJ/kg - Simple mechanical process
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Cutting sheet materials using shaped dies',
+    useCases: 'Packaging boxes, labels, gaskets, leather goods, fabric patterns',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -207,6 +219,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg - Chemical process energy
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Material removal using chemical etchants',
+    useCases: 'Aircraft skins, printed circuit boards, decorative etching',
     hasWasteFactor: true,
     dataQuality: 1,
     source: 'IDEMAT 2024',
@@ -218,6 +231,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'General sheet metal bending and forming operations',
+    useCases: 'HVAC ducts, electrical boxes, furniture frames, brackets',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -228,6 +242,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Heating and forming plastic sheets over molds',
+    useCases: 'Food trays, clamshell packaging, refrigerator liners, kayaks',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -238,6 +253,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Rotational forming of sheet metal over mandrels',
+    useCases: 'Lampshades, cookware, satellite dishes, musical instruments',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -248,6 +264,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Forming using high-pressure hydraulic fluid',
+    useCases: 'Bicycle frames, automotive subframes, exhaust manifolds',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -258,6 +275,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 15, // MJ/kg - High temp process
     gwpFactor: ENERGY_TO_CARBON,
     description: 'High-temperature superplastic forming of aluminum alloys',
+    useCases: 'Aston Martin body panels, aircraft fairings, complex curves',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -268,6 +286,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 12, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Thermal cutting using oxygen and acetylene flame',
+    useCases: 'Scrap metal processing, demolition, shipbreaking, repair work',
     hasWasteFactor: true,
     dataQuality: 2,
     source: 'IDEMAT 2024',
@@ -279,6 +298,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2.5, // MJ/kg - Steam/heat bending
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Steam or heat bending of plywood sheets',
+    useCases: 'Eames chairs, skateboards, furniture curves, architectural elements',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -289,6 +309,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Hot pressing of plywood laminates',
+    useCases: 'Furniture panels, cabinetry, flooring, construction sheathing',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -303,6 +324,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3.5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Continuous extrusion of plastic profiles',
+    useCases: 'PVC pipes, window frames, drinking straws, cable insulation',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -313,6 +335,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 6, // MJ/kg - Higher forces required
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Hot or cold extrusion of metal profiles',
+    useCases: 'Aluminum window frames, heat sinks, railings, structural beams',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -323,6 +346,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Continuous pulling of fiber-reinforced composites through dies',
+    useCases: 'Fiberglass ladders, fishing rods, bridge decking, utility poles',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -333,6 +357,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2.5, // MJ/kg - Efficient continuous process
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Continuous bending of sheet metal through rollers',
+    useCases: 'Metal roofing, steel studs, automotive trim, shelving rails',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -343,6 +368,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Continuous rolling of plastic or rubber sheets',
+    useCases: 'Vinyl flooring, conveyor belts, raincoats, inflatable products',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -353,6 +379,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Extrusion and inflation of plastic film tubes',
+    useCases: 'Grocery bags, shrink wrap, agricultural film, trash bags',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -363,6 +390,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Drawing metal wire through progressive dies',
+    useCases: 'Electrical cables, springs, fencing, piano strings, jewelry wire',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -373,6 +401,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Reducing diameter of tubes or rods using rotary dies',
+    useCases: 'Automotive axles, gun barrels, antenna masts, medical tubing',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -383,6 +412,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 1.5, // MJ/kg - Low energy rotary cutting
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Rotary or slicing of wood veneers',
+    useCases: 'Furniture surfaces, plywood production, decorative panels',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -397,6 +427,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Inflating heated plastic into mold cavity',
+    useCases: 'Plastic bottles, fuel tanks, drums, watering cans',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -407,6 +438,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Combined injection and blow molding for bottles',
+    useCases: 'PET beverage bottles, pharmaceutical containers, cosmetic jars',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -417,6 +449,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4.5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Extruded parison blown into mold',
+    useCases: 'Milk jugs, detergent bottles, automotive ducting, toys',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -427,6 +460,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 12, // MJ/kg - Long cycle time, heating
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Rotating heated mold for hollow plastic parts',
+    useCases: 'Kayaks, playground equipment, water tanks, coolers',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -437,6 +471,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 6, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Dipping heated molds into liquid polymer',
+    useCases: 'Tool grips, medical gloves, balloons, protective caps',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -447,6 +482,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg - Including firing
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Casting ceramic slurry in porous molds',
+    useCases: 'Toilets, sinks, decorative ceramics, art pottery',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -457,6 +493,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 25, // MJ/kg - High temperature
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Manual or automated glass forming by blowing',
+    useCases: 'Light bulbs, art glass, laboratory glassware, ornaments',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -467,6 +504,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 18, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Automated pressing and blowing for glass containers',
+    useCases: 'Wine bottles, beer bottles, food jars, perfume bottles',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -477,6 +515,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 10, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Winding resin-impregnated fibers over mandrels',
+    useCases: 'Pressure vessels, rocket casings, golf club shafts, pipes',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -487,6 +526,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 25, // MJ/kg - High pressure, temperature
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Composite curing under pressure and heat',
+    useCases: 'Aircraft wings, F1 car bodies, tennis rackets, satellite parts',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -497,6 +537,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Vacuum-assisted resin transfer for composites',
+    useCases: 'Wind turbine blades, boat hulls, automotive panels',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -507,6 +548,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 10, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Casting in rotating molds for hollow parts',
+    useCases: 'Pipes, cylinder liners, brake drums, flywheels',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -517,6 +559,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 50, // MJ/kg - Electrochemical process
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Electrodeposition to form metal parts',
+    useCases: 'CD stampers, mold inserts, waveguides, precision meshes',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -527,6 +570,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Forming pulp fibers over mesh molds',
+    useCases: 'Egg cartons, cup holders, protective packaging, plant pots',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -541,6 +585,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 15, // MJ/kg - High temperature
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Heating powder compacts below melting point',
+    useCases: 'Powder metal gears, filters, magnets, tungsten carbide tools',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -551,6 +596,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 35, // MJ/kg - High pressure, temperature
     gwpFactor: ENERGY_TO_CARBON,
     description: 'High-pressure, high-temperature consolidation',
+    useCases: 'Turbine blades, hip implants, aerospace components',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -561,6 +607,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'High-pressure powder compaction at room temperature',
+    useCases: 'Ceramic blanks, spark plug insulators, refractory shapes',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -571,6 +618,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 6, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Pressing material in heated molds',
+    useCases: 'Electrical plugs, rubber seals, car bumpers, dinnerware',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -581,6 +629,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 7, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Forcing material from chamber into mold cavity',
+    useCases: 'IC chip encapsulation, electrical connectors, rubber boots',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -591,6 +640,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Expanding foam material in molds',
+    useCases: 'Car seats, mattresses, helmet liners, packaging inserts',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -601,6 +651,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Shaping metal by compressive force',
+    useCases: 'Crankshafts, connecting rods, wrenches, aircraft landing gear',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -611,6 +662,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 12, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Forging pre-sintered powder compacts',
+    useCases: 'Automotive connecting rods, transmission gears, valve seats',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -625,6 +677,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2.5, // MJ/kg - Gutowski 2006, Thiriez
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Plastic parts molded under heat and pressure',
+    useCases: 'LEGO bricks, phone cases, bottle caps, automotive dashboards',
     dataQuality: 3,
     source: 'Gutowski CIRP 2006',
   },
@@ -635,6 +688,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Mixing and injecting reactive polymers',
+    useCases: 'Car bumpers, fenders, office chair armrests, shoe soles',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -645,6 +699,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Injection molding with gas channels for hollow sections',
+    useCases: 'TV bezels, coat hangers, door handles, furniture legs',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -655,6 +710,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2.2, // MJ/kg - Reduced material, energy
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Microcellular foam injection molding',
+    useCases: 'Lightweight automotive parts, structural foam panels, pallets',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -665,6 +721,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Molding plastic around pre-placed inserts',
+    useCases: 'Power cord plugs, screwdriver handles, threaded fasteners',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -675,6 +732,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3.5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Molding material over existing substrate',
+    useCases: 'Toothbrush grips, power tool handles, razor handles',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -685,6 +743,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 30, // MJ/kg - Includes debinding, sintering
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Injection molding of metal powder feedstock',
+    useCases: 'Watch cases, orthodontic brackets, firearm parts, surgical tools',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -695,6 +754,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 35, // MJ/kg - Includes sintering
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Injection molding of ceramic powder feedstock',
+    useCases: 'Dental crowns, watch bezels, cutting inserts, sensor housings',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -705,6 +765,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 10, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'High-pressure casting in reusable metal molds',
+    useCases: 'Zinc door handles, aluminum housings, camera bodies',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -715,6 +776,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 12, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Rapid injection into metal dies under high pressure',
+    useCases: 'Tesla Gigapress underbody, engine blocks, transmission cases',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -725,6 +787,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 25, // MJ/kg - Multiple steps, lost wax
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Lost-wax precision casting for complex parts',
+    useCases: 'Turbine blades, golf club heads, jewelry, dental prosthetics',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -735,6 +798,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Casting in expendable sand molds',
+    useCases: 'Engine blocks, manhole covers, pipes, machinery bases',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -745,6 +809,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 9, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Gravity-fed metal mold casting',
+    useCases: 'Cylinder heads, wheels, cookware, structural components',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -755,6 +820,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 20, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Pressing molten glass into molds',
+    useCases: 'Glass lenses, prisms, headlight covers, decorative glass',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -769,6 +835,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 80, // MJ/kg - Slow process, heating
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Fused deposition modeling with thermoplastic filament',
+    useCases: 'Prototypes, jigs, fixtures, custom enclosures, hobbyist parts',
     dataQuality: 2,
     source: 'Gutowski 2017',
   },
@@ -779,6 +846,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 100, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'UV laser curing of photopolymer resin',
+    useCases: 'Dental aligners, jewelry patterns, hearing aids, miniatures',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -789,6 +857,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 120, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Laser sintering of powder bed materials',
+    useCases: 'Functional prototypes, hinges, snap-fits, end-use parts',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -799,6 +868,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 200, // MJ/kg - High energy laser, atmosphere control
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Direct metal laser sintering/melting',
+    useCases: 'Titanium implants, fuel nozzles, conformal cooling inserts',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -809,6 +879,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 40, // MJ/kg - Lower than laser processes
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Inkjet deposition of binder on powder bed',
+    useCases: 'Foundry sand cores, full-color models, metal parts, ceramics',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -819,6 +890,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 90, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Jetting and UV-curing photopolymer droplets',
+    useCases: 'Multi-material prototypes, anatomical models, overmold samples',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -829,6 +901,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 150, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Electron beam melting of metal powder in vacuum',
+    useCases: 'Orthopedic implants, aerospace structural parts',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -839,6 +912,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 15, // MJ/kg - Large scale, concrete
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Large-scale additive manufacturing for construction',
+    useCases: '3D printed houses, emergency shelters, architectural structures',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -853,6 +927,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 15, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Electrochemical oxide layer formation on aluminum',
+    useCases: 'iPhone enclosures, cookware, architectural panels, bike parts',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -863,6 +938,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 20, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Electrochemical surface smoothing',
+    useCases: 'Stainless steel appliances, medical instruments, food equipment',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -873,6 +949,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 35, // MJ/kg - High current density
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Electrodeposition of chromium layer',
+    useCases: 'Faucets, car trim, motorcycle parts, bathroom fixtures',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -883,6 +960,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg - Hot dip
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Zinc coating by hot dipping or electroplating',
+    useCases: 'Steel beams, guardrails, chain-link fencing, nails',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -893,6 +971,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Abrasive surface cleaning and texturing',
+    useCases: 'Building restoration, rust removal, glass etching, mold prep',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -903,6 +982,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 4, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Surface treatment for fatigue resistance',
+    useCases: 'Aircraft landing gear, springs, gears, crankshafts',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -913,6 +993,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 8, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Mechanical or chemical surface finishing',
+    useCases: 'Jewelry, watches, mirrors, stainless steel appliances',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -923,6 +1004,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 3, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Removal of burrs from machined edges',
+    useCases: 'Machined parts, stamped components, CNC parts, die-cut pieces',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -933,6 +1015,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 12, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Surface hardening by carburizing or nitriding',
+    useCases: 'Gears, camshafts, bearing races, drill bits',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -943,6 +1026,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 10, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Thermal processing for material properties',
+    useCases: 'Tool steel, springs, knives, automotive parts',
     dataQuality: 3,
     source: 'Ecoinvent v3.10',
   },
@@ -953,6 +1037,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 25, // MJ/kg - For marked area
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Surface marking and texturing with laser',
+    useCases: 'Serial numbers, barcodes, logos, personalized gifts',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -963,6 +1048,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Ink transfer through mesh stencil',
+    useCases: 'T-shirts, posters, circuit boards, appliance panels',
     dataQuality: 2,
     source: 'Ecoinvent v3.10',
   },
@@ -973,6 +1059,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 2.5, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Transfer printing for irregular surfaces',
+    useCases: 'Golf balls, pens, keyboard keys, medical devices',
     dataQuality: 1,
     source: 'IDEMAT 2024',
   },
@@ -983,6 +1070,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 30, // MJ/kg
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Spraying molten material onto surfaces',
+    useCases: 'Turbine blades, bridge components, cylinder bores',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
@@ -993,6 +1081,7 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     energy: 100, // MJ/kg - Vacuum process
     gwpFactor: ENERGY_TO_CARBON,
     description: 'Physical vapor deposition thin film coating',
+    useCases: 'Watch bezels, cutting tools, decorative hardware, eyeglass frames',
     dataQuality: 2,
     source: 'IDEMAT 2024',
   },
