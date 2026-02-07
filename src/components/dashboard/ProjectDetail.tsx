@@ -227,8 +227,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
     <div className="space-y-4 animate-fade-in">
       {/* Header with Project Name, Tabs, and Image */}
       <div className="flex items-start gap-4">
-        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl mt-1">
-          <ArrowLeft className="h-5 w-5" />
+        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl mt-1 h-12 w-12">
+          <ArrowLeft className="h-10 w-10" />
         </Button>
         
         {/* Left side: Title at top, Tabs at bottom - stretches to match image height */}
@@ -242,7 +242,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                   value={editedName}
                   onChange={(e) => setEditedName(e.target.value)}
                   onKeyDown={handleNameKeyDown}
-                  className="text-2xl font-bold h-10 max-w-md"
+                  className="text-5xl font-bold h-14 max-w-md"
                   maxLength={100}
                 />
                 <Button
@@ -264,7 +264,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               </div>
             ) : (
               <div className="flex items-center gap-2 group">
-                <h1 className="text-2xl font-bold text-foreground">{project.name}</h1>
+                <h1 className="text-5xl font-bold text-foreground">{project.name}</h1>
                 <button
                   onClick={handleStartEditing}
                   className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-0 group-hover:opacity-100"
