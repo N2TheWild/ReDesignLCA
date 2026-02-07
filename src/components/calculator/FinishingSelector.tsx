@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Paintbrush, Check, ChevronsUpDown, Search } from 'lucide-react';
+import { Paintbrush, Check, ChevronsUpDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import {
   finishingCategoryLabels,
@@ -12,6 +13,17 @@ import {
   getFinishingsByCategory,
   getFinishingById,
 } from '@/data/finishing';
+
+type AreaUnit = 'm²' | 'ft²' | 'in²';
+
+const areaConversions: Record<AreaUnit, number> = {
+  'm²': 1,
+  'ft²': 10.7639, // 1 m² = 10.7639 ft²
+  'in²': 1550.0031, // 1 m² = 1550.0031 in²
+};
+
+const convertFromM2 = (m2: number, unit: AreaUnit): number => m2 * areaConversions[unit];
+const convertToM2 = (value: number, unit: AreaUnit): number => value / areaConversions[unit];
 
 interface FinishingSelectorProps {
   coatingId: string | null;
@@ -29,7 +41,18 @@ export const FinishingSelector = ({
   compact = false,
 }: FinishingSelectorProps) => {
   const [open, setOpen] = useState(false);
+  const [areaUnit, setAreaUnit] = useState<AreaUnit>('m²');
   const selectedCoating = coatingId ? getFinishingById(coatingId) : null;
+
+  // Display value in selected unit (surfaceArea is always stored in m²)
+  const displayValue = surfaceArea > 0 ? convertFromM2(surfaceArea, areaUnit) : '';
+
+  const handleAreaInputChange = (inputValue: string) => {
+    const numValue = Number(inputValue) || 0;
+    // Convert input back to m² for storage
+    const m2Value = convertToM2(numValue, areaUnit);
+    onSurfaceAreaChange(m2Value);
+  };
 
   // Get all coatings grouped by category for the command list
   const groupedCoatings = useMemo(() => {
@@ -98,18 +121,30 @@ export const FinishingSelector = ({
           </Popover>
         </div>
         
-        <div className="w-28">
-          <Label className="text-xs text-muted-foreground mb-1.5 block">Area (m²)</Label>
-          <Input
-            type="number"
-            value={surfaceArea || ''}
-            onChange={(e) => onSurfaceAreaChange(Number(e.target.value) || 0)}
-            placeholder="0.00"
-            min={0}
-            step={0.01}
-            className="h-9 text-sm"
-            disabled={!coatingId || coatingId === 'none'}
-          />
+        <div className="flex items-end gap-1.5">
+          <div className="w-20">
+            <Label className="text-xs text-muted-foreground mb-1.5 block">Area</Label>
+            <Input
+              type="number"
+              value={typeof displayValue === 'number' ? displayValue.toFixed(areaUnit === 'in²' ? 1 : 2) : ''}
+              onChange={(e) => handleAreaInputChange(e.target.value)}
+              placeholder="0.00"
+              min={0}
+              step={0.01}
+              className="h-9 text-sm"
+              disabled={!coatingId || coatingId === 'none'}
+            />
+          </div>
+          <Select value={areaUnit} onValueChange={(v) => setAreaUnit(v as AreaUnit)}>
+            <SelectTrigger className="h-9 w-16 text-xs px-2">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="m²">m²</SelectItem>
+              <SelectItem value="ft²">ft²</SelectItem>
+              <SelectItem value="in²">in²</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
     );
@@ -190,16 +225,29 @@ export const FinishingSelector = ({
         </div>
 
         <div>
-          <Label className="text-sm text-muted-foreground mb-2 block">Surface Area (m²)</Label>
-          <Input
-            type="number"
-            value={surfaceArea || ''}
-            onChange={(e) => onSurfaceAreaChange(Number(e.target.value) || 0)}
-            placeholder="Enter surface area..."
-            min={0}
-            step={0.01}
-            disabled={!coatingId || coatingId === 'none'}
-          />
+          <Label className="text-sm text-muted-foreground mb-2 block">Surface Area</Label>
+          <div className="flex gap-2">
+            <Input
+              type="number"
+              value={typeof displayValue === 'number' ? displayValue.toFixed(areaUnit === 'in²' ? 1 : 2) : ''}
+              onChange={(e) => handleAreaInputChange(e.target.value)}
+              placeholder="Enter surface area..."
+              min={0}
+              step={0.01}
+              disabled={!coatingId || coatingId === 'none'}
+              className="flex-1"
+            />
+            <Select value={areaUnit} onValueChange={(v) => setAreaUnit(v as AreaUnit)}>
+              <SelectTrigger className="w-20">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="m²">m²</SelectItem>
+                <SelectItem value="ft²">ft²</SelectItem>
+                <SelectItem value="in²">in²</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
           <p className="text-xs text-muted-foreground mt-1.5">
             Total coated surface area for this component
           </p>
