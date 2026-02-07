@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useEffect } from 'react';
-import { Ship, TrainFront, Truck, Plane, Leaf, Zap, ChevronDown, Plus } from 'lucide-react';
+import { Ship, TrainFront, Truck, Plane, Leaf, Zap, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -196,7 +196,6 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
           size="lg"
           className="w-full font-bold text-base justify-center"
         >
-          <Plus className="h-5 w-5 mr-2" />
           Transportation
           <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </Button>

@@ -14,7 +14,7 @@
    TooltipProvider,
    TooltipTrigger,
  } from '@/components/ui/tooltip';
- import { ChevronDown, Plus } from 'lucide-react';
+ import { ChevronDown } from 'lucide-react';
  
  interface LifeExpectancyInputProps {
    value: number | null;
@@ -56,7 +56,6 @@
             size="lg"
             className="w-full font-bold text-base justify-center"
           >
-            <Plus className="h-5 w-5 mr-2" />
             Life Expectancy
             <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
           </Button>

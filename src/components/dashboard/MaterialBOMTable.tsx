@@ -307,7 +307,6 @@ export const MaterialBOMTable = ({
             size="lg"
             className="w-full font-bold text-base justify-center"
           >
-            <Plus className="h-5 w-5 mr-2" />
             Materials
             {materials.length > 0 && (
               <span className="text-xs opacity-80 ml-1">
