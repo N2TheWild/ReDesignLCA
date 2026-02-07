@@ -208,11 +208,11 @@ export const StretchGoalDesign = ({
         <Button
           variant="lime"
           size="lg"
-          className="w-full font-bold text-base justify-center"
+          className="w-full font-bold text-2xl py-6 justify-center"
         >
-          <Plus className="h-5 w-5 mr-2" />
+          <Plus className="h-6 w-6 mr-3" />
           Stretch Goal Design
-          <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`h-5 w-5 ml-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </Button>
       </CollapsibleTrigger>
 
