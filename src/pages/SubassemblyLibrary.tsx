@@ -18,6 +18,7 @@ import { useSubassemblyLibrary, Subassembly } from '@/hooks/useSubassemblies';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getSubassemblyImage } from '@/data/subassemblyImages';
 
 const categoryOrder = [
   'electrical',
@@ -100,6 +101,8 @@ function DataSourceIndicator({ source }: { source: string | null }) {
 
 // Subassembly Card
 function SubassemblyCard({ subassembly, onClick }: { subassembly: Subassembly; onClick: () => void }) {
+  const subassemblyImage = getSubassemblyImage(subassembly.name, subassembly.category);
+
   return (
     <button
       onClick={onClick}
@@ -108,9 +111,19 @@ function SubassemblyCard({ subassembly, onClick }: { subassembly: Subassembly; o
         "transition-all hover:border-foreground focus:outline-none focus:border-primary"
       )}
     >
-      {/* Header with icon */}
-      <div className="relative h-20 w-full overflow-hidden border-b border-foreground/20 bg-secondary/50 flex items-center justify-center">
-        <Box className="h-8 w-8 text-muted-foreground/50" />
+      {/* Header with image */}
+      <div className="relative h-24 w-full overflow-hidden border-b border-foreground/20">
+        {subassemblyImage ? (
+          <img 
+            src={subassemblyImage} 
+            alt={subassembly.name}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-secondary/50 flex items-center justify-center">
+            <Box className="h-8 w-8 text-muted-foreground/50" />
+          </div>
+        )}
         <div className="absolute bottom-2 right-2">
           <div className="bg-background/80 backdrop-blur-sm rounded px-1.5 py-0.5">
             <DataSourceIndicator source={subassembly.data_source} />
