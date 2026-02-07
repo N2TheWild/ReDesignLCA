@@ -159,7 +159,7 @@ export function MetricsComparisonChart({
               <div className="space-y-2">
                 {/* Material A Bar */}
                 <div className="flex items-center gap-3">
-                  <div className="w-20 text-xs text-muted-foreground truncate">
+                  <div className="w-40 text-xs text-muted-foreground truncate">
                     {materialA?.name || 'A'}
                   </div>
                   <div className="flex-1 h-8 bg-muted/50 rounded-lg overflow-hidden relative">
@@ -177,7 +177,7 @@ export function MetricsComparisonChart({
                 
                 {/* Material B Bar */}
                 <div className="flex items-center gap-3">
-                  <div className="w-20 text-xs text-muted-foreground truncate">
+                  <div className="w-40 text-xs text-muted-foreground truncate">
                     {materialB?.name || 'B'}
                   </div>
                   <div className="flex-1 h-8 bg-muted/50 rounded-lg overflow-hidden relative">
