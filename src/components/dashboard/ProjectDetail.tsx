@@ -277,7 +277,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         
         {/* Design Image - top right, shows based on active tab */}
         {activeTab !== 'validation' && (
-          <div className="flex-shrink-0 w-28">
+          <div className="flex-shrink-0 w-48">
             <DesignImageUploader
               projectId={projectId}
               tabType={activeTab}
