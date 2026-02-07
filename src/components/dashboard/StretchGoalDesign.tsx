@@ -76,6 +76,7 @@ export const StretchGoalDesign = ({
   const [localPower, setLocalPower] = useState<string>(usePhase?.powerWatts?.toString() || '');
   const [localHours, setLocalHours] = useState<string>(usePhase?.hoursPerDay?.toString() || '');
   const [localGridId, setLocalGridId] = useState<string>(usePhase?.gridIntensityId || 'world-avg');
+  const [timeUnit, setTimeUnit] = useState<'hours' | 'minutes'>('hours');
 
   // Local state for end of life
   const [localLandfill, setLocalLandfill] = useState<number>(endOfLife?.landfillPercent ?? 50);
@@ -147,7 +148,10 @@ export const StretchGoalDesign = ({
 
   const handleUsePhaseBlur = () => {
     const powerNum = parseFloat(localPower);
-    const hoursNum = parseFloat(localHours);
+    const timeNum = parseFloat(localHours);
+    
+    // Convert to hours if in minutes
+    const hoursNum = timeUnit === 'minutes' ? timeNum / 60 : timeNum;
 
     if (!isNaN(powerNum) && powerNum > 0 && !isNaN(hoursNum) && hoursNum > 0) {
       onUsePhaseChange({
@@ -158,6 +162,19 @@ export const StretchGoalDesign = ({
     } else if (localPower === '' && localHours === '') {
       onUsePhaseChange(null);
     }
+  };
+
+  const handleTimeUnitChange = (newUnit: 'hours' | 'minutes') => {
+    const currentValue = parseFloat(localHours);
+    if (!isNaN(currentValue) && currentValue > 0) {
+      // Convert the displayed value
+      if (timeUnit === 'hours' && newUnit === 'minutes') {
+        setLocalHours((currentValue * 60).toString());
+      } else if (timeUnit === 'minutes' && newUnit === 'hours') {
+        setLocalHours((currentValue / 60).toString());
+      }
+    }
+    setTimeUnit(newUnit);
   };
 
   const handleGridChange = (gridId: string) => {
@@ -239,23 +256,31 @@ export const StretchGoalDesign = ({
               </div>
             </div>
 
-            {/* Hours per Day */}
+            {/* Time per Day */}
             <div className="space-y-2">
-              <Label className="text-sm text-muted-foreground">Usage Hours / Day</Label>
+              <Label className="text-sm text-muted-foreground">Usage Time / Day</Label>
               <div className="flex items-center gap-2">
                 <Input
                   type="number"
                   value={localHours}
                   onChange={(e) => setLocalHours(e.target.value)}
                   onBlur={handleUsePhaseBlur}
-                  placeholder="e.g., 8"
+                  placeholder={timeUnit === 'hours' ? 'e.g., 8' : 'e.g., 480'}
                   className="bg-background"
                   min={0}
-                  max={24}
-                  step={0.5}
+                  max={timeUnit === 'hours' ? 24 : 1440}
+                  step={timeUnit === 'hours' ? 0.5 : 15}
                   disabled={isLoading}
                 />
-                <span className="text-sm text-muted-foreground w-8">hrs</span>
+                <Select value={timeUnit} onValueChange={(v) => handleTimeUnitChange(v as 'hours' | 'minutes')} disabled={isLoading}>
+                  <SelectTrigger className="w-20 bg-background">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-popover">
+                    <SelectItem value="hours">hrs</SelectItem>
+                    <SelectItem value="minutes">min</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
