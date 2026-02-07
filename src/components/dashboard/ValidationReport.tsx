@@ -245,9 +245,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                 )}
               </div>
               
-              <div className={`text-4xl md:text-5xl font-bold mb-2 ${
-                isPositive ? 'text-primary' : improvement < 0 ? 'text-destructive' : 'text-foreground'
-              }`}>
+              <div className="text-4xl md:text-5xl font-bold mb-2 text-muted-foreground">
                 {isPositive ? '↓' : improvement < 0 ? '↑' : ''}{Math.abs(improvement).toFixed(1)}%
               </div>
               
