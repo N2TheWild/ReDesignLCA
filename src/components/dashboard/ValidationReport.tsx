@@ -950,7 +950,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
               <Paintbrush className="h-5 w-5 text-impact-water" />
             </div>
             <h3 className="text-lg font-bold text-foreground uppercase tracking-wide">
-              Finishing Impact — I<sub>finishing</sub>
+              Finishing Impact
             </h3>
           </div>
           
