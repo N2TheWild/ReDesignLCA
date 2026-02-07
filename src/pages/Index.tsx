@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Cigarette, Equal, ArrowLeftRight } from 'lucide-react';
 import { materials } from '@/data/materials';
-import { MaterialComparisonCard } from '@/components/calculator/MaterialComparisonCard';
+import { MaterialComparisonInputCard } from '@/components/calculator/MaterialComparisonInputCard';
+import { MetricsComparisonChart } from '@/components/calculator/MetricsComparisonChart';
 import { ComparisonSummary } from '@/components/calculator/ComparisonSummary';
 import splashHero from '@/assets/splash-hero.png';
 
@@ -58,9 +59,9 @@ const Index = () => {
             </div>
           </div>
   
-          {/* Side-by-Side Comparison */}
-          <div className="grid gap-6 lg:grid-cols-2 mb-8">
-            <MaterialComparisonCard
+          {/* Side-by-Side Material Inputs */}
+          <div className="grid gap-6 lg:grid-cols-2 mb-6">
+            <MaterialComparisonInputCard
               label="Material A"
               variant="a"
               selectedMaterialId={materialAId}
@@ -68,13 +69,23 @@ const Index = () => {
               weight={weightA}
               onWeightChange={setWeightA}
             />
-            <MaterialComparisonCard
+            <MaterialComparisonInputCard
               label="Material B"
               variant="b"
               selectedMaterialId={materialBId}
               onMaterialChange={setMaterialBId}
               weight={weightB}
               onWeightChange={setWeightB}
+            />
+          </div>
+
+          {/* Metrics Comparison Chart */}
+          <div className="mb-8">
+            <MetricsComparisonChart
+              materialAId={materialAId}
+              materialBId={materialBId}
+              weightA={weightA}
+              weightB={weightB}
             />
           </div>
 
