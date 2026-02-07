@@ -98,7 +98,7 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="E.G., SMARTPHONE_ENCLOSURE_REDESIGN"
-                  className="h-12 border-2 border-foreground rounded-none font-mono uppercase focus:border-primary"
+                  className="h-12 border-2 border-foreground rounded-none font-mono uppercase focus:border-foreground"
                 />
               </div>
               <div className="grid gap-2">
@@ -109,7 +109,7 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="BRIEF DESCRIPTION OF PROJECT GOALS..."
                   rows={3}
-                  className="border-2 border-foreground rounded-none font-mono uppercase focus:border-primary resize-none"
+                  className="border-2 border-foreground rounded-none font-mono uppercase focus:border-foreground resize-none"
                 />
               </div>
             </div>
@@ -125,7 +125,7 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
               <Button 
                 type="submit" 
                 disabled={createProject.isPending}
-                className="btn-industrial-orange rounded-none"
+                className="bg-foreground text-background hover:bg-foreground/90 rounded-none font-bold uppercase"
               >
                 {createProject.isPending ? 'CREATING...' : 'CREATE_PROJECT'}
               </Button>
