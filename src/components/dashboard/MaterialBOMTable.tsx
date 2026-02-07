@@ -127,7 +127,7 @@ export const MaterialBOMTable = ({
   transportation,
   onTransportationChange,
 }: MaterialBOMTableProps) => {
-  const [isTableOpen, setIsTableOpen] = useState(false);
+  const [isTableOpen, setIsTableOpen] = useState(true);
   const [isAdding, setIsAdding] = useState(false);
   const [newMaterialId, setNewMaterialId] = useState('');
   const [newWeight, setNewWeight] = useState(1);
