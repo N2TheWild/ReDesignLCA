@@ -214,12 +214,7 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
               <Select value={modeId} onValueChange={handleModeChange}>
                 <SelectTrigger className="bg-background">
                   <SelectValue>
-                    {selectedMode && (
-                      <span className="flex items-center gap-2">
-                        {getIcon(selectedMode.icon, 'h-4 w-4')}
-                        {selectedMode.name}
-                      </span>
-                    )}
+                    {selectedMode && selectedMode.name}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent className="bg-card border-border z-50">
