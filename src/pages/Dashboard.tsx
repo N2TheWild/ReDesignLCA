@@ -114,7 +114,7 @@ const Dashboard = () => {
                     <Leaf className="h-6 w-6 text-white" />
                   </div>
                 )}
-                <p className="text-sm text-white/80 mt-2">Carbon Reduction</p>
+                <p className="text-sm font-bold text-white/80 mt-2">Carbon Reduction</p>
               </div>
               <div className="text-center">
                 {metrics && metrics.materialsAnalyzed > 0 ? (
@@ -126,7 +126,7 @@ const Dashboard = () => {
                     <Layers className="h-6 w-6 text-white" />
                   </div>
                 )}
-                <p className="text-sm text-white/80 mt-2">Materials Analyzed</p>
+                <p className="text-sm font-bold text-white/80 mt-2">Materials Analyzed</p>
               </div>
               <div className="text-center">
                 {metrics?.hasProposedData && metrics.co2Saved > 0 ? (
@@ -138,7 +138,7 @@ const Dashboard = () => {
                     <Cloud className="h-6 w-6 text-white" />
                   </div>
                 )}
-                <p className="text-sm text-white/80 mt-2">kg CO₂ Saved</p>
+                <p className="text-sm font-bold text-white/80 mt-2">kg CO₂ Saved</p>
               </div>
               <div className="text-center">
                 {metrics?.hasProposedData && metrics.energySaved > 0 ? (
@@ -150,7 +150,7 @@ const Dashboard = () => {
                     <Zap className="h-6 w-6 text-white" />
                   </div>
                 )}
-                <p className="text-sm text-white/80 mt-2">MJ Energy Saved</p>
+                <p className="text-sm font-bold text-white/80 mt-2">MJ Energy Saved</p>
               </div>
             </div>
           </div>
