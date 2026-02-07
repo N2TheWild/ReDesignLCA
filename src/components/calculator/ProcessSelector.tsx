@@ -116,7 +116,7 @@ export const ProcessSelector = ({
               Add Process
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-72 p-0" align="start">
+          <PopoverContent className="w-96 p-0" align="start">
             <ScrollArea className="h-80">
               <div className="p-2 space-y-1">
                 {categoryOrder.map((categoryId) => {
