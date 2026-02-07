@@ -150,13 +150,17 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          legacy_end_of_life: Json | null
           legacy_image_url: string | null
           legacy_life_expectancy: number | null
           legacy_transportation: Json | null
+          legacy_use_phase: Json | null
           name: string
+          proposed_end_of_life: Json | null
           proposed_image_url: string | null
           proposed_life_expectancy: number | null
           proposed_transportation: Json | null
+          proposed_use_phase: Json | null
           updated_at: string
           user_id: string | null
         }
@@ -164,13 +168,17 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          legacy_end_of_life?: Json | null
           legacy_image_url?: string | null
           legacy_life_expectancy?: number | null
           legacy_transportation?: Json | null
+          legacy_use_phase?: Json | null
           name: string
+          proposed_end_of_life?: Json | null
           proposed_image_url?: string | null
           proposed_life_expectancy?: number | null
           proposed_transportation?: Json | null
+          proposed_use_phase?: Json | null
           updated_at?: string
           user_id?: string | null
         }
@@ -178,13 +186,17 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          legacy_end_of_life?: Json | null
           legacy_image_url?: string | null
           legacy_life_expectancy?: number | null
           legacy_transportation?: Json | null
+          legacy_use_phase?: Json | null
           name?: string
+          proposed_end_of_life?: Json | null
           proposed_image_url?: string | null
           proposed_life_expectancy?: number | null
           proposed_transportation?: Json | null
+          proposed_use_phase?: Json | null
           updated_at?: string
           user_id?: string | null
         }

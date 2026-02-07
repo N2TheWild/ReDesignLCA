@@ -3,7 +3,7 @@ import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck, Pencil, Check, X 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial, TransportationConfig } from '@/hooks/useProjects';
+import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial, TransportationConfig, UsePhaseConfig, EndOfLifeConfig } from '@/hooks/useProjects';
 import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
 import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
@@ -114,6 +114,30 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
       refetchProject();
     } catch (error) {
       console.error('Failed to update transportation:', error);
+    }
+  };
+
+  const handleUsePhaseChange = async (tabType: 'legacy' | 'proposed', config: UsePhaseConfig | null) => {
+    try {
+      const updateData = tabType === 'legacy' 
+        ? { id: projectId, legacy_use_phase: config }
+        : { id: projectId, proposed_use_phase: config };
+      await updateProject.mutateAsync(updateData);
+      refetchProject();
+    } catch (error) {
+      console.error('Failed to update use phase:', error);
+    }
+  };
+
+  const handleEndOfLifeChange = async (tabType: 'legacy' | 'proposed', config: EndOfLifeConfig | null) => {
+    try {
+      const updateData = tabType === 'legacy' 
+        ? { id: projectId, legacy_end_of_life: config }
+        : { id: projectId, proposed_end_of_life: config };
+      await updateProject.mutateAsync(updateData);
+      refetchProject();
+    } catch (error) {
+      console.error('Failed to update end of life:', error);
     }
   };
 
@@ -384,6 +408,10 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               onLifeExpectancyChange={(years) => handleLifeExpectancyChange('legacy', years)}
               transportation={project?.legacy_transportation}
               onTransportationChange={(config) => handleTransportationChange('legacy', config)}
+              usePhase={project?.legacy_use_phase}
+              onUsePhaseChange={(config) => handleUsePhaseChange('legacy', config)}
+              endOfLife={project?.legacy_end_of_life}
+              onEndOfLifeChange={(config) => handleEndOfLifeChange('legacy', config)}
             />
           </div>
         </TabsContent>
@@ -410,6 +438,10 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               onLifeExpectancyChange={(years) => handleLifeExpectancyChange('proposed', years)}
               transportation={project?.proposed_transportation}
               onTransportationChange={(config) => handleTransportationChange('proposed', config)}
+              usePhase={project?.proposed_use_phase}
+              onUsePhaseChange={(config) => handleUsePhaseChange('proposed', config)}
+              endOfLife={project?.proposed_end_of_life}
+              onEndOfLifeChange={(config) => handleEndOfLifeChange('proposed', config)}
             />
           </div>
         </TabsContent>
