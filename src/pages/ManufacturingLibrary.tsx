@@ -332,7 +332,7 @@ export default function ManufacturingLibrary() {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
             Manufacturing Processes
           </h1>
-          <p className="text-primary-foreground/80 mt-4 max-w-xl">
+          <p className="text-primary-foreground/80 font-bold mt-4 max-w-xl">
             {manufacturingProcesses.length}+ processes with energy & carbon data
           </p>
           <div className="mt-6 flex items-center gap-4">
