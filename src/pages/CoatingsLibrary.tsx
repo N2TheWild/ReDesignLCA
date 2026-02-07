@@ -440,7 +440,7 @@ export default function CoatingsLibrary() {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
                 Coatings Library
               </h1>
-              <p className="text-primary-foreground font-bold mt-4 max-w-xl">
+              <p className="text-white font-bold mt-4 max-w-xl">
                 {finishingCoatings.length - 1} coatings with environmental impact data
               </p>
             </div>
