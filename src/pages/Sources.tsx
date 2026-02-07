@@ -576,17 +576,17 @@ const Sources = () => {
         </CollapsibleSection>
 
         {/* Disclaimer */}
-        <div className="bento-box border-warning/30 bg-warning/5">
+        <div className="rounded-2xl bg-primary p-6">
           <div className="flex gap-4">
             <div className="h-fit">
-              <AlertTriangle className="h-6 w-6 text-warning" />
+              <AlertTriangle className="h-6 w-6 text-primary-foreground" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-foreground mb-2">Disclaimer</h4>
-              <p className="text-muted-foreground leading-relaxed">
-                This tool is intended for <strong className="text-foreground">comparative design validation</strong> and "What-If" scenario modeling. 
+              <h4 className="text-lg font-bold text-primary-foreground mb-2">Disclaimer</h4>
+              <p className="text-primary-foreground/90 leading-relaxed">
+                This tool is intended for <strong className="text-primary-foreground">comparative design validation</strong> and "What-If" scenario modeling. 
                 While we utilize industry-standard factors, results should be used to identify environmental "hotspots" 
-                rather than as a final certified <strong className="text-foreground">Environmental Product Declaration (EPD)</strong>.
+                rather than as a final certified <strong className="text-primary-foreground">Environmental Product Declaration (EPD)</strong>.
               </p>
             </div>
           </div>
