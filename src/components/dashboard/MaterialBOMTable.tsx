@@ -304,21 +304,17 @@ export const MaterialBOMTable = ({
         <CollapsibleTrigger asChild>
           <Button
             variant="lime"
-            className="w-full justify-center font-bold"
+            size="lg"
+            className="w-full font-bold text-base justify-center"
           >
-            <span className="flex items-center gap-2">
-              Materials
-              {materials.length > 0 && (
-                <span className="text-xs opacity-80">
-                  ({materials.length} item{materials.length !== 1 ? 's' : ''})
-                </span>
-              )}
-            </span>
-            {isTableOpen ? (
-              <ChevronDown className="h-4 w-4 ml-2" />
-            ) : (
-              <ChevronRight className="h-4 w-4 ml-2" />
+            <Plus className="h-5 w-5 mr-2" />
+            Materials
+            {materials.length > 0 && (
+              <span className="text-xs opacity-80 ml-1">
+                ({materials.length})
+              </span>
             )}
+            <ChevronDown className={`h-4 w-4 ml-2 transition-transform ${isTableOpen ? 'rotate-180' : ''}`} />
           </Button>
         </CollapsibleTrigger>
 
