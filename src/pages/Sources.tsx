@@ -26,14 +26,12 @@ const LaTeX = ({ formula, displayMode = true }: { formula: string; displayMode?:
 // Collapsible Section Component
 const CollapsibleSection = ({ 
   icon: Icon, 
-  iconBgColor, 
   iconColor, 
   title, 
   children, 
   defaultOpen = false 
 }: { 
   icon: React.ElementType; 
-  iconBgColor: string; 
   iconColor: string; 
   title: string; 
   children: React.ReactNode;
@@ -44,14 +42,12 @@ const CollapsibleSection = ({
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger className="w-full">
-        <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-card border border-border hover:bg-muted/50 transition-colors cursor-pointer">
+        <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-foreground border border-border hover:bg-foreground/90 transition-colors cursor-pointer">
           <div className="flex items-center gap-4">
-            <div className={`rounded-2xl ${iconBgColor} p-3`}>
-              <Icon className={`h-7 w-7 ${iconColor}`} />
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-left">{title}</h2>
+            <Icon className={`h-7 w-7 ${iconColor}`} />
+            <h2 className="text-2xl md:text-3xl font-bold text-background text-left">{title}</h2>
           </div>
-          <ChevronDown className={`h-6 w-6 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`h-6 w-6 text-background/70 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
         </div>
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-4 space-y-6">
@@ -70,15 +66,19 @@ const Sources = () => {
         keywords="LCA methodology, ISO 14040, ISO 14044, life cycle assessment standards, environmental impact calculation, ICE database, IDEMAT, Ecoinvent, embodied carbon methodology, LCA data sources, carbon footprint calculation"
         canonicalPath="/sources"
       />
-      <div className="min-h-screen bg-background">
-
-      <main className="container max-w-5xl px-4 py-12 space-y-6 animate-fade-in">
+      <div className="min-h-screen bg-background relative">
+        {/* Full page splash background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10 pointer-events-none"
+          style={{ backgroundImage: 'url(/library-header-texture.png)' }}
+        />
+        
+      <main className="container max-w-5xl px-4 py-12 space-y-6 animate-fade-in relative z-10">
         
         {/* Hurdles for Closing The Loop */}
         <CollapsibleSection
           icon={AlertTriangle}
-          iconBgColor="bg-destructive/20"
-          iconColor="text-destructive"
+          iconColor="text-background"
           title="Hurdles for Closing The Loop"
         >
           <div className="bento-box border-destructive/30">
@@ -130,8 +130,7 @@ const Sources = () => {
         {/* Strategies for Designing for Circularity - Separate Section */}
         <CollapsibleSection
           icon={Recycle}
-          iconBgColor="bg-primary/20"
-          iconColor="text-primary"
+          iconColor="text-background"
           title="Strategies for Designing for Circularity"
         >
           <div className="bento-box border-primary/30">
@@ -191,8 +190,7 @@ const Sources = () => {
         {/* Methodology Overview */}
         <CollapsibleSection
           icon={Scale}
-          iconBgColor="bg-primary/20"
-          iconColor="text-primary"
+          iconColor="text-background"
           title="About the Calculations & Methodology"
         >
           <div className="bento-box">
@@ -209,8 +207,7 @@ const Sources = () => {
         {/* The Calculation Formula */}
         <CollapsibleSection
           icon={FlaskConical}
-          iconBgColor="bg-info/20"
-          iconColor="text-info"
+          iconColor="text-background"
           title="The Calculation Formula"
         >
           <div className="bento-box">
@@ -343,8 +340,7 @@ const Sources = () => {
         {/* Data Sources */}
         <CollapsibleSection
           icon={Database}
-          iconBgColor="bg-impact-toxicity/20"
-          iconColor="text-impact-toxicity"
+          iconColor="text-background"
           title="Data Sources & References"
         >
           <p className="text-lg text-muted-foreground">
