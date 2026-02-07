@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Cigarette, Equal, ArrowLeftRight } from 'lucide-react';
 import { materials } from '@/data/materials';
 import { MaterialComparisonCard } from '@/components/calculator/MaterialComparisonCard';
@@ -10,6 +10,11 @@ const Index = () => {
   const [materialBId, setMaterialBId] = useState<string>('');
   const [weightA, setWeightA] = useState<number>(1);
   const [weightB, setWeightB] = useState<number>(1);
+
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
