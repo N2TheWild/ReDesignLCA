@@ -215,7 +215,7 @@
 
   /* Large display metrics */
   .hero-metric {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-none;
+    @apply text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none;
   }
 
   /* Small label text */
