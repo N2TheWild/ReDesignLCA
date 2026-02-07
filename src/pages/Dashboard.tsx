@@ -7,6 +7,7 @@ import { useProjectsMetrics } from '@/hooks/useProjectsMetrics';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';
 import { ProjectDetail } from '@/components/dashboard/ProjectDetail';
+import splashHero from '@/assets/splash-hero.png';
 
 const Dashboard = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
@@ -61,85 +62,103 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="container max-w-5xl mx-auto px-6 py-12">
-        {/* Hero Section - Clean Corporate */}
-        <div className="mb-16">
-          <div className="rounded-2xl bg-primary p-8 md:p-12 relative overflow-hidden">
-            {/* Organic curve decoration */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary-foreground/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary-foreground/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-            
-            <div className="relative z-10">
-              <span className="code-label text-primary-foreground/70 block mb-4">Platform</span>
-              <div className="flex items-baseline gap-3 mb-6">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
-                  ReDesign LCA
-                </h1>
-                <span className="text-xs font-bold uppercase tracking-widest px-2 py-1 bg-primary-foreground/20 text-primary-foreground rounded">
-                  Beta
-                </span>
-              </div>
+      {/* Hero Section with Background Image */}
+      <div className="relative">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-accent"
+          style={{ backgroundImage: `url(${splashHero})` }}
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/30" />
+        
+        {/* Content over background */}
+        <div className="relative z-10">
+          <div className="container max-w-5xl mx-auto px-6 pt-12 pb-16">
+            {/* Hero Section - Clean Corporate */}
+            <div className="mb-16">
+              <div className="rounded-2xl bg-primary p-8 md:p-12 relative overflow-hidden">
+                {/* Organic curve decoration */}
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-foreground/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+                <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary-foreground/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+                
+                <div className="relative z-10">
+                  <span className="code-label text-primary-foreground/70 block mb-4">Platform</span>
+                  <div className="flex items-baseline gap-3 mb-6">
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
+                      ReDesign LCA
+                    </h1>
+                    <span className="text-xs font-bold uppercase tracking-widest px-2 py-1 bg-primary-foreground/20 text-primary-foreground rounded">
+                      Beta
+                    </span>
+                  </div>
 
-              <p className="text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
-                The intuitive Life Cycle Assessment Tool for designers and engineers. Measure, analyze, and reduce the environmental impact of your products by creating a product BOM, or compare an existing product.
-              </p>
-              
-              <CreateProjectDialog onProjectCreated={(id) => setSelectedProjectId(id)} />
+                  <p className="text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
+                    The intuitive Life Cycle Assessment Tool for designers and engineers. Measure, analyze, and reduce the environmental impact of your products by creating a product BOM, or compare an existing product.
+                  </p>
+                  
+                  <CreateProjectDialog onProjectCreated={(id) => setSelectedProjectId(id)} />
+                </div>
+              </div>
+            </div>
+
+            {/* Stats Grid - Show real metrics when data exists */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="text-center">
+                {metrics?.hasProposedData ? (
+                  <span className="hero-metric text-white">{formatMetricValue(metrics.carbonReduction, 'percent')}</span>
+                ) : projects.length > 0 ? (
+                  <span className="hero-metric text-white">—</span>
+                ) : (
+                  <div className="w-12 h-12 mx-auto rounded-xl bg-white/20 flex items-center justify-center">
+                    <Leaf className="h-6 w-6 text-white" />
+                  </div>
+                )}
+                <p className="text-sm text-white/80 mt-2">Carbon Reduction</p>
+              </div>
+              <div className="text-center">
+                {metrics && metrics.materialsAnalyzed > 0 ? (
+                  <span className="hero-metric text-white">{metrics.materialsAnalyzed}</span>
+                ) : projects.length > 0 ? (
+                  <span className="hero-metric text-white">—</span>
+                ) : (
+                  <div className="w-12 h-12 mx-auto rounded-xl bg-white/20 flex items-center justify-center">
+                    <Layers className="h-6 w-6 text-white" />
+                  </div>
+                )}
+                <p className="text-sm text-white/80 mt-2">Materials Analyzed</p>
+              </div>
+              <div className="text-center">
+                {metrics?.hasProposedData && metrics.co2Saved > 0 ? (
+                  <span className="hero-metric text-white">{formatMetricValue(metrics.co2Saved, 'number')}</span>
+                ) : projects.length > 0 ? (
+                  <span className="hero-metric text-white">—</span>
+                ) : (
+                  <div className="w-12 h-12 mx-auto rounded-xl bg-white/20 flex items-center justify-center">
+                    <Cloud className="h-6 w-6 text-white" />
+                  </div>
+                )}
+                <p className="text-sm text-white/80 mt-2">kg CO₂ Saved</p>
+              </div>
+              <div className="text-center">
+                {metrics?.hasProposedData && metrics.energySaved > 0 ? (
+                  <span className="hero-metric text-white">{formatMetricValue(metrics.energySaved, 'number')}</span>
+                ) : projects.length > 0 ? (
+                  <span className="hero-metric text-white">—</span>
+                ) : (
+                  <div className="w-12 h-12 mx-auto rounded-xl bg-white/20 flex items-center justify-center">
+                    <Zap className="h-6 w-6 text-white" />
+                  </div>
+                )}
+                <p className="text-sm text-white/80 mt-2">MJ Energy Saved</p>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Stats Grid - Show real metrics when data exists */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-          <div className="text-center">
-            {metrics?.hasProposedData ? (
-              <span className="hero-metric text-muted-foreground">{formatMetricValue(metrics.carbonReduction, 'percent')}</span>
-            ) : projects.length > 0 ? (
-              <span className="hero-metric text-foreground">—</span>
-            ) : (
-              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
-                <Leaf className="h-6 w-6 text-muted-foreground" />
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground mt-2">Carbon Reduction</p>
-          </div>
-          <div className="text-center">
-            {metrics && metrics.materialsAnalyzed > 0 ? (
-              <span className="hero-metric text-foreground">{metrics.materialsAnalyzed}</span>
-            ) : projects.length > 0 ? (
-              <span className="hero-metric text-foreground">—</span>
-            ) : (
-              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
-                <Layers className="h-6 w-6 text-muted-foreground" />
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground mt-2">Materials Analyzed</p>
-          </div>
-          <div className="text-center">
-            {metrics?.hasProposedData && metrics.co2Saved > 0 ? (
-              <span className="hero-metric text-muted-foreground">{formatMetricValue(metrics.co2Saved, 'number')}</span>
-            ) : projects.length > 0 ? (
-              <span className="hero-metric text-foreground">—</span>
-            ) : (
-              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
-                <Cloud className="h-6 w-6 text-muted-foreground" />
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground mt-2">kg CO₂ Saved</p>
-          </div>
-          <div className="text-center">
-            {metrics?.hasProposedData && metrics.energySaved > 0 ? (
-              <span className="hero-metric text-muted-foreground">{formatMetricValue(metrics.energySaved, 'number')}</span>
-            ) : projects.length > 0 ? (
-              <span className="hero-metric text-foreground">—</span>
-            ) : (
-              <div className="w-12 h-12 mx-auto rounded-xl bg-muted flex items-center justify-center">
-                <Zap className="h-6 w-6 text-muted-foreground" />
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground mt-2">MJ Energy Saved</p>
-          </div>
-        </div>
+      {/* Projects Section - Below the hero background */}
+      <main className="container max-w-5xl mx-auto px-6 py-12">
         
         {/* Projects Section - Only show header when projects exist */}
         {projects.length > 0 && (
