@@ -225,54 +225,83 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
   return (
     <div className="space-y-4 animate-fade-in">
-      {/* Header with Project Name and Image - top aligned */}
+      {/* Header with Project Name, Tabs, and Image */}
       <div className="flex items-start gap-4">
         <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl mt-1">
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <div className="flex-1">
-          {isEditingName ? (
-            <div className="flex items-center gap-2">
-              <Input
-                ref={nameInputRef}
-                value={editedName}
-                onChange={(e) => setEditedName(e.target.value)}
-                onKeyDown={handleNameKeyDown}
-                className="text-2xl font-bold h-10 max-w-md"
-                maxLength={100}
-              />
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleSaveName}
-                className="h-8 w-8 text-primary hover:text-primary/80"
-              >
-                <Check className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleCancelEditing}
-                className="h-8 w-8 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 group">
-              <h1 className="text-2xl font-bold text-foreground">{project.name}</h1>
-              <button
-                onClick={handleStartEditing}
-                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-0 group-hover:opacity-100"
-                title="Edit project name"
-              >
-                <Pencil className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-          {project.description && (
-            <p className="text-sm text-muted-foreground">{project.description}</p>
-          )}
+        
+        {/* Left side: Title and Tabs stacked */}
+        <div className="flex-1 flex flex-col justify-between">
+          {/* Project Name */}
+          <div>
+            {isEditingName ? (
+              <div className="flex items-center gap-2">
+                <Input
+                  ref={nameInputRef}
+                  value={editedName}
+                  onChange={(e) => setEditedName(e.target.value)}
+                  onKeyDown={handleNameKeyDown}
+                  className="text-2xl font-bold h-10 max-w-md"
+                  maxLength={100}
+                />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleSaveName}
+                  className="h-8 w-8 text-primary hover:text-primary/80"
+                >
+                  <Check className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCancelEditing}
+                  className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 group">
+                <h1 className="text-2xl font-bold text-foreground">{project.name}</h1>
+                <button
+                  onClick={handleStartEditing}
+                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-0 group-hover:opacity-100"
+                  title="Edit project name"
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+            {project.description && (
+              <p className="text-sm text-muted-foreground">{project.description}</p>
+            )}
+          </div>
+
+          {/* Tabs - positioned below title, bottom-aligned with image */}
+          <div className="mt-2">
+            <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
+              <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
+                <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+                  <FileText className="h-4 w-4" />
+                  Legacy Product
+                </TabsTrigger>
+                <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+                  <Lightbulb className="h-4 w-4" />
+                  Proposed Redesign
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="validation" 
+                  className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
+                  disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
+                >
+                  <ClipboardCheck className="h-4 w-4" />
+                  Validation Report
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
         </div>
 
         {/* Design Image - top right, aligned with title */}
@@ -296,28 +325,10 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         )}
       </div>
 
-      {/* Tabs */}
+      {/* Tab Content */}
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
-        <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
-          <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-            <FileText className="h-4 w-4" />
-            Legacy Product
-          </TabsTrigger>
-          <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-            <Lightbulb className="h-4 w-4" />
-            Proposed Redesign
-          </TabsTrigger>
-          <TabsTrigger 
-            value="validation" 
-            className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
-            disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
-          >
-            <ClipboardCheck className="h-4 w-4" />
-            Validation Report
-          </TabsTrigger>
-        </TabsList>
 
-        <TabsContent value="legacy" className="mt-6">
+        <TabsContent value="legacy" className="mt-4">
           <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -377,7 +388,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
           </div>
         </TabsContent>
 
-        <TabsContent value="proposed" className="mt-6">
+        <TabsContent value="proposed" className="mt-4">
           <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -403,7 +414,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
           </div>
         </TabsContent>
 
-        <TabsContent value="validation" className="mt-6">
+        <TabsContent value="validation" className="mt-4">
           <ValidationReport
             legacyTotals={legacyTotals}
             proposedTotals={proposedTotals}
