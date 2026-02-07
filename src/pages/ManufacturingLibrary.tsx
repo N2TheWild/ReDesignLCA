@@ -132,7 +132,14 @@ function ProcessCard({ process, onClick }: { process: ManufacturingProcess; onCl
 
       <div className="p-4">
         {/* Process Name */}
-        <h3 className="font-bold text-sm mb-3 line-clamp-1">{process.name}</h3>
+        <h3 className="font-bold text-sm mb-2 line-clamp-1">{process.name}</h3>
+
+        {/* Use Cases */}
+        {process.useCases && (
+          <p className="text-[10px] text-muted-foreground mb-3 line-clamp-2 leading-relaxed">
+            {process.useCases}
+          </p>
+        )}
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2 mb-3 text-center">
@@ -269,10 +276,12 @@ export default function ManufacturingLibrary() {
 
   const filteredProcesses = useMemo(() => {
     return manufacturingProcesses.filter((process) => {
+      const searchLower = searchQuery.toLowerCase();
       const matchesSearch = searchQuery === '' ||
-        process.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        process.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        processCategories[process.category].name.toLowerCase().includes(searchQuery.toLowerCase());
+        process.name.toLowerCase().includes(searchLower) ||
+        process.description.toLowerCase().includes(searchLower) ||
+        processCategories[process.category].name.toLowerCase().includes(searchLower) ||
+        (process.useCases && process.useCases.toLowerCase().includes(searchLower));
 
       return matchesSearch;
     });
@@ -330,7 +339,7 @@ export default function ManufacturingLibrary() {
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search processes..."
+            placeholder="Search processes or use cases..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
