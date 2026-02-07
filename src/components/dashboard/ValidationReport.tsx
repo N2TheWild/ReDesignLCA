@@ -245,7 +245,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                 )}
               </div>
               
-              <div className="text-4xl md:text-5xl font-bold mb-2 text-muted-foreground">
+              <div className="text-4xl md:text-5xl font-extrabold mb-2 text-muted-foreground">
                 {isPositive ? '↓' : improvement < 0 ? '↑' : ''}{Math.abs(improvement).toFixed(1)}%
               </div>
               
@@ -385,7 +385,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                         {metric.label}
                       </span>
                     </div>
-                    <p className="text-2xl font-bold text-muted-foreground">
+                    <p className="text-2xl font-extrabold text-muted-foreground">
                       {formatValue(value, metric.key === 'toxicity')}
                     </p>
                     <p className="text-xs text-muted-foreground">{metric.unit}</p>
@@ -430,7 +430,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                       <Zap className="h-3.5 w-3.5 text-impact-energy" />
                       <span className="text-xs text-muted-foreground uppercase">Energy</span>
                     </div>
-                    <p className="text-xl font-bold text-muted-foreground">
+                    <p className="text-xl font-extrabold text-muted-foreground">
                       {formatValue(proposedTransportation.result.totalEnergy)}
                     </p>
                     <p className="text-xs text-muted-foreground">MJ</p>
@@ -447,7 +447,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                       <Leaf className="h-3.5 w-3.5 text-impact-gwp" />
                       <span className="text-xs text-muted-foreground uppercase">Carbon</span>
                     </div>
-                    <p className="text-xl font-bold text-muted-foreground">
+                    <p className="text-xl font-extrabold text-muted-foreground">
                       {formatValue(proposedTransportation.result.totalCarbon)}
                     </p>
                     <p className="text-xs text-muted-foreground">kg CO₂e</p>
@@ -555,7 +555,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                         }
                         return null;
                       })()}
-                      <p className="text-lg font-bold text-muted-foreground">
+                      <p className="text-lg font-extrabold text-muted-foreground">
                         {formatValue(proposedTotals.gwp / proposedLifeExpectancy)}
                       </p>
                       <p className="text-xs text-muted-foreground">kg CO₂e/year</p>
@@ -576,7 +576,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                         }
                         return null;
                       })()}
-                      <p className="text-lg font-bold text-muted-foreground">
+                      <p className="text-lg font-extrabold text-muted-foreground">
                         {formatValue(proposedTotals.energy / proposedLifeExpectancy)}
                       </p>
                       <p className="text-xs text-muted-foreground">MJ/year</p>

@@ -141,9 +141,9 @@ export function ImpactChart({ material, weight }: ImpactChartProps) {
           <TrendingDown className="h-5 w-5 text-primary flex-shrink-0" />
           <p className="text-foreground">
             <span className="font-semibold">{material.name}</span> saves{' '}
-            <span className="font-bold text-muted-foreground">{energySavingsPercent}%</span> more energy
+            <span className="font-extrabold text-muted-foreground">{energySavingsPercent}%</span> more energy
             {gwpSavingsPercent !== null && gwpSavingsPercent > 0 && (
-              <> and <span className="font-bold text-muted-foreground">{gwpSavingsPercent}%</span> less CO₂</>
+              <> and <span className="font-extrabold text-muted-foreground">{gwpSavingsPercent}%</span> less CO₂</>
             )}{' '}
             than {comparisonMaterial.name}.
           </p>
