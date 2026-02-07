@@ -298,8 +298,10 @@ export const StretchGoalDesign = ({
                 <TooltipTrigger asChild>
                   <Info className="h-4 w-4 text-muted-foreground cursor-help" />
                 </TooltipTrigger>
-                <TooltipContent className="max-w-xs">
-                  <p>Estimate the environmental impact at end-of-life based on disposal method. Higher recycling rates typically result in carbon credits due to avoided virgin material production.</p>
+                <TooltipContent className="max-w-sm">
+                  <p className="font-semibold mb-1">End-of-Life Carbon Impact</p>
+                  <p className="text-xs">C<sub>eol</sub> = (% Landfill × Factor<sub>landfill</sub>) + (% Incineration × Factor<sub>incineration</sub>) − (% Recycled × Factor<sub>recycling</sub>)</p>
+                  <p className="mt-2 text-xs">Higher recycling rates generate carbon credits by displacing virgin material production. Based on EPA WARM Model factors.</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
