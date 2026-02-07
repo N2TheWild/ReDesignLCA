@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { lovable } from '@/integrations/lovable/index';
+import { SEO } from '@/components/SEO';
 import splashHero from '@/assets/splash-hero.png';
 
 const authSchema = z.object({
@@ -98,7 +99,14 @@ const Splash = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-accent">
+    <>
+      <SEO
+        title="ReDesign LCA - Life Cycle Assessment Tool for Sustainable Product Design"
+        description="Free LCA software for engineers and industrial designers. Calculate carbon footprint, embodied energy, and environmental impact of materials and manufacturing processes. ISO 14040 compliant."
+        keywords="life cycle assessment, LCA tool, carbon footprint calculator, sustainable design, environmental impact, embodied carbon, product design, industrial design, materials database, manufacturing processes, eco-design, sustainability engineering"
+        canonicalPath="/"
+      />
+      <div className="min-h-screen relative overflow-hidden bg-accent">
       {/* Background Image with fallback color */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-accent"
@@ -270,6 +278,7 @@ const Splash = () => {
         </DialogContent>
       </Dialog>
     </div>
+    </>
   );
 };
 

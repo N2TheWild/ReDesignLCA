@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search, ChevronDown, Zap, Factory } from 'lucide-react';
+import { SEO } from '@/components/SEO';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -319,7 +320,14 @@ export default function ManufacturingLibrary() {
   }, [filteredProcesses]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="Manufacturing Process Database - 88+ Processes with Energy & Carbon Data"
+        description="Comprehensive manufacturing process database with energy consumption and carbon emissions data. CNC machining, injection molding, die casting, 3D printing, and more. Essential data for sustainable product design and LCA."
+        keywords="manufacturing processes database, process energy consumption, manufacturing carbon footprint, injection molding LCA, CNC machining energy, die casting emissions, 3D printing environmental impact, sustainable manufacturing, process selection, DFM sustainability"
+        canonicalPath="/processes"
+      />
+      <div className="min-h-screen bg-background">
       {/* Large Header Area */}
       <div className="bg-primary relative overflow-hidden">
         <img 
@@ -414,5 +422,6 @@ export default function ManufacturingLibrary() {
       />
       </div>
     </div>
+    </>
   );
 }

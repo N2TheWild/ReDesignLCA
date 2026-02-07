@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search, ChevronDown, Zap, Droplets, Box } from 'lucide-react';
+import { SEO } from '@/components/SEO';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -424,7 +425,14 @@ export default function SubassemblyLibrary() {
   }, [filteredSubassemblies]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="Subassembly Database - 77+ Pre-built Components with Embodied Impact Data"
+        description="Pre-calculated environmental impact data for common electronic and mechanical subassemblies: motors, batteries, PCBs, sensors, power supplies. Streamline LCA for complex products with ready-to-use component data."
+        keywords="subassembly LCA data, component carbon footprint, motor environmental impact, battery embodied carbon, PCB LCA, electronic components sustainability, mechanical subassemblies, BOM environmental data, product LCA, component database"
+        canonicalPath="/subassemblies"
+      />
+      <div className="min-h-screen bg-background">
       {/* Large Header Area */}
       <div className="bg-primary relative overflow-hidden">
         <img 
@@ -552,5 +560,6 @@ export default function SubassemblyLibrary() {
         />
       </div>
     </div>
+    </>
   );
 }

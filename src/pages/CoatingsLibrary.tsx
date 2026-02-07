@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search, Filter, X, ChevronDown, Paintbrush, Wind } from 'lucide-react';
+import { SEO } from '@/components/SEO';
 import { getCoatingImage } from '@/data/coatingImages';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -425,7 +426,14 @@ export default function CoatingsLibrary() {
   }, [filteredCoatings]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="Coatings & Finishes Database - Environmental Impact of Surface Treatments"
+        description="Database of industrial coatings with environmental impact data: powder coating, anodizing, electroplating, liquid coatings. VOC content, carbon footprint, and water usage per m². For sustainable finishing selection."
+        keywords="coatings database, surface finishing LCA, powder coating environmental impact, anodizing carbon footprint, electroplating sustainability, VOC coatings, low VOC finishes, surface treatment data, finishing processes, coating selection"
+        canonicalPath="/coatings"
+      />
+      <div className="min-h-screen bg-background">
       {/* Large Header Area */}
       <div className="bg-primary relative overflow-hidden">
         <img 
@@ -563,5 +571,6 @@ export default function CoatingsLibrary() {
         />
       </div>
     </div>
+    </>
   );
 }

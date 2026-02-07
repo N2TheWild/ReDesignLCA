@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { useUserStore, SubscriptionPlan } from '@/stores/userStore';
 import { useCheckout } from '@/hooks/useCheckout';
+import { SEO } from '@/components/SEO';
 import { toast } from 'sonner';
 
 const Pricing = () => {
@@ -75,7 +76,15 @@ const Pricing = () => {
     : plans.filter(p => p.id !== 'annual');
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="Pricing - ReDesign LCA Plans for Sustainable Product Design"
+        description="Choose your ReDesign LCA plan. Free tier for basic validation, Pro for unlimited projects with PDF exports and full material database access. Start measuring environmental impact today."
+        keywords="LCA software pricing, life cycle assessment tool cost, sustainable design software, environmental impact tool, product design sustainability, carbon footprint calculator pricing"
+        canonicalPath="/pricing"
+        noIndex={false}
+      />
+      <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-foreground bg-card sticky top-0 z-10">
         <div className="container max-w-5xl mx-auto px-6 py-4">
@@ -187,6 +196,7 @@ const Pricing = () => {
         </div>
       </main>
     </div>
+    </>
   );
 };
 

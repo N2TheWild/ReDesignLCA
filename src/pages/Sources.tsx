@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { SEO } from '@/components/SEO';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
@@ -23,7 +24,14 @@ const LaTeX = ({ formula, displayMode = true }: { formula: string; displayMode?:
 
 const Sources = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="LCA Methodology & Data Sources - ISO 14040 Compliant Calculations"
+        description="Learn about our Life Cycle Assessment methodology aligned with ISO 14040/14044 standards. Data sources include ICE Database, IDEMAT, Ecoinvent, and UL SPOT for accurate environmental impact calculations."
+        keywords="LCA methodology, ISO 14040, ISO 14044, life cycle assessment standards, environmental impact calculation, ICE database, IDEMAT, Ecoinvent, embodied carbon methodology, LCA data sources, carbon footprint calculation"
+        canonicalPath="/sources"
+      />
+      <div className="min-h-screen bg-background">
 
       <main className="container max-w-5xl px-4 py-12 space-y-10 animate-fade-in">
         {/* Methodology Overview */}
@@ -451,6 +459,7 @@ const Sources = () => {
         </div>
       </main>
     </div>
+    </>
   );
 };
 
