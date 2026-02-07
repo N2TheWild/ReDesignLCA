@@ -17,6 +17,19 @@ interface QuestionRequest {
   message: string;
 }
 
+// HTML escape function to prevent XSS attacks
+function escapeHtml(text: string): string {
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#x27;',
+    '/': '&#x2F;',
+  };
+  return text.replace(/[&<>"'\/]/g, (char) => map[char]);
+}
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -82,14 +95,14 @@ const handler = async (req: Request): Promise<Response> => {
           <h2 style="color: #333; border-bottom: 2px solid #a3e635; padding-bottom: 10px;">New Question from ReDesign LCA</h2>
           
           <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p style="margin: 0 0 10px;"><strong>From:</strong> ${name}</p>
-            <p style="margin: 0 0 10px;"><strong>Email:</strong> ${email}</p>
-            <p style="margin: 0;"><strong>Subject:</strong> ${title}</p>
+            <p style="margin: 0 0 10px;"><strong>From:</strong> ${escapeHtml(name)}</p>
+            <p style="margin: 0 0 10px;"><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p style="margin: 0;"><strong>Subject:</strong> ${escapeHtml(title)}</p>
           </div>
           
           <div style="padding: 20px 0;">
             <h3 style="color: #555; margin-bottom: 10px;">Message:</h3>
-            <p style="color: #333; line-height: 1.6; white-space: pre-wrap;">${message}</p>
+            <p style="color: #333; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(message)}</p>
           </div>
           
           <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
