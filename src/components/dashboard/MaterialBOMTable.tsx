@@ -372,7 +372,56 @@ export const MaterialBOMTable = ({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {materials.map((pm) => {
+                {/* Add new material row - at top for visibility */}
+                {isAdding && (
+                  <TableRow>
+                    <TableCell></TableCell>
+                    <TableCell>
+                      <MaterialSelector value={newMaterialId} onValueChange={setNewMaterialId} />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Input
+                        type="number"
+                        value={newWeight}
+                        onChange={(e) => setNewWeight(Number(e.target.value))}
+                        className="w-20 h-8 text-right ml-auto"
+                        min={0.01}
+                        step={0.1}
+                      />
+                    </TableCell>
+                    <TableCell colSpan={4}></TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1 justify-end">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={handleAdd}
+                          disabled={addMaterial.isPending}
+                        >
+                          <Check className="h-4 w-4 text-primary" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={() => {
+                            setIsAdding(false);
+                            setNewMaterialId('');
+                            setNewWeight(1);
+                          }}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                )}
+
+                {/* Sort materials by created_at descending so newest appear first */}
+                {[...materials].sort((a, b) => 
+                  new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+                ).map((pm) => {
                   const material = getMaterialById(pm.material_id);
                   const isEditing = editingId === pm.id;
                   const isExpanded = expandedRows.has(pm.id);
@@ -514,52 +563,6 @@ export const MaterialBOMTable = ({
                     </>
                   );
                 })}
-
-                {/* Add new material row */}
-                {isAdding && (
-                  <TableRow>
-                    <TableCell></TableCell>
-                    <TableCell>
-                      <MaterialSelector value={newMaterialId} onValueChange={setNewMaterialId} />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Input
-                        type="number"
-                        value={newWeight}
-                        onChange={(e) => setNewWeight(Number(e.target.value))}
-                        className="w-20 h-8 text-right ml-auto"
-                        min={0.01}
-                        step={0.1}
-                      />
-                    </TableCell>
-                    <TableCell colSpan={4}></TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-1 justify-end">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7"
-                          onClick={handleAdd}
-                          disabled={addMaterial.isPending}
-                        >
-                          <Check className="h-4 w-4 text-primary" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7"
-                          onClick={() => {
-                            setIsAdding(false);
-                            setNewMaterialId('');
-                            setNewWeight(1);
-                          }}
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                )}
 
                 {/* Totals row */}
                 {materials.length > 0 && (
