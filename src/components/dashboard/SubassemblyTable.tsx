@@ -146,7 +146,6 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
           size="lg"
           className="w-full font-bold text-base justify-center"
         >
-          <Plus className="h-5 w-5 mr-2" />
           Subassemblies
           <ChevronDown className={cn("h-4 w-4 ml-2 transition-transform", isOpen && "rotate-180")} />
         </Button>
