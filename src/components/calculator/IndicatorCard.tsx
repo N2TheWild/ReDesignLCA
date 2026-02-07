@@ -86,7 +86,7 @@ export function IndicatorCard({
       <div className="flex flex-col h-full">
         {/* Icon and Title */}
         <div className="flex items-center gap-3 mb-4">
-          <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
+          <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
           <p className="text-sm font-medium text-white/80">{title}</p>
         </div>
         
@@ -94,7 +94,8 @@ export function IndicatorCard({
         <div className="flex-1 flex flex-col justify-end">
           <div className="flex items-baseline gap-2">
             <span className={cn(
-              'font-bold tracking-tight animate-fade-in text-white',
+              'font-bold tracking-tight animate-fade-in',
+              valueColors[variant],
               size === 'large' ? 'text-5xl md:text-6xl' : 'text-3xl md:text-4xl'
             )}>
               {isNegative && value !== 0 && '-'}
