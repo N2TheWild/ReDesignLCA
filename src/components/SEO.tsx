@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 
 interface SEOProps {
   title: string;
@@ -26,40 +26,68 @@ export function SEO({
   const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
-  return (
-    <Helmet>
-      {/* Primary Meta Tags */}
-      <title>{fullTitle}</title>
-      <meta name="title" content={fullTitle} />
-      <meta name="description" content={description} />
-      {keywords && <meta name="keywords" content={keywords} />}
-      <link rel="canonical" href={canonicalUrl} />
+  useEffect(() => {
+    // Update document title
+    document.title = fullTitle;
+
+    // Helper to update or create meta tag
+    const setMetaTag = (name: string, content: string, property = false) => {
+      const attr = property ? 'property' : 'name';
+      let element = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement;
       
-      {/* Robots */}
-      {noIndex ? (
-        <meta name="robots" content="noindex, nofollow" />
-      ) : (
-        <meta name="robots" content="index, follow" />
-      )}
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attr, name);
+        document.head.appendChild(element);
+      }
+      element.content = content;
+    };
 
-      {/* Open Graph / Facebook */}
-      <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:site_name" content={SITE_NAME} />
+    // Helper to update or create link tag
+    const setLinkTag = (rel: string, href: string) => {
+      let element = document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement;
+      
+      if (!element) {
+        element = document.createElement('link');
+        element.rel = rel;
+        document.head.appendChild(element);
+      }
+      element.href = href;
+    };
 
-      {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={canonicalUrl} />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+    // Primary Meta Tags
+    setMetaTag('title', fullTitle);
+    setMetaTag('description', description);
+    if (keywords) {
+      setMetaTag('keywords', keywords);
+    }
+    
+    // Robots
+    setMetaTag('robots', noIndex ? 'noindex, nofollow' : 'index, follow');
 
-      {/* Additional SEO */}
-      <meta name="author" content="ReDesign LCA" />
-      <meta name="theme-color" content="#C9E265" />
-    </Helmet>
-  );
+    // Open Graph / Facebook
+    setMetaTag('og:type', ogType, true);
+    setMetaTag('og:url', canonicalUrl, true);
+    setMetaTag('og:title', fullTitle, true);
+    setMetaTag('og:description', description, true);
+    setMetaTag('og:image', ogImage, true);
+    setMetaTag('og:site_name', SITE_NAME, true);
+
+    // Twitter
+    setMetaTag('twitter:card', 'summary_large_image');
+    setMetaTag('twitter:url', canonicalUrl);
+    setMetaTag('twitter:title', fullTitle);
+    setMetaTag('twitter:description', description);
+    setMetaTag('twitter:image', ogImage);
+
+    // Additional SEO
+    setMetaTag('author', 'ReDesign LCA');
+    setMetaTag('theme-color', '#C9E265');
+
+    // Canonical URL
+    setLinkTag('canonical', canonicalUrl);
+
+  }, [fullTitle, description, keywords, canonicalUrl, ogImage, ogType, noIndex]);
+
+  return null;
 }
