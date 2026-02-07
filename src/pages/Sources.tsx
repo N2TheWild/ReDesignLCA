@@ -42,7 +42,7 @@ const CollapsibleSection = ({
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger className="w-full">
-        <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-foreground border border-border hover:bg-foreground/90 transition-colors cursor-pointer">
+        <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-muted-foreground border border-border hover:bg-muted-foreground/90 transition-colors cursor-pointer">
           <div className="flex items-center gap-4">
             <Icon className={`h-7 w-7 ${iconColor}`} />
             <h2 className="text-2xl md:text-3xl font-bold text-background text-left">{title}</h2>
