@@ -596,10 +596,10 @@ const Sources = () => {
         </div>
 
         {/* Footer */}
-        <div className="text-center text-foreground pt-4">
+        <div className="rounded-2xl bg-card p-6 text-center text-foreground">
           <p>
             Questions about our methodology?{' '}
-            <a href="#" className="text-primary hover:underline inline-flex items-center gap-1 font-medium">
+            <a href="/questions" className="text-primary hover:underline inline-flex items-center gap-1 font-medium">
               Contact our team <ExternalLink className="h-3 w-3" />
             </a>
           </p>
