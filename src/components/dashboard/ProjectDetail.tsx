@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck, Pencil, Check, X } from 'lucide-react';
+import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck, Pencil, Check, X, Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -7,7 +7,7 @@ import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdate
 import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
 import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
-import { ValidationReport } from './ValidationReport';
+import { ValidationReport, ValidationReportHandle } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
 import { toast } from 'sonner';
 import {
@@ -42,6 +42,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const [editedName, setEditedName] = useState('');
   const [activeTab, setActiveTab] = useState<'legacy' | 'proposed' | 'validation'>('legacy');
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const validationReportRef = useRef<ValidationReportHandle>(null);
+  const [isExportingPDF, setIsExportingPDF] = useState(false);
 
   // Sync local state with project data
   const currentLegacyImage = legacyImage ?? project?.legacy_image_url ?? null;
@@ -304,8 +306,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
           </div>
 
           {/* Tabs - at bottom, left page-aligned */}
-          <div className="-ml-14">
-            <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
+          <div className="-ml-14 flex items-center gap-4">
+            <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="flex-1">
               <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
                 <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
                   <FileText className="h-4 w-4" />
@@ -325,6 +327,31 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
                 </TabsTrigger>
               </TabsList>
             </Tabs>
+            
+            {/* Export PDF Button - visible when validation tab is active */}
+            {activeTab === 'validation' && (
+              <Button
+                onClick={async () => {
+                  setIsExportingPDF(true);
+                  await validationReportRef.current?.exportPDF();
+                  setIsExportingPDF(false);
+                }}
+                disabled={isExportingPDF}
+                className="bg-primary text-primary-foreground hover:bg-primary/90"
+              >
+                {isExportingPDF ? (
+                  <>
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Download className="h-4 w-4 mr-2" />
+                    Export PDF Report
+                  </>
+                )}
+              </Button>
+            )}
           </div>
         </div>
 
@@ -448,6 +475,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
         <TabsContent value="validation" className="mt-4">
           <ValidationReport
+            ref={validationReportRef}
             legacyTotals={legacyTotals}
             proposedTotals={proposedTotals}
             legacyImageUrl={currentLegacyImage}
