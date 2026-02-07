@@ -233,7 +233,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
             >
               <div className="flex items-center gap-3 mb-4">
                 <Icon className={`h-5 w-5 ${metric.colorClass}`} />
-                <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                <span className="text-sm font-bold text-muted-foreground uppercase tracking-wide">
                   {metric.label}
                 </span>
                 {isPositive ? (
