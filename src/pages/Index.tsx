@@ -57,6 +57,13 @@ const Index = () => {
         
         {/* Content */}
         <div className="relative z-10 container max-w-7xl mx-auto px-4 py-8">
+          {/* Instruction Box - shown when materials not selected */}
+          {(!materialAId || !materialBId) && (
+            <div className="rounded-xl bg-card p-6 mb-6 text-center shadow-sm">
+              <p className="text-lg font-medium text-foreground mb-1">Select both materials to compare</p>
+              <p className="text-sm text-muted-foreground">Choose Material A and Material B below to see the comparison chart</p>
+            </div>
+          )}
   
           {/* Side-by-Side Material Inputs */}
           <div className="grid gap-6 lg:grid-cols-2 mb-6">
