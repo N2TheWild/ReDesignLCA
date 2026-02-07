@@ -424,36 +424,41 @@ export default function SubassemblyLibrary() {
   }, [filteredSubassemblies]);
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-8">
-      {/* Header */}
-      <div className="max-w-6xl mx-auto mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div>
-            <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-1">Catalog</span>
-            <h1 className="text-2xl font-bold tracking-tight">Subassembly Library</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {subassemblies?.length || 0}+ pre-built components with embodied impact data
-            </p>
-          </div>
-          <div className="text-right">
-            <span className="text-xs text-muted-foreground block">Results</span>
-            <span className="text-2xl font-bold">{filteredSubassemblies.length}</span>
+    <div className="min-h-screen bg-background">
+      {/* Large Header Area */}
+      <div className="bg-primary">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+            <div>
+              <span className="text-xs text-primary-foreground/70 uppercase tracking-wide block mb-2">Catalog</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
+                Subassembly Library
+              </h1>
+              <p className="text-primary-foreground/80 mt-4 max-w-xl">
+                {subassemblies?.length || 0}+ pre-built components with embodied impact data
+              </p>
+            </div>
+            <div className="text-right">
+              <span className="text-primary-foreground/70 text-sm block">Showing</span>
+              <span className="text-3xl font-bold text-primary-foreground">{filteredSubassemblies.length}</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Search */}
-      <div className="max-w-6xl mx-auto mb-6">
-        <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search subassemblies, sources..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
-          />
+      <div className="p-6 md:p-8">
+        {/* Search */}
+        <div className="max-w-6xl mx-auto mb-6">
+          <div className="relative max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search subassemblies, sources..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
+            />
+          </div>
         </div>
-      </div>
 
       {/* Loading State */}
       {isLoading && (
@@ -534,12 +539,13 @@ export default function SubassemblyLibrary() {
         </div>
       )}
 
-      {/* Detail Sheet */}
-      <SubassemblyDetailSheet
-        subassembly={selectedSubassembly}
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-      />
+        {/* Detail Sheet */}
+        <SubassemblyDetailSheet
+          subassembly={selectedSubassembly}
+          open={sheetOpen}
+          onClose={() => setSheetOpen(false)}
+        />
+      </div>
     </div>
   );
 }

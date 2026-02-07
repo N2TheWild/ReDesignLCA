@@ -425,81 +425,86 @@ export default function CoatingsLibrary() {
   }, [filteredCoatings]);
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-8">
-      {/* Header */}
-      <div className="max-w-6xl mx-auto mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div>
-            <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-1">Catalog</span>
-            <h1 className="text-2xl font-bold tracking-tight">Coatings Library</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {finishingCoatings.length - 1} coatings with environmental impact data
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <AreaUnitToggle />
-            <div className="text-right">
-              <span className="text-xs text-muted-foreground block">Results</span>
-              <span className="text-2xl font-bold">{filteredCoatings.length}</span>
+    <div className="min-h-screen bg-background">
+      {/* Large Header Area */}
+      <div className="bg-primary">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+            <div>
+              <span className="text-xs text-primary-foreground/70 uppercase tracking-wide block mb-2">Catalog</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
+                Coatings Library
+              </h1>
+              <p className="text-primary-foreground/80 mt-4 max-w-xl">
+                {finishingCoatings.length - 1} coatings with environmental impact data
+              </p>
+            </div>
+            <div className="flex items-center gap-6">
+              <AreaUnitToggle />
+              <div className="text-right">
+                <span className="text-primary-foreground/70 text-sm block">Showing</span>
+                <span className="text-3xl font-bold text-primary-foreground">{filteredCoatings.length}</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
       
-      {/* Search and Filters */}
-      <div className="max-w-6xl mx-auto mb-6">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search coatings, characteristics, or applications..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
-            />
-          </div>
-          
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button 
-                variant="outline" 
-                className="h-10 gap-2 border-foreground/30 hover:bg-secondary"
-              >
-                <Filter className="h-4 w-4" />
-                Filter
-                {selectedCharacteristics.length > 0 && (
-                  <Badge className="ml-1 bg-primary text-primary-foreground text-xs">
-                    {selectedCharacteristics.length}
-                  </Badge>
-                )}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 max-h-72 overflow-y-auto border-foreground/30">
-              {allCharacteristics.map((char) => (
-                <DropdownMenuCheckboxItem
-                  key={char}
-                  checked={selectedCharacteristics.includes(char)}
-                  onCheckedChange={() => toggleCharacteristic(char)}
-                  className="text-sm"
+      <div className="p-6 md:p-8">
+        {/* Search and Filters */}
+        <div className="max-w-6xl mx-auto mb-6">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search coatings, characteristics, or applications..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
+              />
+            </div>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button 
+                  variant="outline" 
+                  className="h-10 gap-2 border-foreground/30 hover:bg-secondary"
                 >
-                  {char}
-                </DropdownMenuCheckboxItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          
-          {(searchQuery || selectedCharacteristics.length > 0) && (
-            <Button 
-              variant="ghost" 
-              onClick={clearFilters}
-              className="h-10 text-muted-foreground hover:text-foreground"
-            >
-              <X className="h-4 w-4 mr-1" />
-              Clear
-            </Button>
-          )}
+                  <Filter className="h-4 w-4" />
+                  Filter
+                  {selectedCharacteristics.length > 0 && (
+                    <Badge className="ml-1 bg-primary text-primary-foreground text-xs">
+                      {selectedCharacteristics.length}
+                    </Badge>
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 max-h-72 overflow-y-auto border-foreground/30">
+                {allCharacteristics.map((char) => (
+                  <DropdownMenuCheckboxItem
+                    key={char}
+                    checked={selectedCharacteristics.includes(char)}
+                    onCheckedChange={() => toggleCharacteristic(char)}
+                    className="text-sm"
+                  >
+                    {char}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            
+            {(searchQuery || selectedCharacteristics.length > 0) && (
+              <Button 
+                variant="ghost" 
+                onClick={clearFilters}
+                className="h-10 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4 mr-1" />
+                Clear
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
 
       {/* Coatings by Category */}
       <div className="max-w-6xl mx-auto space-y-6">
@@ -545,12 +550,13 @@ export default function CoatingsLibrary() {
         </div>
       </div>
 
-      {/* Coating Detail Sheet */}
-      <CoatingDetailSheet
-        coating={selectedCoating}
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-      />
+        {/* Coating Detail Sheet */}
+        <CoatingDetailSheet
+          coating={selectedCoating}
+          open={sheetOpen}
+          onClose={() => setSheetOpen(false)}
+        />
+      </div>
     </div>
   );
 }
