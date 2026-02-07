@@ -304,7 +304,7 @@ export const MaterialBOMTable = ({
         <CollapsibleTrigger asChild>
           <Button
             variant="lime"
-            className="w-full justify-between font-bold"
+            className="w-full justify-center font-bold"
           >
             <span className="flex items-center gap-2">
               Materials
@@ -315,9 +315,9 @@ export const MaterialBOMTable = ({
               )}
             </span>
             {isTableOpen ? (
-              <ChevronDown className="h-4 w-4" />
+              <ChevronDown className="h-4 w-4 ml-2" />
             ) : (
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4 ml-2" />
             )}
           </Button>
         </CollapsibleTrigger>
