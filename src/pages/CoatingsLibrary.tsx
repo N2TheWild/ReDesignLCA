@@ -429,7 +429,7 @@ export default function CoatingsLibrary() {
       {/* Large Header Area */}
       <div className="bg-primary relative overflow-hidden">
         <img 
-          src="/library-header-texture.png" 
+          src="/coatings-header-texture.png" 
           alt="" 
           className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
         />
