@@ -199,7 +199,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
 
       {/* HERO: Validation Delta - The largest, most prominent element */}
       <div className={`bento-box-lg text-center ${isValidated ? 'glow-sage' : 'glow-rose'}`}>
-        <div className="mb-6">
+        <div className="mb-1.5">
           <h2 className="text-2xl font-bold text-foreground">
             {isValidated ? 'Proof of Improvement' : 'Improvement Needed'}
           </h2>
