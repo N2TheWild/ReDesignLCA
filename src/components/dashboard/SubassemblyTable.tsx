@@ -49,7 +49,7 @@ const formatValue = (value: number): string => {
 };
 
 export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [selectedSubassembly, setSelectedSubassembly] = useState<string>('');
   const [quantity, setQuantity] = useState<string>('1');
   
