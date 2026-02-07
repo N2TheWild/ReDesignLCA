@@ -319,23 +319,26 @@ export default function ManufacturingLibrary() {
   }, [filteredProcesses]);
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-8">
-      {/* Header */}
-      <div className="max-w-6xl mx-auto mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div>
-            <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-1">Catalog</span>
-            <h1 className="text-2xl font-bold tracking-tight">Manufacturing Processes</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {manufacturingProcesses.length}+ processes with energy & carbon data
-            </p>
-          </div>
-          <div className="text-right">
-            <span className="text-xs text-muted-foreground block">Results</span>
-            <span className="text-2xl font-bold">{filteredProcesses.length}</span>
+    <div className="min-h-screen bg-background">
+      {/* Large Header Area */}
+      <div className="bg-primary">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16">
+          <span className="text-xs text-primary-foreground/70 uppercase tracking-wide block mb-2">Catalog</span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
+            Manufacturing Processes
+          </h1>
+          <p className="text-primary-foreground/80 mt-4 max-w-xl">
+            {manufacturingProcesses.length}+ processes with energy & carbon data
+          </p>
+          <div className="mt-6 flex items-center gap-4">
+            <span className="text-primary-foreground/70 text-sm">Showing</span>
+            <span className="text-3xl font-bold text-primary-foreground">{filteredProcesses.length}</span>
+            <span className="text-primary-foreground/70 text-sm">results</span>
           </div>
         </div>
       </div>
+
+      <div className="p-6 md:p-8">
 
       {/* Search */}
       <div className="max-w-6xl mx-auto mb-6">
@@ -404,6 +407,7 @@ export default function ManufacturingLibrary() {
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
       />
+      </div>
     </div>
   );
 }
