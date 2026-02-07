@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck, Pencil, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdateProject, ProjectMaterial, TransportationConfig } from '@/hooks/useProjects';
 import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
@@ -37,10 +38,59 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   
   const [legacyImage, setLegacyImage] = useState<string | null>(null);
   const [proposedImage, setProposedImage] = useState<string | null>(null);
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [editedName, setEditedName] = useState('');
+  const nameInputRef = useRef<HTMLInputElement>(null);
 
   // Sync local state with project data
   const currentLegacyImage = legacyImage ?? project?.legacy_image_url ?? null;
   const currentProposedImage = proposedImage ?? project?.proposed_image_url ?? null;
+
+  // Focus input when editing starts
+  useEffect(() => {
+    if (isEditingName && nameInputRef.current) {
+      nameInputRef.current.focus();
+      nameInputRef.current.select();
+    }
+  }, [isEditingName]);
+
+  const handleStartEditing = () => {
+    setEditedName(project?.name || '');
+    setIsEditingName(true);
+  };
+
+  const handleCancelEditing = () => {
+    setIsEditingName(false);
+    setEditedName('');
+  };
+
+  const handleSaveName = async () => {
+    const trimmedName = editedName.trim();
+    if (!trimmedName) {
+      toast.error('Project name cannot be empty');
+      return;
+    }
+    if (trimmedName.length > 100) {
+      toast.error('Project name must be less than 100 characters');
+      return;
+    }
+    try {
+      await updateProject.mutateAsync({ id: projectId, name: trimmedName });
+      toast.success('Project name updated');
+      setIsEditingName(false);
+      refetchProject();
+    } catch (error) {
+      toast.error('Failed to update project name');
+    }
+  };
+
+  const handleNameKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handleSaveName();
+    } else if (e.key === 'Escape') {
+      handleCancelEditing();
+    }
+  };
 
   const handleLifeExpectancyChange = async (tabType: 'legacy' | 'proposed', years: number | null) => {
     try {
@@ -179,8 +229,46 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl">
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">{project.name}</h1>
+        <div className="flex-1">
+          {isEditingName ? (
+            <div className="flex items-center gap-2">
+              <Input
+                ref={nameInputRef}
+                value={editedName}
+                onChange={(e) => setEditedName(e.target.value)}
+                onKeyDown={handleNameKeyDown}
+                className="text-2xl font-bold h-10 max-w-md"
+                maxLength={100}
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleSaveName}
+                className="h-8 w-8 text-primary hover:text-primary/80"
+              >
+                <Check className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleCancelEditing}
+                className="h-8 w-8 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 group">
+              <h1 className="text-2xl font-bold text-foreground">{project.name}</h1>
+              <button
+                onClick={handleStartEditing}
+                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-0 group-hover:opacity-100"
+                title="Edit project name"
+              >
+                <Pencil className="h-4 w-4" />
+              </button>
+            </div>
+          )}
           {project.description && (
             <p className="text-sm text-muted-foreground">{project.description}</p>
           )}
