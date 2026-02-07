@@ -1,9 +1,12 @@
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Paintbrush } from 'lucide-react';
+import { Paintbrush, Check, ChevronsUpDown, Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { cn } from '@/lib/utils';
 import {
-  finishingCoatings,
   finishingCategoryLabels,
   finishingCategoryOrder,
   getFinishingsByCategory,
@@ -25,45 +28,74 @@ export const FinishingSelector = ({
   onSurfaceAreaChange,
   compact = false,
 }: FinishingSelectorProps) => {
+  const [open, setOpen] = useState(false);
   const selectedCoating = coatingId ? getFinishingById(coatingId) : null;
+
+  // Get all coatings grouped by category for the command list
+  const groupedCoatings = useMemo(() => {
+    return finishingCategoryOrder.map((category) => ({
+      category,
+      label: finishingCategoryLabels[category],
+      coatings: getFinishingsByCategory(category),
+    })).filter(group => group.coatings.length > 0);
+  }, []);
 
   if (compact) {
     return (
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="flex-1 min-w-[180px]">
           <Label className="text-xs text-muted-foreground mb-1.5 block">Coating Type</Label>
-          <Select value={coatingId || ''} onValueChange={(v) => onCoatingChange(v || null)}>
-            <SelectTrigger className="h-9 text-sm">
-              <SelectValue placeholder="Select coating...">
-                {selectedCoating ? selectedCoating.name : 'Select coating...'}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent className="max-h-64">
-              {finishingCategoryOrder.map((category) => {
-                const coatings = getFinishingsByCategory(category);
-                if (coatings.length === 0) return null;
-                return (
-                  <SelectGroup key={category}>
-                    <SelectLabel className="text-xs font-bold text-primary uppercase tracking-wide">
-                      {finishingCategoryLabels[category]}
-                    </SelectLabel>
-                    {coatings.map((coating) => (
-                      <SelectItem key={coating.id} value={coating.id} className="text-sm">
-                        <div className="flex items-center gap-2">
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                role="combobox"
+                aria-expanded={open}
+                className="w-full h-9 justify-between text-sm font-normal"
+              >
+                <span className="truncate">
+                  {selectedCoating ? selectedCoating.name : 'Select coating...'}
+                </span>
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[280px] p-0" align="start">
+              <Command>
+                <CommandInput placeholder="Search coatings..." />
+                <CommandList className="max-h-64">
+                  <CommandEmpty>No coating found.</CommandEmpty>
+                  {groupedCoatings.map((group) => (
+                    <CommandGroup key={group.category} heading={group.label}>
+                      {group.coatings.map((coating) => (
+                        <CommandItem
+                          key={coating.id}
+                          value={`${coating.name} ${coating.description}`}
+                          onSelect={() => {
+                            onCoatingChange(coating.id);
+                            setOpen(false);
+                          }}
+                          className="text-sm"
+                        >
+                          <Check
+                            className={cn(
+                              "mr-2 h-4 w-4",
+                              coatingId === coating.id ? "opacity-100" : "opacity-0"
+                            )}
+                          />
                           <span>{coating.name}</span>
                           {coating.vocContent !== undefined && coating.vocContent > 0 && (
-                            <span className="text-xs text-muted-foreground">
+                            <span className="ml-auto text-xs text-muted-foreground">
                               ({coating.vocContent} g/L VOC)
                             </span>
                           )}
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                );
-              })}
-            </SelectContent>
-          </Select>
+                        </CommandItem>
+                      ))}
+                    </CommandGroup>
+                  ))}
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
         </div>
         
         <div className="w-28">
@@ -93,47 +125,68 @@ export const FinishingSelector = ({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label className="text-sm text-muted-foreground mb-2 block">Coating Type</Label>
-          <Select value={coatingId || ''} onValueChange={(v) => onCoatingChange(v || null)}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select a coating type...">
-                {selectedCoating ? selectedCoating.name : 'Select a coating type...'}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent className="max-h-72">
-              {finishingCategoryOrder.map((category) => {
-                const coatings = getFinishingsByCategory(category);
-                if (coatings.length === 0) return null;
-                return (
-                  <SelectGroup key={category}>
-                    <SelectLabel className="text-xs font-bold text-primary uppercase tracking-wide py-2">
-                      {finishingCategoryLabels[category]}
-                    </SelectLabel>
-                    {coatings.map((coating) => (
-                      <SelectItem key={coating.id} value={coating.id}>
-                        <div className="flex flex-col gap-0.5">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium">{coating.name}</span>
-                            {coating.vocContent !== undefined && (
-                              <span className={`text-xs px-1.5 py-0.5 rounded ${
-                                coating.vocContent === 0 
-                                  ? 'bg-primary/20 text-primary' 
-                                  : coating.vocContent <= 100 
-                                    ? 'bg-amber-500/20 text-amber-600'
-                                    : 'bg-destructive/20 text-destructive'
-                              }`}>
-                                {coating.vocContent === 0 ? 'Zero VOC' : `${coating.vocContent} g/L`}
-                              </span>
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                role="combobox"
+                aria-expanded={open}
+                className="w-full justify-between font-normal"
+              >
+                <span className="truncate">
+                  {selectedCoating ? selectedCoating.name : 'Select a coating type...'}
+                </span>
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[350px] p-0" align="start">
+              <Command>
+                <CommandInput placeholder="Search coatings..." />
+                <CommandList className="max-h-72">
+                  <CommandEmpty>No coating found.</CommandEmpty>
+                  {groupedCoatings.map((group) => (
+                    <CommandGroup key={group.category} heading={group.label}>
+                      {group.coatings.map((coating) => (
+                        <CommandItem
+                          key={coating.id}
+                          value={`${coating.name} ${coating.description}`}
+                          onSelect={() => {
+                            onCoatingChange(coating.id);
+                            setOpen(false);
+                          }}
+                        >
+                          <Check
+                            className={cn(
+                              "mr-2 h-4 w-4 shrink-0",
+                              coatingId === coating.id ? "opacity-100" : "opacity-0"
                             )}
+                          />
+                          <div className="flex flex-col gap-0.5 min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium truncate">{coating.name}</span>
+                              {coating.vocContent !== undefined && (
+                                <span className={cn(
+                                  "text-xs px-1.5 py-0.5 rounded shrink-0",
+                                  coating.vocContent === 0 
+                                    ? 'bg-primary/20 text-primary' 
+                                    : coating.vocContent <= 100 
+                                      ? 'bg-amber-500/20 text-amber-600'
+                                      : 'bg-destructive/20 text-destructive'
+                                )}>
+                                  {coating.vocContent === 0 ? 'Zero VOC' : `${coating.vocContent} g/L`}
+                                </span>
+                              )}
+                            </div>
+                            <span className="text-xs text-muted-foreground truncate">{coating.description}</span>
                           </div>
-                          <span className="text-xs text-muted-foreground">{coating.description}</span>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                );
-              })}
-            </SelectContent>
-          </Select>
+                        </CommandItem>
+                      ))}
+                    </CommandGroup>
+                  ))}
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
         </div>
 
         <div>
