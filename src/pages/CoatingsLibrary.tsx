@@ -372,12 +372,17 @@ export default function CoatingsLibrary() {
       // Exclude "No Finish" from the library display
       if (coating.id === 'none') return false;
       
-      const matchesSearch = searchQuery === '' || 
-        coating.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        finishingCategoryLabels[coating.category].toLowerCase().includes(searchQuery.toLowerCase()) ||
-        coating.description.toLowerCase().includes(searchQuery.toLowerCase());
-      
+      const searchLower = searchQuery.toLowerCase();
       const coatingChars = getCharacteristics(coating);
+      const applications = getApplications(coating);
+      
+      const matchesSearch = searchQuery === '' || 
+        coating.name.toLowerCase().includes(searchLower) ||
+        finishingCategoryLabels[coating.category].toLowerCase().includes(searchLower) ||
+        coating.description.toLowerCase().includes(searchLower) ||
+        coatingChars.some(char => char.toLowerCase().includes(searchLower)) ||
+        applications.toLowerCase().includes(searchLower);
+      
       const matchesCharacteristics = selectedCharacteristics.length === 0 ||
         selectedCharacteristics.some(char => coatingChars.includes(char));
       
@@ -447,7 +452,7 @@ export default function CoatingsLibrary() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search coatings..."
+              placeholder="Search coatings, characteristics, or applications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10 h-10 bg-card border-foreground/30 focus:border-primary"
