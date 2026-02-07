@@ -231,8 +231,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         
-        {/* Left side: Title and Tabs stacked */}
-        <div className="flex-1 flex flex-col justify-between">
+        {/* Left side: Title at top, Tabs at bottom - stretches to match image height */}
+        <div className="flex-1 flex flex-col justify-between self-stretch">
           {/* Project Name */}
           <div>
             {isEditingName ? (
@@ -279,8 +279,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             )}
           </div>
 
-          {/* Tabs - positioned below title, bottom-aligned with image, left page-aligned */}
-          <div className="mt-2 -ml-14">
+          {/* Tabs - at bottom, left page-aligned */}
+          <div className="-ml-14">
             <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
               <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
                 <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
