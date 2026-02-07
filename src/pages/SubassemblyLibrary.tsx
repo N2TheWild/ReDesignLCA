@@ -42,6 +42,77 @@ const categoryLabels: Record<string, { name: string; description: string }> = {
   'general': { name: 'General Components', description: 'Miscellaneous pre-built subassemblies' },
 };
 
+// Get use cases for subassemblies - helps with search
+const getSubassemblyUseCases = (name: string, category: string | null): string => {
+  const nameLower = name.toLowerCase();
+  
+  // Motors
+  if (nameLower.includes('stepper') || nameLower.includes('nema')) return '3D printers, CNC machines, robotics, automation, positioning systems';
+  if (nameLower.includes('servo')) return 'Robotics, CNC machines, camera gimbals, RC vehicles, industrial automation';
+  if (nameLower.includes('dc motor') || nameLower.includes('brushed dc')) return 'Power tools, toys, automotive, fans, pumps, conveyors';
+  if (nameLower.includes('brushless') || nameLower.includes('bldc')) return 'Drones, electric vehicles, hard drives, fans, RC vehicles';
+  if (nameLower.includes('ac motor')) return 'HVAC systems, industrial machinery, pumps, compressors, appliances';
+  if (nameLower.includes('linear actuator')) return 'Adjustable desks, medical beds, robotics, automation, doors';
+  
+  // Power & Electronics
+  if (nameLower.includes('battery pack') || nameLower.includes('li-ion pack')) return 'Electric vehicles, power tools, laptops, e-bikes, energy storage';
+  if (nameLower.includes('battery cell')) return 'Consumer electronics, electric vehicles, power banks, flashlights';
+  if (nameLower.includes('power supply') || nameLower.includes('psu')) return 'Computers, LED lighting, industrial equipment, audio systems';
+  if (nameLower.includes('inverter')) return 'Solar systems, UPS, electric vehicles, motor drives';
+  if (nameLower.includes('dc-dc') || nameLower.includes('converter')) return 'Automotive, telecom, embedded systems, USB chargers';
+  if (nameLower.includes('transformer')) return 'Power adapters, audio equipment, industrial machinery, charging stations';
+  
+  // Electronics
+  if (nameLower.includes('pcb') || nameLower.includes('circuit board')) return 'Smartphones, computers, IoT devices, medical equipment, automotive';
+  if (nameLower.includes('microcontroller') || nameLower.includes('mcu')) return 'IoT devices, appliances, automotive, wearables, smart home';
+  if (nameLower.includes('display') || nameLower.includes('lcd') || nameLower.includes('oled')) return 'Smartphones, monitors, TVs, dashboards, wearables, appliances';
+  if (nameLower.includes('camera')) return 'Smartphones, security systems, drones, laptops, medical devices';
+  if (nameLower.includes('led')) return 'Lighting, displays, indicators, automotive, signage';
+  if (nameLower.includes('speaker')) return 'Audio systems, smartphones, TVs, laptops, smart speakers';
+  
+  // Sensors
+  if (nameLower.includes('imu') || nameLower.includes('accelerometer') || nameLower.includes('gyro')) return 'Drones, smartphones, wearables, robotics, navigation';
+  if (nameLower.includes('gps')) return 'Navigation, drones, fleet tracking, smartphones, wearables';
+  if (nameLower.includes('temperature') || nameLower.includes('thermocouple')) return 'HVAC, industrial, appliances, automotive, medical';
+  if (nameLower.includes('pressure')) return 'Automotive, industrial, medical, weather stations, HVAC';
+  
+  // Mechanical
+  if (nameLower.includes('gearbox') || nameLower.includes('reducer')) return 'Robotics, conveyors, automotive, industrial machinery';
+  if (nameLower.includes('bearing')) return 'Motors, wheels, machinery, conveyors, automotive';
+  if (nameLower.includes('pump')) return 'HVAC, medical, automotive, industrial, appliances';
+  if (nameLower.includes('compressor')) return 'Refrigeration, HVAC, pneumatic tools, automotive AC';
+  if (nameLower.includes('solenoid') || nameLower.includes('valve')) return 'HVAC, automotive, industrial automation, medical devices';
+  if (nameLower.includes('hydraulic')) return 'Construction equipment, industrial machinery, automotive, aircraft';
+  
+  // Thermal
+  if (nameLower.includes('heatsink')) return 'CPUs, GPUs, power electronics, LED lighting, amplifiers';
+  if (nameLower.includes('fan') || nameLower.includes('cooling')) return 'Computers, HVAC, electronics enclosures, automotive';
+  if (nameLower.includes('heating element')) return 'Appliances, industrial heaters, 3D printers, HVAC';
+  if (nameLower.includes('tec') || nameLower.includes('peltier')) return 'CPU coolers, portable coolers, laser cooling, medical';
+  
+  // Connectors & Wiring
+  if (nameLower.includes('wire harness') || nameLower.includes('cable')) return 'Automotive, appliances, industrial machinery, electronics';
+  if (nameLower.includes('usb')) return 'Consumer electronics, charging, data transfer, peripherals';
+  if (nameLower.includes('connector') || nameLower.includes('terminal')) return 'Electronics, automotive, industrial, power distribution';
+  
+  // Passive components
+  if (nameLower.includes('capacitor')) return 'Power supplies, audio, motor drives, filtering, energy storage';
+  if (nameLower.includes('inductor')) return 'Power supplies, filters, RF circuits, motor drives';
+  if (nameLower.includes('relay') || nameLower.includes('contactor')) return 'Industrial automation, HVAC, automotive, appliances';
+  if (nameLower.includes('mosfet') || nameLower.includes('transistor')) return 'Power electronics, motor drives, switching, amplifiers';
+  
+  // Category-based fallback
+  if (category === 'electrical') return 'Industrial machinery, automation, power systems';
+  if (category === 'electronics') return 'Consumer electronics, IoT, embedded systems';
+  if (category === 'mechanical') return 'Industrial machinery, robotics, automation';
+  if (category === 'thermal') return 'Electronics cooling, HVAC, thermal management';
+  if (category === 'power') return 'Power systems, energy conversion, motor control';
+  if (category === 'batteries') return 'Portable devices, electric vehicles, energy storage';
+  if (category === 'sensors') return 'IoT, automation, monitoring systems';
+  
+  return 'Industrial applications, electronics, automation';
+};
+
 const formatValue = (value: number | null | undefined): string => {
   if (value === null || value === undefined) return '—';
   if (value === 0) return '0';
@@ -300,11 +371,14 @@ export default function SubassemblyLibrary() {
     if (!subassemblies) return [];
     return subassemblies.filter((sub) => {
       const searchLower = searchQuery.toLowerCase();
+      const useCases = getSubassemblyUseCases(sub.name, sub.category).toLowerCase();
+      
       const matchesSearch = searchQuery === '' ||
         sub.name.toLowerCase().includes(searchLower) ||
         (sub.description && sub.description.toLowerCase().includes(searchLower)) ||
         (sub.category && sub.category.toLowerCase().includes(searchLower)) ||
-        (sub.data_source && sub.data_source.toLowerCase().includes(searchLower));
+        (sub.data_source && sub.data_source.toLowerCase().includes(searchLower)) ||
+        useCases.includes(searchLower);
 
       return matchesSearch;
     });
