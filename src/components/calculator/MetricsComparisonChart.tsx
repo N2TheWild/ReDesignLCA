@@ -100,7 +100,7 @@ export function MetricsComparisonChart({
 
   if (!hasBothMaterials) {
     return (
-      <div className="rounded-xl border-2 border-border bg-card/90 backdrop-blur-xl p-8">
+      <div className="rounded-xl bg-card/90 backdrop-blur-xl p-8">
         <div className="text-center text-muted-foreground">
           <p className="text-lg font-medium mb-2">Select both materials to compare</p>
           <p className="text-sm">Choose Material A and Material B above to see the comparison chart</p>
@@ -110,7 +110,7 @@ export function MetricsComparisonChart({
   }
 
   return (
-    <div className="rounded-xl border-2 border-border bg-card/90 backdrop-blur-xl overflow-hidden">
+    <div className="rounded-xl bg-card/90 backdrop-blur-xl overflow-hidden">
       {/* Header */}
       <div className="bg-muted-foreground px-6 py-4 border-b border-border/50">
         <h2 className="text-lg font-bold text-white uppercase tracking-wide text-center">
