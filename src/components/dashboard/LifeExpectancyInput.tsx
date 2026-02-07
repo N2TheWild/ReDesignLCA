@@ -27,16 +27,13 @@
    onChange,
    isLoading = false,
  }: LifeExpectancyInputProps) => {
-   const [isOpen, setIsOpen] = useState(value !== null && value > 0);
+   const [isOpen, setIsOpen] = useState(false);
    const [localValue, setLocalValue] = useState<string>(value?.toString() || '');
  
-   // Sync local value with prop
-   useEffect(() => {
-     setLocalValue(value?.toString() || '');
-     if (value !== null && value > 0) {
-       setIsOpen(true);
-     }
-   }, [value]);
+    // Sync local value with prop
+    useEffect(() => {
+      setLocalValue(value?.toString() || '');
+    }, [value]);
  
    const handleBlur = () => {
      const numValue = parseFloat(localValue);

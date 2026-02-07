@@ -65,7 +65,7 @@ interface TransportationCalculatorProps {
 }
 
 export const TransportationCalculator = ({ compact = false, value, onChange }: TransportationCalculatorProps) => {
-  const [isOpen, setIsOpen] = useState(value !== null && value !== undefined);
+  const [isOpen, setIsOpen] = useState(false);
   const [modeId, setModeId] = useState(value?.modeId ?? 'heavy-truck');
   const [weight, setWeight] = useState(value?.weight ?? 1);
   const [weightUnit, setWeightUnit] = useState<'kg' | 'tonnes'>(value?.weightUnit ?? 'tonnes');
@@ -82,7 +82,6 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
       setDistance(value.distance);
       setDistanceUnit(value.distanceUnit);
       setLoadFactor(value.loadFactor);
-      setIsOpen(true);
     }
   }, [value]);
 
