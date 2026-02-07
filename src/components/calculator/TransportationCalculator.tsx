@@ -203,6 +203,11 @@ export const TransportationCalculator = ({ compact = false, value, onChange }: T
 
       <CollapsibleContent className="mt-4">
         <div className="border border-border bg-card p-6 space-y-6">
+          <div className="text-sm text-muted-foreground space-y-2">
+            <p>Transportation emissions capture the carbon cost of moving your product from factory to customer. Mode selection dramatically impacts footprint—sea freight emits ~95% less CO₂ than air cargo per kg-km.</p>
+            <p><strong className="text-foreground">Key Metric:</strong> kgCO₂e per shipment based on distance, weight, and transport mode.</p>
+          </div>
+
           {/* Input Form */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Transport Mode */}
