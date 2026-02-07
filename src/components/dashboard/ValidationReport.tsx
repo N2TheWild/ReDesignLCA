@@ -190,7 +190,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
       <div ref={reportRef} className="space-y-6 bg-background p-6 rounded-xl">
         {/* Report Header */}
         <div className="text-center mb-8">
-          <h1 className="hero-number text-gradient-sage mb-4">RedesignLab</h1>
+          <h1 className="hero-number text-gradient-sage mb-4">ReDesign Report</h1>
           <p className="text-lg text-muted-foreground">Sustainability Validation Report</p>
           <p className="text-sm text-muted-foreground mt-2">
             Generated on {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
