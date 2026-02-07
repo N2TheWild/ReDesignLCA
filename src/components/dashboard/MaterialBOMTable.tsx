@@ -405,7 +405,7 @@ export const MaterialBOMTable = ({
                           onClick={handleAdd}
                           disabled={addMaterial.isPending}
                         >
-                          <Check className="h-4 w-4 text-primary" />
+                          <Check className="h-8 w-8 text-muted-foreground" />
                         </Button>
                         <Button
                           variant="ghost"
