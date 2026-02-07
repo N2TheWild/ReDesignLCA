@@ -351,11 +351,9 @@ export const StretchGoalDesign = ({
             </TooltipProvider>
           </div>
 
-          <div className="text-sm text-muted-foreground space-y-2">
-            <p>This measures what happens to the product when it is discarded.</p>
-            <p><strong className="text-foreground">Why it Matters:</strong> This calculates the potential to "close the loop." By designing for disassembly and using recyclable materials, you can create a "Carbon Credit," reducing the net footprint of your product by keeping materials out of landfills.</p>
-            <p><strong className="text-foreground">Key Metric:</strong> % Circularity (The percentage of material that can be successfully recovered and reused).</p>
-          </div>
+          <p className="text-sm text-muted-foreground">
+            The End-of-Life phase calculates the potential for circularity; by designing for disassembly and using recyclable materials, you can generate a "Carbon Credit" that reduces the net footprint by keeping materials out of landfills, ultimately lowering the total lifetime impact (kgCO<sub>2</sub>e / Year) and increasing the product's circularity percentage.
+          </p>
 
           <div className="border border-border bg-muted/30 p-4 rounded-lg space-y-6">
             {/* Landfill Slider */}
