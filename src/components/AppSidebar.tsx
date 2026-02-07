@@ -22,7 +22,7 @@ const navItems = [
   { title: 'Coatings Library', url: '/coatings', icon: Paintbrush },
   { title: 'Process Library', url: '/processes', icon: Factory },
   { title: 'Subassembly Library', url: '/subassemblies', icon: Box },
-  { title: 'Material Comparison', url: '/calculator', icon: ArrowLeftRight },
+  { title: 'Compare Materials', url: '/calculator', icon: ArrowLeftRight },
   { title: 'Sources', url: '/sources', icon: BookOpen },
   { title: 'Pricing', url: '/pricing', icon: CreditCard },
 ];
