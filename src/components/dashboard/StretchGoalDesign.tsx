@@ -251,82 +251,84 @@ export const StretchGoalDesign = ({
             </p>
           )}
 
-          <div className="grid gap-4 md:grid-cols-3">
-            {/* Power Input */}
-            <div className="space-y-2">
-              <Label className="text-sm text-muted-foreground">Power Consumption</Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  type="number"
-                  value={localPower}
-                  onChange={(e) => setLocalPower(e.target.value)}
-                  onBlur={handleUsePhaseBlur}
-                  placeholder="e.g., 50"
-                  className="bg-background"
-                  min={0}
-                  step={1}
-                  disabled={isLoading}
-                />
-                <span className="text-sm text-muted-foreground w-8">W</span>
+          <div className="border border-border bg-muted/30 p-4 rounded-lg space-y-4">
+            <div className="grid gap-4 md:grid-cols-3">
+              {/* Power Input */}
+              <div className="space-y-2">
+                <Label className="text-sm text-muted-foreground">Power Consumption</Label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    value={localPower}
+                    onChange={(e) => setLocalPower(e.target.value)}
+                    onBlur={handleUsePhaseBlur}
+                    placeholder="e.g., 50"
+                    className="bg-background"
+                    min={0}
+                    step={1}
+                    disabled={isLoading}
+                  />
+                  <span className="text-sm text-muted-foreground w-8">W</span>
+                </div>
               </div>
-            </div>
 
-            {/* Time per Day */}
-            <div className="space-y-2">
-              <Label className="text-sm text-muted-foreground">Usage Time / Day</Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  type="number"
-                  value={localHours}
-                  onChange={(e) => setLocalHours(e.target.value)}
-                  onBlur={handleUsePhaseBlur}
-                  placeholder={timeUnit === 'hours' ? 'e.g., 8' : 'e.g., 480'}
-                  className="bg-background"
-                  min={0}
-                  max={timeUnit === 'hours' ? 24 : 1440}
-                  step={timeUnit === 'hours' ? 0.5 : 15}
-                  disabled={isLoading}
-                />
-                <Select value={timeUnit} onValueChange={(v) => handleTimeUnitChange(v as 'hours' | 'minutes')} disabled={isLoading}>
-                  <SelectTrigger className="w-20 bg-background">
-                    <SelectValue />
+              {/* Time per Day */}
+              <div className="space-y-2">
+                <Label className="text-sm text-muted-foreground">Usage Time / Day</Label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    value={localHours}
+                    onChange={(e) => setLocalHours(e.target.value)}
+                    onBlur={handleUsePhaseBlur}
+                    placeholder={timeUnit === 'hours' ? 'e.g., 8' : 'e.g., 480'}
+                    className="bg-background"
+                    min={0}
+                    max={timeUnit === 'hours' ? 24 : 1440}
+                    step={timeUnit === 'hours' ? 0.5 : 15}
+                    disabled={isLoading}
+                  />
+                  <Select value={timeUnit} onValueChange={(v) => handleTimeUnitChange(v as 'hours' | 'minutes')} disabled={isLoading}>
+                    <SelectTrigger className="w-20 bg-background">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-popover">
+                      <SelectItem value="hours">hrs</SelectItem>
+                      <SelectItem value="minutes">min</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Grid Intensity */}
+              <div className="space-y-2">
+                <Label className="text-sm text-muted-foreground">Grid Region</Label>
+                <Select value={localGridId} onValueChange={handleGridChange} disabled={isLoading}>
+                  <SelectTrigger className="bg-background">
+                    <SelectValue placeholder="Select region" />
                   </SelectTrigger>
-                  <SelectContent className="bg-popover">
-                    <SelectItem value="hours">hrs</SelectItem>
-                    <SelectItem value="minutes">min</SelectItem>
+                  <SelectContent className="bg-popover max-h-80">
+                    {Object.entries(groupedRegions).map(([region, regions]) => (
+                      <SelectGroup key={region}>
+                        <SelectLabel className="text-xs text-muted-foreground uppercase">{region}</SelectLabel>
+                        {regions.map((r) => (
+                          <SelectItem key={r.id} value={r.id}>
+                            {r.name} ({r.intensity} gCO₂e/kWh)
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
             </div>
 
-            {/* Grid Intensity */}
-            <div className="space-y-2">
-              <Label className="text-sm text-muted-foreground">Grid Region</Label>
-              <Select value={localGridId} onValueChange={handleGridChange} disabled={isLoading}>
-                <SelectTrigger className="bg-background">
-                  <SelectValue placeholder="Select region" />
-                </SelectTrigger>
-                <SelectContent className="bg-popover max-h-80">
-                  {Object.entries(groupedRegions).map(([region, regions]) => (
-                    <SelectGroup key={region}>
-                      <SelectLabel className="text-xs text-muted-foreground uppercase">{region}</SelectLabel>
-                      {regions.map((r) => (
-                        <SelectItem key={r.id} value={r.id}>
-                          {r.name} ({r.intensity} gCO₂e/kWh)
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            {selectedGridRegion && (
+              <p className="text-xs text-muted-foreground">
+                Source: {selectedGridRegion.source} • Grid intensity includes transmission losses ({(LOSSES_FACTOR * 100).toFixed(0)}%)
+              </p>
+            )}
           </div>
-
-          {selectedGridRegion && (
-            <p className="text-xs text-muted-foreground">
-              Source: {selectedGridRegion.source} • Grid intensity includes transmission losses ({(LOSSES_FACTOR * 100).toFixed(0)}%)
-            </p>
-          )}
         </div>
 
         {/* End of Life Section */}
