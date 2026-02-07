@@ -321,8 +321,13 @@ export default function ManufacturingLibrary() {
   return (
     <div className="min-h-screen bg-background">
       {/* Large Header Area */}
-      <div className="bg-primary">
-        <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16">
+      <div className="bg-primary relative overflow-hidden">
+        <img 
+          src="/library-header-texture.png" 
+          alt="" 
+          className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+        />
+        <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16 relative z-10">
           <span className="text-xs text-primary-foreground/70 uppercase tracking-wide block mb-2">Catalog</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
             Manufacturing Processes
