@@ -132,14 +132,7 @@ function ProcessCard({ process, onClick }: { process: ManufacturingProcess; onCl
 
       <div className="p-4">
         {/* Process Name */}
-        <h3 className="font-bold text-sm mb-2 line-clamp-1">{process.name}</h3>
-
-        {/* Use Cases */}
-        {process.useCases && (
-          <p className="text-[10px] text-muted-foreground mb-3 line-clamp-2 leading-relaxed">
-            {process.useCases}
-          </p>
-        )}
+        <h3 className="font-bold text-sm mb-3 line-clamp-1">{process.name}</h3>
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2 mb-3 text-center">
@@ -204,6 +197,16 @@ function ProcessDetailSheet({ process, open, onClose }: { process: Manufacturing
             </h4>
             <p className="text-sm">{process.description}</p>
           </div>
+
+          {/* Use Cases */}
+          {process.useCases && (
+            <div className="border-t border-foreground/20 pt-6">
+              <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                Common Applications
+              </h4>
+              <p className="text-sm">{process.useCases}</p>
+            </div>
+          )}
 
           {/* Environmental Impact */}
           <div className="border-t border-foreground/20 pt-6">
