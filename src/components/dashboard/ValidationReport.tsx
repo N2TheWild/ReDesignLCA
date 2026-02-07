@@ -301,8 +301,8 @@ export const ValidationReport = ({
               <SignedImage
                 filePath={legacyImageUrl}
                 alt="Legacy product design"
-                className="w-full h-44 object-contain bg-background"
-                fallbackClassName="h-44"
+                className="w-full h-[22rem] object-contain bg-background"
+                fallbackClassName="h-[22rem]"
               />
             </div>
 
@@ -387,8 +387,8 @@ export const ValidationReport = ({
               <SignedImage
                 filePath={proposedImageUrl}
                 alt="Proposed product design"
-                className="w-full h-44 object-contain bg-background"
-                fallbackClassName="h-44"
+                className="w-full h-[22rem] object-contain bg-background"
+                fallbackClassName="h-[22rem]"
               />
             </div>
 
