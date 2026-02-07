@@ -431,7 +431,7 @@ export default function CoatingsLibrary() {
         <img 
           src="/coatings-header-texture.png" 
           alt="" 
-          className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none invert"
+          className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
         />
         <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16 relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
