@@ -203,8 +203,11 @@ export const StretchGoalDesign = ({
                 <TooltipTrigger asChild>
                   <Info className="h-4 w-4 text-muted-foreground cursor-help" />
                 </TooltipTrigger>
-                <TooltipContent className="max-w-xs">
-                  <p>Calculate lifetime energy use and associated carbon emissions based on power consumption, daily usage, and regional grid carbon intensity.</p>
+                <TooltipContent className="max-w-sm">
+                  <p className="font-semibold mb-1">Lifetime Use Phase Impact</p>
+                  <p className="text-xs">E<sub>use</sub> = Power (kW) × Hours/Day × 365 × Lifespan × (1 + Losses)</p>
+                  <p className="text-xs mt-1">C<sub>use</sub> = E<sub>use</sub> × Grid Intensity (gCO₂e/kWh)</p>
+                  <p className="mt-2 text-xs">Grid intensity varies by region based on the local energy mix. Data sourced from IEA and EPA eGRID.</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
