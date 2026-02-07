@@ -240,8 +240,7 @@ export const StretchGoalDesign = ({
           </div>
 
           <div className="text-sm text-muted-foreground space-y-2">
-            <p>This measures the resources your product consumes while it is being used by the customer.</p>
-            <p><strong className="text-foreground">Why it Matters:</strong> A highly efficient product can save energy and money over its lifespan, offsetting a high manufacturing footprint. Conversely, an inefficient product might seem "green" initially but cause massive pollution over 10 years of use.</p>
+            <p>The Use Phase measures annual operational energy and water consumption, where selecting high-efficiency subassemblies—such as low-wattage motors or advanced heating elements—directly reduces long-term carbon emissions and offsets the initial manufacturing impact.</p>
             <p><strong className="text-foreground">Key Metric:</strong> kgCO₂e / Year (Carbon emissions produced per year of operation).</p>
           </div>
 
