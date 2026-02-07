@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, forwardRef, useImperativeHandle } from 'react';
 import { CheckCircle, AlertTriangle, TrendingDown, TrendingUp, Award, Leaf, Zap, Droplet, Skull, Wrench, Package, Paintbrush, Download, Loader2, Ship, TrainFront, Truck, Plane, Clock } from 'lucide-react';
 import {
   BarChart,
@@ -63,6 +63,11 @@ interface ValidationReportProps {
   proposedLifeExpectancy?: number | null;
 }
 
+export interface ValidationReportHandle {
+  exportPDF: () => Promise<void>;
+  isExporting: boolean;
+}
+
 const getTransportIcon = (iconName: string, className?: string) => {
   const icons: Record<string, React.ReactNode> = {
     Ship: <Ship className={className} />,
@@ -73,7 +78,7 @@ const getTransportIcon = (iconName: string, className?: string) => {
   return icons[iconName] || <Truck className={className} />;
 };
 
-export const ValidationReport = ({ 
+export const ValidationReport = forwardRef<ValidationReportHandle, ValidationReportProps>(({ 
   legacyTotals, 
   proposedTotals,
   legacyImageUrl,
@@ -82,7 +87,7 @@ export const ValidationReport = ({
   proposedTransportation,
   legacyLifeExpectancy,
   proposedLifeExpectancy,
-}: ValidationReportProps) => {
+}, ref) => {
   const reportRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
 
@@ -153,6 +158,12 @@ export const ValidationReport = ({
     }
   };
 
+  // Expose export function to parent
+  useImperativeHandle(ref, () => ({
+    exportPDF: handleExportPDF,
+    isExporting,
+  }));
+
   const formatValue = (value: number, isToxicity = false) => {
     if (isToxicity) {
       return value < 0.01 ? value.toExponential(2) : value.toFixed(4);
@@ -175,27 +186,6 @@ export const ValidationReport = ({
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Export Button */}
-      <div className="flex justify-end">
-        <Button
-          onClick={handleExportPDF}
-          disabled={isExporting}
-          className="bg-primary text-primary-foreground hover:bg-primary/90"
-        >
-          {isExporting ? (
-            <>
-              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              Generating PDF...
-            </>
-          ) : (
-            <>
-              <Download className="h-4 w-4 mr-2" />
-              Export PDF Report
-            </>
-          )}
-        </Button>
-      </div>
-
       {/* Report Content - wrapped in ref for PDF export */}
       <div ref={reportRef} className="space-y-6 bg-background p-6 rounded-xl">
         {/* Report Header */}
@@ -1058,4 +1048,4 @@ export const ValidationReport = ({
       </div>
     </div>
   );
-};
+});
