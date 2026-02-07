@@ -40,6 +40,7 @@ import {
   ProjectSubassembly,
 } from '@/hooks/useSubassemblies';
 import { cn } from '@/lib/utils';
+import { getSubassemblyImage } from '@/data/subassemblyImages';
 
 interface SubassemblyTableProps {
   projectId: string;
@@ -242,13 +243,22 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
               {projectSubassemblies.map((ps) => (
                 <TableRow key={ps.id} className="border-foreground/10">
                   <TableCell>
-                    <div>
-                      <span className="font-medium text-sm">{ps.subassembly.name}</span>
-                      {ps.subassembly.data_source && (
-                        <span className="block text-xs text-muted-foreground truncate max-w-[200px]">
-                          {ps.subassembly.data_source}
-                        </span>
+                    <div className="flex items-center gap-2">
+                      {getSubassemblyImage(ps.subassembly.name, ps.subassembly.category) && (
+                        <img 
+                          src={getSubassemblyImage(ps.subassembly.name, ps.subassembly.category)!} 
+                          alt="" 
+                          className="w-5 h-5 rounded object-cover flex-shrink-0"
+                        />
                       )}
+                      <div>
+                        <span className="font-medium text-sm">{ps.subassembly.name}</span>
+                        {ps.subassembly.data_source && (
+                          <span className="block text-xs text-muted-foreground truncate max-w-[200px]">
+                            {ps.subassembly.data_source}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </TableCell>
                   <TableCell className="text-center">

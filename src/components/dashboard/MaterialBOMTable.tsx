@@ -29,6 +29,7 @@ import { LifeExpectancyInput } from './LifeExpectancyInput';
 import { SubassemblyTable } from './SubassemblyTable';
 import { StretchGoalDesign, UsePhaseConfig, EndOfLifeConfig } from './StretchGoalDesign';
 import { getMaterialById } from '@/data/materials';
+import { getMaterialImage } from '@/data/materialImages';
 import type { TransportationConfig } from '@/hooks/useProjects';
 import {
   calculateTotalProcessImpact,
@@ -451,13 +452,22 @@ export const MaterialBOMTable = ({
                           </Button>
                         </TableCell>
                         <TableCell className="font-medium">
-                          <div>
-                            {material?.name || pm.material_id}
-                            {hasProcesses && (
-                              <span className="ml-2 text-xs text-muted-foreground">
-                                +{pm.processes.length} process{pm.processes.length > 1 ? 'es' : ''}
-                              </span>
+                          <div className="flex items-center gap-2">
+                            {getMaterialImage(pm.material_id) && (
+                              <img 
+                                src={getMaterialImage(pm.material_id)} 
+                                alt="" 
+                                className="w-5 h-5 rounded object-cover flex-shrink-0"
+                              />
                             )}
+                            <div>
+                              {material?.name || pm.material_id}
+                              {hasProcesses && (
+                                <span className="ml-2 text-xs text-muted-foreground">
+                                  +{pm.processes.length} process{pm.processes.length > 1 ? 'es' : ''}
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </TableCell>
                         <TableCell className="text-right">
