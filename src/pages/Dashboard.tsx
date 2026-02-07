@@ -62,15 +62,13 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section with Background Image */}
-      <div className="relative">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-accent"
-          style={{ backgroundImage: `url(${splashHero})` }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/30" />
+      {/* Fixed Parallax Background Image */}
+      <div 
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat bg-accent -z-10"
+        style={{ backgroundImage: `url(${splashHero})` }}
+      />
+      {/* Fixed Dark Overlay */}
+      <div className="fixed inset-0 bg-black/30 -z-10" />
         
         {/* Content over background */}
         <div className="relative z-10">
@@ -155,10 +153,9 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-      </div>
-
+      
       {/* Projects Section - Below the hero background */}
-      <main className="container max-w-5xl mx-auto px-6 py-12">
+      <main className="container max-w-5xl mx-auto px-6 py-12 bg-background relative z-10">
         
         {/* Projects Section - Only show header when projects exist */}
         {projects.length > 0 && (
