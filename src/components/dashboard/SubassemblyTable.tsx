@@ -148,6 +148,11 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
           className="w-full font-bold text-base justify-center"
         >
           Subassemblies
+          {projectSubassemblies.length > 0 && (
+            <span className="text-xs opacity-80 ml-1">
+              ({projectSubassemblies.length})
+            </span>
+          )}
           <ChevronDown className={cn("h-4 w-4 ml-2 transition-transform", isOpen && "rotate-180")} />
         </Button>
       </CollapsibleTrigger>
