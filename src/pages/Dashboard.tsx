@@ -168,7 +168,15 @@ const Dashboard = () => {
             <div className="mb-8">
               <div className="flex items-center justify-between">
                 <h3 className="text-2xl font-bold tracking-tight">Your Projects</h3>
-                <span className="text-sm text-muted-foreground">{projects.length} project{projects.length !== 1 ? 's' : ''}</span>
+                <CreateProjectDialog 
+                  onProjectCreated={(id) => setSelectedProjectId(id)}
+                  trigger={
+                    <Button variant="outline" size="sm" className="gap-2">
+                      <Plus className="h-4 w-4" />
+                      Add Project
+                    </Button>
+                  }
+                />
               </div>
             </div>
           )}
