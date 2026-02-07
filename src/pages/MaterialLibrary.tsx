@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search, Filter, X, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { SEO } from '@/components/SEO';
 import shoeIcon from '@/assets/icons/shoe-icon.png';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -586,7 +587,14 @@ export default function MaterialLibrary() {
   }, [filteredMaterials]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="Material Database - 148+ Materials with Environmental Impact Data"
+        description="Comprehensive material database with carbon footprint (GWP), embodied energy, water usage, and toxicity data for metals, plastics, bio-based materials, ceramics, and electronics. Free LCA material data for engineers."
+        keywords="material database, embodied carbon materials, material properties, sustainable materials database, eco-materials, LCA materials data, metals carbon footprint, plastics environmental impact, bio-based materials, engineering materials, material selection"
+        canonicalPath="/materials"
+      />
+      <div className="min-h-screen bg-background">
       {/* Large Header Area */}
       <div className="bg-primary relative overflow-hidden">
         <img 
@@ -713,5 +721,6 @@ export default function MaterialLibrary() {
         />
       </div>
     </div>
+    </>
   );
 }

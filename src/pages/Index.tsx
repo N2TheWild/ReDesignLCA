@@ -4,6 +4,7 @@ import { materials } from '@/data/materials';
 import { MaterialComparisonInputCard } from '@/components/calculator/MaterialComparisonInputCard';
 import { MetricsComparisonChart } from '@/components/calculator/MetricsComparisonChart';
 import { ComparisonSummary } from '@/components/calculator/ComparisonSummary';
+import { SEO } from '@/components/SEO';
 import splashHero from '@/assets/splash-hero.png';
 
 const Index = () => {
@@ -18,7 +19,14 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO
+        title="Material Comparison Tool - Compare Environmental Impact of Materials"
+        description="Compare carbon footprint, embodied energy, water usage, and toxicity between 148+ materials. Free LCA material comparison tool for engineers and designers making sustainable product decisions."
+        keywords="material comparison, carbon footprint comparison, embodied carbon, material selection, sustainable materials, eco-friendly materials, material database, LCA materials, environmental impact, GWP comparison, engineering materials"
+        canonicalPath="/calculator"
+      />
+      <div className="min-h-screen bg-background">
       {/* Large Header Area */}
       <div className="bg-primary relative overflow-hidden">
         <img 
@@ -292,6 +300,7 @@ const Index = () => {
         </div>
       </footer>
     </div>
+    </>
   );
 };
 

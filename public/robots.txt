@@ -1,8 +1,13 @@
+# ReDesign LCA - Life Cycle Assessment Tool
+# https://redesignlca.lovable.app
+
 User-agent: Googlebot
 Allow: /
+Crawl-delay: 1
 
 User-agent: Bingbot
 Allow: /
+Crawl-delay: 1
 
 User-agent: Twitterbot
 Allow: /
@@ -12,3 +17,10 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /profile
+
+# Sitemap
+Sitemap: https://redesignlca.lovable.app/sitemap.xml
