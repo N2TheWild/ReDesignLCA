@@ -80,30 +80,27 @@ export function IndicatorCard({
     <div
       className={cn(
         'relative rounded-xl border p-6 transition-all hover:shadow-md',
-        whiteBackground 
-          ? 'bg-white border-border/50' 
-          : cn('bg-card', variantStyles[variant])
+        'bg-muted-foreground border-muted-foreground/50'
       )}
     >
       <div className="flex flex-col h-full">
         {/* Icon and Title */}
         <div className="flex items-center gap-3 mb-4">
-          <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
+          <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
+          <p className="text-sm font-medium text-white/80">{title}</p>
         </div>
         
         {/* Hero Number */}
         <div className="flex-1 flex flex-col justify-end">
           <div className="flex items-baseline gap-2">
             <span className={cn(
-              'font-bold tracking-tight animate-fade-in',
-              valueColors[variant],
+              'font-bold tracking-tight animate-fade-in text-white',
               size === 'large' ? 'text-5xl md:text-6xl' : 'text-3xl md:text-4xl'
             )}>
               {isNegative && value !== 0 && '-'}
               {formattedValue}
             </span>
-            <span className="text-sm text-muted-foreground font-medium">{unit}</span>
+            <span className="text-sm text-white/70 font-medium">{unit}</span>
           </div>
           {isNegative && value !== 0 && (
             <p className="text-sm font-semibold text-success mt-2">Carbon Negative ↓</p>
