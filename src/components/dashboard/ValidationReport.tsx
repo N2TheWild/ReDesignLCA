@@ -224,12 +224,6 @@ export const ValidationReport = ({
           </h2>
         </div>
         
-        {/* THE HERO NUMBER - Validation Delta */}
-        <div className="mb-6">
-          <span className={`hero-number-xl ${isValidated ? 'text-primary' : 'text-destructive'}`}>
-            {isValidated ? '↓' : '↑'}{Math.abs(overallImprovement).toFixed(1)}%
-          </span>
-        </div>
         
         <p className="text-2xl text-muted-foreground max-w-lg mx-auto">
           This design change {isValidated ? 'validates' : 'shows'} a{' '}
