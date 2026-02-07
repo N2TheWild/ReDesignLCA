@@ -301,24 +301,28 @@ export const MaterialBOMTable = ({
     <div className="space-y-4">
       {/* Materials Table Collapsible Section */}
       <Collapsible open={isTableOpen} onOpenChange={setIsTableOpen}>
-        <div className="flex items-center justify-between">
-          <CollapsibleTrigger asChild>
-            <button className="flex items-center gap-2 text-left group hover:opacity-80 transition-opacity">
-              {isTableOpen ? (
-                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-              ) : (
-                <ChevronRight className="h-4 w-4 text-muted-foreground" />
-              )}
-              <span className="font-semibold text-sm uppercase tracking-wide">
-                Materials
-              </span>
+        <CollapsibleTrigger asChild>
+          <Button
+            variant="lime"
+            className="w-full justify-between font-bold"
+          >
+            <span className="flex items-center gap-2">
+              Materials
               {materials.length > 0 && (
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs opacity-80">
                   ({materials.length} item{materials.length !== 1 ? 's' : ''})
                 </span>
               )}
-            </button>
-          </CollapsibleTrigger>
+            </span>
+            {isTableOpen ? (
+              <ChevronDown className="h-4 w-4" />
+            ) : (
+              <ChevronRight className="h-4 w-4" />
+            )}
+          </Button>
+        </CollapsibleTrigger>
+
+        <CollapsibleContent className="mt-3 space-y-3">
           <Button
             size="sm"
             onClick={handleAddMaterialClick}
@@ -327,9 +331,6 @@ export const MaterialBOMTable = ({
             <Plus className="h-4 w-4 mr-1" strokeWidth={2.5} />
             Add Material
           </Button>
-        </div>
-
-        <CollapsibleContent className="mt-3">
           <div className="rounded-lg border border-border overflow-hidden">
             <Table>
               <TableHeader>
