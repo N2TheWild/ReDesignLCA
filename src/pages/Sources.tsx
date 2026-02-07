@@ -343,7 +343,7 @@ const Sources = () => {
           iconColor="text-background"
           title="Data Sources & References"
         >
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-foreground">
             Our environmental indicators are synthesized from the most recognized and scientifically vetted 
             databases in the sustainability industry.
           </p>
