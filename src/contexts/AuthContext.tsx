@@ -19,16 +19,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const setSubscriptionPlan = useUserStore((state) => state.setSubscriptionPlan);
+  const setEditCount = useUserStore((state) => state.setEditCount);
 
   const fetchProfile = async (userId: string) => {
     const { data, error } = await supabase
       .from('profiles')
-      .select('subscription_plan')
+      .select('subscription_plan, edit_count')
       .eq('user_id', userId)
       .single();
     
     if (data && !error) {
       setSubscriptionPlan(data.subscription_plan as SubscriptionPlan);
+      setEditCount(data.edit_count ?? 0);
     }
   };
 
@@ -47,6 +49,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           }, 0);
         } else {
           setSubscriptionPlan('free');
+          setEditCount(0);
         }
       }
     );
@@ -91,6 +94,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signOut = async () => {
     await supabase.auth.signOut();
     setSubscriptionPlan('free');
+    setEditCount(0);
   };
 
   return (

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck, Pencil, Check, X, Download, Loader2 } from 'lucide-react';
+import { ArrowLeft, FileText, Lightbulb, Copy, ClipboardCheck, Pencil, Check, X, Download, Loader2, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -9,6 +9,8 @@ import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable, calculateFullImpact } from './MaterialBOMTable';
 import { ValidationReport, ValidationReportHandle } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
+import { FeatureGate, GatedButton } from './FeatureGate';
+import { useUserStore } from '@/stores/userStore';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -44,6 +46,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const nameInputRef = useRef<HTMLInputElement>(null);
   const validationReportRef = useRef<ValidationReportHandle>(null);
   const [isExportingPDF, setIsExportingPDF] = useState(false);
+  const isPremium = useUserStore((state) => state.isPremium());
 
   // Sync local state with project data
   const currentLegacyImage = legacyImage ?? project?.legacy_image_url ?? null;
@@ -330,27 +333,34 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             
             {/* Export PDF Button - visible when validation tab is active */}
             {activeTab === 'validation' && (
-              <Button
-                onClick={async () => {
-                  setIsExportingPDF(true);
-                  await validationReportRef.current?.exportPDF();
-                  setIsExportingPDF(false);
-                }}
-                disabled={isExportingPDF}
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
-              >
-                {isExportingPDF ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Download className="h-4 w-4 mr-2" />
-                    Export PDF Report
-                  </>
-                )}
-              </Button>
+              isPremium ? (
+                <Button
+                  onClick={async () => {
+                    setIsExportingPDF(true);
+                    await validationReportRef.current?.exportPDF();
+                    setIsExportingPDF(false);
+                  }}
+                  disabled={isExportingPDF}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  {isExportingPDF ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Download className="h-4 w-4 mr-2" />
+                      Export PDF Report
+                    </>
+                  )}
+                </Button>
+              ) : (
+                <GatedButton feature="pdf-export" className="bg-primary text-primary-foreground">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export PDF Report
+                </GatedButton>
+              )
             )}
           </div>
         </div>
@@ -474,17 +484,19 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         </TabsContent>
 
         <TabsContent value="validation" className="mt-4">
-          <ValidationReport
-            ref={validationReportRef}
-            legacyTotals={legacyTotals}
-            proposedTotals={proposedTotals}
-            legacyImageUrl={currentLegacyImage}
-            proposedImageUrl={currentProposedImage}
-            legacyLifeExpectancy={project?.legacy_life_expectancy}
-            proposedLifeExpectancy={project?.proposed_life_expectancy}
-            legacyTransportation={getTransportationData(project?.legacy_transportation)}
-            proposedTransportation={getTransportationData(project?.proposed_transportation)}
-          />
+          <FeatureGate feature="validation-report">
+            <ValidationReport
+              ref={validationReportRef}
+              legacyTotals={legacyTotals}
+              proposedTotals={proposedTotals}
+              legacyImageUrl={currentLegacyImage}
+              proposedImageUrl={currentProposedImage}
+              legacyLifeExpectancy={project?.legacy_life_expectancy}
+              proposedLifeExpectancy={project?.proposed_life_expectancy}
+              legacyTransportation={getTransportationData(project?.legacy_transportation)}
+              proposedTransportation={getTransportationData(project?.proposed_transportation)}
+            />
+          </FeatureGate>
         </TabsContent>
       </Tabs>
     </div>

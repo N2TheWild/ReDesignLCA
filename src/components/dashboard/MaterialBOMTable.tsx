@@ -28,6 +28,7 @@ import { TransportationCalculator } from '@/components/calculator/Transportation
 import { LifeExpectancyInput } from './LifeExpectancyInput';
 import { SubassemblyTable } from './SubassemblyTable';
 import { StretchGoalDesign, UsePhaseConfig, EndOfLifeConfig } from './StretchGoalDesign';
+import { EditLimitReachedModal } from './EditLimitReachedModal';
 import { getMaterialById } from '@/data/materials';
 import { getMaterialImage } from '@/data/materialImages';
 import type { TransportationConfig } from '@/hooks/useProjects';
@@ -53,6 +54,8 @@ import {
   convertWeightValue,
   convertVolume,
 } from '@/stores/unitStore';
+import { useUserStore } from '@/stores/userStore';
+import { supabase } from '@/integrations/supabase/client';
 
 interface MaterialBOMTableProps {
   projectId: string;
@@ -144,6 +147,32 @@ export const MaterialBOMTable = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editWeight, setEditWeight] = useState(1);
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
+  const [showEditLimitModal, setShowEditLimitModal] = useState(false);
+
+  const setEditCount = useUserStore((state) => state.setEditCount);
+
+  // Helper to check if error is an edit limit error
+  const isEditLimitError = (error: unknown): boolean => {
+    if (error instanceof Error) {
+      return error.message.includes('edit limit reached') || error.message.includes('Free plan edit limit');
+    }
+    return false;
+  };
+
+  // Helper to refresh edit count from profile
+  const refreshEditCount = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      const { data } = await supabase
+        .from('profiles')
+        .select('edit_count')
+        .eq('user_id', user.id)
+        .single();
+      if (data) {
+        setEditCount(data.edit_count ?? 0);
+      }
+    }
+  };
 
   const handleAddMaterialClick = () => {
     setIsTableOpen(true);
@@ -192,8 +221,14 @@ export const MaterialBOMTable = ({
       setNewMaterialId('');
       setNewWeight(1);
       toast.success('Material added - add manufacturing processes below');
+      // Refresh edit count after successful add
+      await refreshEditCount();
     } catch (error) {
-      toast.error('Failed to add material');
+      if (isEditLimitError(error)) {
+        setShowEditLimitModal(true);
+      } else {
+        toast.error('Failed to add material');
+      }
     }
   };
 
@@ -207,8 +242,13 @@ export const MaterialBOMTable = ({
       });
       setEditingId(null);
       toast.success('Material updated');
+      await refreshEditCount();
     } catch (error) {
-      toast.error('Failed to update material');
+      if (isEditLimitError(error)) {
+        setShowEditLimitModal(true);
+      } else {
+        toast.error('Failed to update material');
+      }
     }
   };
 
@@ -220,8 +260,13 @@ export const MaterialBOMTable = ({
         tab_type: tabType,
         processes,
       });
+      await refreshEditCount();
     } catch (error) {
-      toast.error('Failed to update processes');
+      if (isEditLimitError(error)) {
+        setShowEditLimitModal(true);
+      } else {
+        toast.error('Failed to update processes');
+      }
     }
   };
 
@@ -233,8 +278,13 @@ export const MaterialBOMTable = ({
         tab_type: tabType,
         waste_factor,
       });
+      await refreshEditCount();
     } catch (error) {
-      toast.error('Failed to update waste factor');
+      if (isEditLimitError(error)) {
+        setShowEditLimitModal(true);
+      } else {
+        toast.error('Failed to update waste factor');
+      }
     }
   };
 
@@ -256,8 +306,13 @@ export const MaterialBOMTable = ({
         coating_id,
         surface_area,
       });
+      await refreshEditCount();
     } catch (error) {
-      toast.error('Failed to update finishing');
+      if (isEditLimitError(error)) {
+        setShowEditLimitModal(true);
+      } else {
+        toast.error('Failed to update finishing');
+      }
     }
   };
 
@@ -634,6 +689,12 @@ export const MaterialBOMTable = ({
           onEndOfLifeChange={onEndOfLifeChange}
         />
       )}
+
+      {/* Edit Limit Modal */}
+      <EditLimitReachedModal 
+        open={showEditLimitModal} 
+        onOpenChange={setShowEditLimitModal} 
+      />
     </div>
   );
 };
