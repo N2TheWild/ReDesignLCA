@@ -224,10 +224,10 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      {/* Header with Project Name */}
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl">
+    <div className="space-y-4 animate-fade-in">
+      {/* Header with Project Name and Image - top aligned */}
+      <div className="flex items-start gap-4">
+        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl mt-1">
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex-1">
@@ -274,50 +274,48 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             <p className="text-sm text-muted-foreground">{project.description}</p>
           )}
         </div>
+
+        {/* Design Image - top right, aligned with title */}
+        {activeTab !== 'validation' && (
+          <div className="flex-shrink-0 w-48">
+            <DesignImageUploader
+              projectId={projectId}
+              tabType={activeTab}
+              currentImageUrl={activeTab === 'legacy' ? currentLegacyImage : currentProposedImage}
+              onImageUpdate={(url) => {
+                if (activeTab === 'legacy') {
+                  setLegacyImage(url);
+                } else {
+                  setProposedImage(url);
+                }
+                refetchProject();
+              }}
+              compact
+            />
+          </div>
+        )}
       </div>
 
-      {/* Tabs and Image Row - bottom aligned */}
+      {/* Tabs */}
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
-        <div className="flex items-end gap-6">
-          <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
-            <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-              <FileText className="h-4 w-4" />
-              Legacy Product
-            </TabsTrigger>
-            <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-              <Lightbulb className="h-4 w-4" />
-              Proposed Redesign
-            </TabsTrigger>
-            <TabsTrigger 
-              value="validation" 
-              className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
-              disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
-            >
-              <ClipboardCheck className="h-4 w-4" />
-              Validation Report
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Design Image - bottom aligned with tabs */}
-          {activeTab !== 'validation' && (
-            <div className="flex-shrink-0 w-48">
-              <DesignImageUploader
-                projectId={projectId}
-                tabType={activeTab}
-                currentImageUrl={activeTab === 'legacy' ? currentLegacyImage : currentProposedImage}
-                onImageUpdate={(url) => {
-                  if (activeTab === 'legacy') {
-                    setLegacyImage(url);
-                  } else {
-                    setProposedImage(url);
-                  }
-                  refetchProject();
-                }}
-                compact
-              />
-            </div>
-          )}
-        </div>
+        <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
+          <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+            <FileText className="h-4 w-4" />
+            Legacy Product
+          </TabsTrigger>
+          <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+            <Lightbulb className="h-4 w-4" />
+            Proposed Redesign
+          </TabsTrigger>
+          <TabsTrigger 
+            value="validation" 
+            className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
+            disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            Validation Report
+          </TabsTrigger>
+        </TabsList>
 
         <TabsContent value="legacy" className="mt-6">
           <div className="bento-box glass-strong">
