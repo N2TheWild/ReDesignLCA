@@ -28,13 +28,7 @@ export function ComparisonSummary({ materialAId, materialBId, weightA, weightB }
   const materialB = getMaterialById(materialBId);
 
   if (!materialA || !materialB) {
-    return (
-      <div className="rounded-xl border border-border/50 bg-card/80 backdrop-blur-xl p-8 text-center">
-        <p className="text-muted-foreground">
-          Select materials on both sides to see the comparison
-        </p>
-      </div>
-    );
+    return null;
   }
 
   const impactA = {
