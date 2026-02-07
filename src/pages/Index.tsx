@@ -19,22 +19,32 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header - Centered */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-xl">
-        <div className="container max-w-7xl mx-auto px-4 py-6">
-          <div className="flex flex-col items-center text-center">
-            <div className="rounded-2xl gradient-sage p-3 mb-3">
-              <ArrowLeftRight className="h-6 w-6 text-primary-foreground" strokeWidth={1.5} />
+      {/* Large Header Area */}
+      <div className="bg-primary relative overflow-hidden">
+        <img 
+          src="/library-header-texture.png" 
+          alt="" 
+          className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none"
+        />
+        <div className="max-w-6xl mx-auto px-6 md:px-8 py-12 md:py-16 relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+            <div>
+              <span className="text-xs text-primary-foreground/70 uppercase tracking-wide block mb-2">Tool</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
+                Compare Materials
+              </h1>
+              <p className="text-primary-foreground/80 font-bold mt-4 max-w-xl">
+                Compare environmental impacts side-by-side
+              </p>
             </div>
-            <h1 className="text-xl font-bold text-foreground">Material Comparison Tool</h1>
-            <p className="text-sm text-muted-foreground mt-1">Compare environmental impacts side-by-side</p>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-2xl mt-3">
-              <span className="font-bold text-foreground">{materials.length}</span>
-              <span>materials available</span>
+            <div className="text-right">
+              <span className="text-primary-foreground/70 text-sm block">Available</span>
+              <span className="text-3xl font-bold text-primary-foreground">{materials.length}</span>
+              <span className="text-primary-foreground/70 text-sm block">materials</span>
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Content with Background Image */}
       <main className="relative">
