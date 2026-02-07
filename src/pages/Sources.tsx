@@ -186,11 +186,6 @@ const Sources = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-muted/50 border border-border p-4 mt-6">
-                <p className="text-muted-foreground italic text-center">
-                  Would you like me to develop a specific LCA scenario comparing a monomaterial design to a composite design for your product?
-                </p>
-              </div>
             </div>
           </div>
         </CollapsibleSection>
