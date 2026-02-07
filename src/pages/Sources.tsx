@@ -67,11 +67,14 @@ const Sources = () => {
         canonicalPath="/sources"
       />
       <div className="min-h-screen bg-background relative">
-        {/* Full page background image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50 pointer-events-none"
-          style={{ backgroundImage: 'url(/sources-background.png)' }}
-        />
+        {/* Full page background image with white overlay */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50"
+            style={{ backgroundImage: 'url(/sources-background.png)' }}
+          />
+          <div className="absolute inset-0 bg-white/10" />
+        </div>
         
       <main className="container max-w-5xl px-4 py-12 space-y-6 animate-fade-in relative z-10">
         
