@@ -171,7 +171,7 @@ const Dashboard = () => {
                 <CreateProjectDialog 
                   onProjectCreated={(id) => setSelectedProjectId(id)}
                   trigger={
-                    <Button variant="outline" size="sm" className="gap-2">
+                    <Button size="sm" className="gap-2 bg-foreground text-background hover:bg-foreground/90">
                       <Plus className="h-4 w-4" />
                       Add Project
                     </Button>
