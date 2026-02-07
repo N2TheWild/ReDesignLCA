@@ -439,7 +439,7 @@ export default function SubassemblyLibrary() {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary-foreground">
                 Subassembly Library
               </h1>
-              <p className="text-primary-foreground/80 mt-4 max-w-xl">
+              <p className="text-primary-foreground/80 font-bold mt-4 max-w-xl">
                 {subassemblies?.length || 0}+ pre-built components with embodied impact data
               </p>
             </div>
