@@ -352,7 +352,13 @@ export const StretchGoalDesign = ({
             </TooltipProvider>
           </div>
 
-          <div className="space-y-6">
+          <div className="text-sm text-muted-foreground space-y-2">
+            <p>This measures what happens to the product when it is discarded.</p>
+            <p><strong className="text-foreground">Why it Matters:</strong> This calculates the potential to "close the loop." By designing for disassembly and using recyclable materials, you can create a "Carbon Credit," reducing the net footprint of your product by keeping materials out of landfills.</p>
+            <p><strong className="text-foreground">Key Metric:</strong> % Circularity (The percentage of material that can be successfully recovered and reused).</p>
+          </div>
+
+          <div className="border border-border bg-muted/30 p-4 rounded-lg space-y-6">
             {/* Landfill Slider */}
             <div className="space-y-2">
               <div className="flex justify-between items-center">
@@ -400,11 +406,11 @@ export const StretchGoalDesign = ({
                 disabled={isLoading}
               />
             </div>
-          </div>
 
-          <p className="text-xs text-muted-foreground">
-            Impact factors based on EPA WARM Model and Ecoinvent 3.8. Recycling provides carbon credits from avoided virgin material production.
-          </p>
+            <p className="text-xs text-muted-foreground">
+              Impact factors based on EPA WARM Model and Ecoinvent 3.8. Recycling provides carbon credits from avoided virgin material production.
+            </p>
+          </div>
         </div>
       </CollapsibleContent>
     </Collapsible>
