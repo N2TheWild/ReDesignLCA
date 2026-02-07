@@ -85,11 +85,13 @@ export const StretchGoalDesign = ({
 
   const groupedRegions = getGridRegionsByRegion();
 
-  // Sync local state with props
+  // Sync local state with props (values are always stored in hours internally)
   useEffect(() => {
     setLocalPower(usePhase?.powerWatts?.toString() || '');
-    setLocalHours(usePhase?.hoursPerDay?.toString() || '');
     setLocalGridId(usePhase?.gridIntensityId || 'world-avg');
+    // Reset time unit to hours when loading from DB to avoid confusion
+    setTimeUnit('hours');
+    setLocalHours(usePhase?.hoursPerDay?.toString() || '');
   }, [usePhase]);
 
   useEffect(() => {
@@ -165,14 +167,18 @@ export const StretchGoalDesign = ({
   };
 
   const handleTimeUnitChange = (newUnit: 'hours' | 'minutes') => {
+    if (newUnit === timeUnit) return;
+    
     const currentValue = parseFloat(localHours);
     if (!isNaN(currentValue) && currentValue > 0) {
-      // Convert the displayed value
+      // Convert the displayed value between units
+      let newDisplayValue: number;
       if (timeUnit === 'hours' && newUnit === 'minutes') {
-        setLocalHours((currentValue * 60).toString());
-      } else if (timeUnit === 'minutes' && newUnit === 'hours') {
-        setLocalHours((currentValue / 60).toString());
+        newDisplayValue = currentValue * 60;
+      } else {
+        newDisplayValue = currentValue / 60;
       }
+      setLocalHours(newDisplayValue.toString());
     }
     setTimeUnit(newUnit);
   };
@@ -180,7 +186,10 @@ export const StretchGoalDesign = ({
   const handleGridChange = (gridId: string) => {
     setLocalGridId(gridId);
     const powerNum = parseFloat(localPower);
-    const hoursNum = parseFloat(localHours);
+    const timeNum = parseFloat(localHours);
+    
+    // Convert to hours if in minutes
+    const hoursNum = timeUnit === 'minutes' ? timeNum / 60 : timeNum;
 
     if (!isNaN(powerNum) && powerNum > 0 && !isNaN(hoursNum) && hoursNum > 0) {
       onUsePhaseChange({
