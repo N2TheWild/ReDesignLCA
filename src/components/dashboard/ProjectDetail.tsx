@@ -279,8 +279,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             )}
           </div>
 
-          {/* Tabs - positioned below title, bottom-aligned with image */}
-          <div className="mt-2">
+          {/* Tabs - positioned below title, bottom-aligned with image, left page-aligned */}
+          <div className="mt-2 -ml-14">
             <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
               <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
                 <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
