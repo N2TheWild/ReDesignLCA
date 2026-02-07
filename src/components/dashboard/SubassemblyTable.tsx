@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Plus, Trash2, Cpu, ChevronDown } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { Plus, Trash2, Cpu, ChevronDown, Check, ChevronsUpDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -11,12 +11,18 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
 import {
   Collapsible,
   CollapsibleContent,
@@ -50,6 +56,7 @@ const formatValue = (value: number): string => {
 
 export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectorOpen, setSelectorOpen] = useState(false);
   const [selectedSubassembly, setSelectedSubassembly] = useState<string>('');
   const [quantity, setQuantity] = useState<string>('1');
   
@@ -68,7 +75,11 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
   }, {} as Record<string, Subassembly[]>);
   
   const totals = calculateSubassemblyTotals(projectSubassemblies);
-  
+
+  // Get selected subassembly name for display
+  const selectedSubassemblyData = useMemo(() => {
+    return library.find(sub => sub.id === selectedSubassembly);
+  }, [library, selectedSubassembly]);
   const handleAddSubassembly = async () => {
     if (!selectedSubassembly) {
       toast.error('Please select a subassembly');
@@ -149,30 +160,56 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
       <CollapsibleContent className="mt-4 border border-border bg-card p-4">
         {/* Add Subassembly Form */}
         <div className="flex gap-3 mb-4">
-          <Select value={selectedSubassembly} onValueChange={setSelectedSubassembly}>
-            <SelectTrigger className="flex-1 border-foreground/30">
-              <SelectValue placeholder="Select a subassembly..." />
-            </SelectTrigger>
-            <SelectContent className="bg-card border-foreground/30 z-50">
-              {Object.entries(groupedLibrary).map(([category, items]) => (
-                <div key={category}>
-                  <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground uppercase tracking-wide bg-secondary/50">
-                    {category}
-                  </div>
-                  {items.map((sub) => (
-                    <SelectItem key={sub.id} value={sub.id}>
-                      <div className="flex items-center gap-2">
-                        <span>{sub.name}</span>
-                        <span className="text-xs text-muted-foreground">
-                          ({sub.embodied_carbon} kgCO₂e/{sub.functional_unit.replace('per ', '')})
-                        </span>
-                      </div>
-                    </SelectItem>
+          <Popover open={selectorOpen} onOpenChange={setSelectorOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                role="combobox"
+                aria-expanded={selectorOpen}
+                className="flex-1 justify-between font-normal border-foreground/30"
+              >
+                <span className="truncate">
+                  {selectedSubassemblyData ? selectedSubassemblyData.name : 'Select a subassembly...'}
+                </span>
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[400px] p-0" align="start">
+              <Command>
+                <CommandInput placeholder="Search subassemblies..." />
+                <CommandList className="max-h-72">
+                  <CommandEmpty>No subassembly found.</CommandEmpty>
+                  {Object.entries(groupedLibrary).map(([category, items]) => (
+                    <CommandGroup key={category} heading={category}>
+                      {items.map((sub) => (
+                        <CommandItem
+                          key={sub.id}
+                          value={`${sub.name} ${sub.description || ''} ${category}`}
+                          onSelect={() => {
+                            setSelectedSubassembly(sub.id);
+                            setSelectorOpen(false);
+                          }}
+                        >
+                          <Check
+                            className={cn(
+                              "mr-2 h-4 w-4 shrink-0",
+                              selectedSubassembly === sub.id ? "opacity-100" : "opacity-0"
+                            )}
+                          />
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="truncate">{sub.name}</span>
+                            <span className="text-xs text-muted-foreground shrink-0">
+                              ({sub.embodied_carbon} kgCO₂e/{sub.functional_unit.replace('per ', '')})
+                            </span>
+                          </div>
+                        </CommandItem>
+                      ))}
+                    </CommandGroup>
                   ))}
-                </div>
-              ))}
-            </SelectContent>
-          </Select>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
           
           <Input
             type="number"
