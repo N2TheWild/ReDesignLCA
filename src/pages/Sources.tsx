@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BookOpen, Database, FlaskConical, Scale, ExternalLink, AlertTriangle, ChevronDown, Recycle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { SEO } from '@/components/SEO';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
@@ -22,6 +23,44 @@ const LaTeX = ({ formula, displayMode = true }: { formula: string; displayMode?:
   return <div ref={containerRef} className={displayMode ? 'my-4' : 'inline-block'} />;
 };
 
+// Collapsible Section Component
+const CollapsibleSection = ({ 
+  icon: Icon, 
+  iconBgColor, 
+  iconColor, 
+  title, 
+  children, 
+  defaultOpen = false 
+}: { 
+  icon: React.ElementType; 
+  iconBgColor: string; 
+  iconColor: string; 
+  title: string; 
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <CollapsibleTrigger className="w-full">
+        <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-card border border-border hover:bg-muted/50 transition-colors cursor-pointer">
+          <div className="flex items-center gap-4">
+            <div className={`rounded-2xl ${iconBgColor} p-3`}>
+              <Icon className={`h-7 w-7 ${iconColor}`} />
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-left">{title}</h2>
+          </div>
+          <ChevronDown className={`h-6 w-6 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        </div>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="mt-4 space-y-6">
+        {children}
+      </CollapsibleContent>
+    </Collapsible>
+  );
+};
+
 const Sources = () => {
   return (
     <>
@@ -33,16 +72,16 @@ const Sources = () => {
       />
       <div className="min-h-screen bg-background">
 
-      <main className="container max-w-5xl px-4 py-12 space-y-10 animate-fade-in">
+      <main className="container max-w-5xl px-4 py-12 space-y-6 animate-fade-in">
+        
         {/* Hurdles for Closing The Loop */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="rounded-2xl bg-destructive/20 p-3">
-              <AlertTriangle className="h-7 w-7 text-destructive" />
-            </div>
-            <h2 className="text-3xl font-bold text-foreground">Hurdles for Closing The Loop</h2>
-          </div>
-          
+        <CollapsibleSection
+          icon={AlertTriangle}
+          iconBgColor="bg-destructive/20"
+          iconColor="text-destructive"
+          title="Hurdles for Closing The Loop"
+          defaultOpen={true}
+        >
           <div className="bento-box border-destructive/30">
             <h3 className="text-xl font-bold text-foreground mb-4">Statement on Real-World Recycling Constraints for LCA</h3>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -85,15 +124,24 @@ const Sources = () => {
                 <strong className="text-foreground"> functional capabilities of recycling infrastructure</strong>, rather than 
                 assuming 100% recovery based on material type alone.
               </p>
-
-              <p className="pt-4">
-                Building upon the reality of current recycling limitations, designing for circularity requires a shift from 
-                simply aiming for "recyclability" to ensuring materials remain in the economy. Here are key strategies for 
-                LCA practitioners and designers to implement:
-              </p>
             </div>
+          </div>
+        </CollapsibleSection>
 
-            <h3 className="text-xl font-bold text-foreground mt-8 mb-4">Strategies for Designing for Circularity</h3>
+        {/* Strategies for Designing for Circularity - Separate Section */}
+        <CollapsibleSection
+          icon={Recycle}
+          iconBgColor="bg-primary/20"
+          iconColor="text-primary"
+          title="Strategies for Designing for Circularity"
+          defaultOpen={true}
+        >
+          <div className="bento-box border-primary/30">
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              Building upon the reality of current recycling limitations, designing for circularity requires a shift from 
+              simply aiming for "recyclability" to ensuring materials remain in the economy. Here are key strategies for 
+              LCA practitioners and designers to implement:
+            </p>
             
             <div className="space-y-4">
               <div className="rounded-xl bg-primary/10 border border-primary/30 p-4">
@@ -145,17 +193,15 @@ const Sources = () => {
               </div>
             </div>
           </div>
-        </section>
+        </CollapsibleSection>
 
         {/* Methodology Overview */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="rounded-2xl bg-primary/20 p-3">
-              <Scale className="h-7 w-7 text-primary" />
-            </div>
-            <h2 className="text-3xl font-bold text-foreground">About the Calculations & Methodology</h2>
-          </div>
-          
+        <CollapsibleSection
+          icon={Scale}
+          iconBgColor="bg-primary/20"
+          iconColor="text-primary"
+          title="About the Calculations & Methodology"
+        >
           <div className="bento-box">
             <h3 className="text-xl font-bold text-foreground mb-4">Methodology Overview</h3>
             <p className="text-muted-foreground leading-relaxed">
@@ -165,17 +211,15 @@ const Sources = () => {
               which govern the principles, requirements, and guidelines for conducting a rigorous LCA.
             </p>
           </div>
-        </section>
+        </CollapsibleSection>
 
         {/* The Calculation Formula */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="rounded-2xl bg-info/20 p-3">
-              <FlaskConical className="h-7 w-7 text-info" />
-            </div>
-            <h2 className="text-3xl font-bold text-foreground">The Calculation Formula</h2>
-          </div>
-
+        <CollapsibleSection
+          icon={FlaskConical}
+          iconBgColor="bg-info/20"
+          iconColor="text-info"
+          title="The Calculation Formula"
+        >
           <div className="bento-box">
             <p className="text-muted-foreground mb-8">
               To ensure accuracy, every component is analyzed through four distinct layers of impact:
@@ -301,17 +345,15 @@ const Sources = () => {
               </div>
             </div>
           </div>
-        </section>
+        </CollapsibleSection>
 
         {/* Data Sources */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="rounded-2xl bg-impact-toxicity/20 p-3">
-              <Database className="h-7 w-7 text-impact-toxicity" />
-            </div>
-            <h2 className="text-3xl font-bold text-foreground">Data Sources & References</h2>
-          </div>
-
+        <CollapsibleSection
+          icon={Database}
+          iconBgColor="bg-impact-toxicity/20"
+          iconColor="text-impact-toxicity"
+          title="Data Sources & References"
+        >
           <p className="text-lg text-muted-foreground">
             Our environmental indicators are synthesized from the most recognized and scientifically vetted 
             databases in the sustainability industry.
@@ -542,7 +584,7 @@ const Sources = () => {
               </table>
             </div>
           </div>
-        </section>
+        </CollapsibleSection>
 
         {/* Disclaimer */}
         <div className="bento-box border-warning/30 bg-warning/5">
