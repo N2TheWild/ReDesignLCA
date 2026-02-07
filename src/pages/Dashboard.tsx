@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Recycle, BookOpen, Plus, ArrowUpRight, Leaf, Layers, Cloud, Zap } from 'lucide-react';
+import { Recycle, BookOpen, Plus, ArrowUpRight, Leaf, Layers, Cloud, Zap, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useProjects } from '@/hooks/useProjects';
 import { useProjectsMetrics } from '@/hooks/useProjectsMetrics';
 import { CreateProjectDialog } from '@/components/dashboard/CreateProjectDialog';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';
 import { ProjectDetail } from '@/components/dashboard/ProjectDetail';
+import { useUserStore, FREE_EDIT_LIMIT } from '@/stores/userStore';
 import splashHero from '@/assets/splash-hero.png';
 
 const Dashboard = () => {
@@ -14,6 +16,11 @@ const Dashboard = () => {
   const { data: projects = [], isLoading } = useProjects();
   const { data: metrics } = useProjectsMetrics();
   const location = useLocation();
+  
+  const isPremium = useUserStore((state) => state.isPremium());
+  const editCount = useUserStore((state) => state.editCount);
+  const editsRemaining = useUserStore((state) => state.getEditsRemaining());
+  const hasReachedEditLimit = useUserStore((state) => state.hasReachedEditLimit());
 
   // Reset selectedProjectId when navigating to dashboard root via sidebar
   useEffect(() => {
@@ -163,6 +170,27 @@ const Dashboard = () => {
       {/* Projects Section - White background below hero */}
       <main className="bg-background">
         <div className="container max-w-5xl mx-auto px-6 py-12">
+          {/* Edit Limit Warning for Free Users */}
+          {!isPremium && projects.length > 0 && (
+            <Alert className={`mb-6 ${hasReachedEditLimit ? 'border-destructive bg-destructive/10' : 'border-primary/30 bg-primary/5'}`}>
+              <AlertCircle className={`h-4 w-4 ${hasReachedEditLimit ? 'text-destructive' : 'text-primary'}`} />
+              <AlertDescription className="flex items-center justify-between">
+                <span>
+                  {hasReachedEditLimit ? (
+                    <>You've used all {FREE_EDIT_LIMIT} free edits. <strong>Upgrade to continue editing.</strong></>
+                  ) : (
+                    <>Free plan: <strong>{editsRemaining}</strong> of {FREE_EDIT_LIMIT} edits remaining</>
+                  )}
+                </span>
+                <Link to="/pricing">
+                  <Button size="sm" variant={hasReachedEditLimit ? "destructive" : "outline"} className="ml-4">
+                    {hasReachedEditLimit ? 'Upgrade Now' : 'View Plans'}
+                  </Button>
+                </Link>
+              </AlertDescription>
+            </Alert>
+          )}
+
           {/* Projects Section - Only show header when projects exist */}
           {projects.length > 0 && (
             <div className="mb-8">

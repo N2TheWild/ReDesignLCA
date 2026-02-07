@@ -17,6 +17,7 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string
+          edit_count: number
           email: string | null
           id: string
           subscription_end: string | null
@@ -26,6 +27,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          edit_count?: number
           email?: string | null
           id?: string
           subscription_end?: string | null
@@ -35,6 +37,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          edit_count?: number
           email?: string | null
           id?: string
           subscription_end?: string | null
@@ -249,6 +252,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_profile_edit_count: { Args: { p_user_id: string }; Returns: number }
       get_profile_subscription_end: {
         Args: { p_user_id: string }
         Returns: string
