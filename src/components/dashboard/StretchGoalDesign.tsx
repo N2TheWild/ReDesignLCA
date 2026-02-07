@@ -239,6 +239,12 @@ export const StretchGoalDesign = ({
             </TooltipProvider>
           </div>
 
+          <div className="text-sm text-muted-foreground space-y-2">
+            <p>This measures the resources your product consumes while it is being used by the customer.</p>
+            <p><strong className="text-foreground">Why it Matters:</strong> A highly efficient product can save energy and money over its lifespan, offsetting a high manufacturing footprint. Conversely, an inefficient product might seem "green" initially but cause massive pollution over 10 years of use.</p>
+            <p><strong className="text-foreground">Key Metric:</strong> kgCO₂e / Year (Carbon emissions produced per year of operation).</p>
+          </div>
+
           {!lifeExpectancy && (
             <p className="text-sm text-accent-foreground bg-accent p-3 rounded-md">
               ⚠️ Please set Life Expectancy above to calculate use phase impacts.
