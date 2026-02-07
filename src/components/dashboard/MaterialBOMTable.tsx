@@ -27,6 +27,7 @@ import { FinishingSelector } from '@/components/calculator/FinishingSelector';
 import { TransportationCalculator } from '@/components/calculator/TransportationCalculator';
 import { LifeExpectancyInput } from './LifeExpectancyInput';
 import { SubassemblyTable } from './SubassemblyTable';
+import { StretchGoalDesign, UsePhaseConfig, EndOfLifeConfig } from './StretchGoalDesign';
 import { getMaterialById } from '@/data/materials';
 import type { TransportationConfig } from '@/hooks/useProjects';
 import {
@@ -61,6 +62,10 @@ interface MaterialBOMTableProps {
   onLifeExpectancyChange?: (years: number | null) => void;
   transportation?: TransportationConfig | null;
   onTransportationChange?: (config: TransportationConfig) => void;
+  usePhase?: UsePhaseConfig | null;
+  onUsePhaseChange?: (config: UsePhaseConfig | null) => void;
+  endOfLife?: EndOfLifeConfig | null;
+  onEndOfLifeChange?: (config: EndOfLifeConfig | null) => void;
 }
 
 /**
@@ -126,6 +131,10 @@ export const MaterialBOMTable = ({
   onLifeExpectancyChange,
   transportation,
   onTransportationChange,
+  usePhase,
+  onUsePhaseChange,
+  endOfLife,
+  onEndOfLifeChange,
 }: MaterialBOMTableProps) => {
   const [isTableOpen, setIsTableOpen] = useState(true);
   const [isAdding, setIsAdding] = useState(false);
@@ -606,6 +615,17 @@ export const MaterialBOMTable = ({
         <LifeExpectancyInput
           value={lifeExpectancy ?? null}
           onChange={onLifeExpectancyChange}
+        />
+      )}
+
+      {/* Stretch Goal Design - Use Phase & End of Life */}
+      {onUsePhaseChange && onEndOfLifeChange && (
+        <StretchGoalDesign
+          usePhase={usePhase ?? null}
+          endOfLife={endOfLife ?? null}
+          lifeExpectancy={lifeExpectancy ?? null}
+          onUsePhaseChange={onUsePhaseChange}
+          onEndOfLifeChange={onEndOfLifeChange}
         />
       )}
     </div>

@@ -2,6 +2,18 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 
+export interface UsePhaseConfig {
+  powerWatts: number;
+  hoursPerDay: number;
+  gridIntensityId: string;
+}
+
+export interface EndOfLifeConfig {
+  landfillPercent: number;
+  incinerationPercent: number;
+  recycledPercent: number;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -12,6 +24,10 @@ export interface Project {
   proposed_life_expectancy: number | null;
   legacy_transportation: TransportationConfig | null;
   proposed_transportation: TransportationConfig | null;
+  legacy_use_phase: UsePhaseConfig | null;
+  proposed_use_phase: UsePhaseConfig | null;
+  legacy_end_of_life: EndOfLifeConfig | null;
+  proposed_end_of_life: EndOfLifeConfig | null;
   user_id: string | null;
   created_at: string;
   updated_at: string;
@@ -41,11 +57,39 @@ const parseTransportationConfig = (json: Json | null): TransportationConfig | nu
   };
 };
 
+// Helper to safely parse use phase config from JSON
+const parseUsePhaseConfig = (json: Json | null): UsePhaseConfig | null => {
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
+  const obj = json as Record<string, unknown>;
+  if (typeof obj.powerWatts !== 'number' || typeof obj.hoursPerDay !== 'number') return null;
+  return {
+    powerWatts: obj.powerWatts as number,
+    hoursPerDay: obj.hoursPerDay as number,
+    gridIntensityId: (obj.gridIntensityId as string) || 'world-avg',
+  };
+};
+
+// Helper to safely parse end of life config from JSON
+const parseEndOfLifeConfig = (json: Json | null): EndOfLifeConfig | null => {
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
+  const obj = json as Record<string, unknown>;
+  if (typeof obj.landfillPercent !== 'number') return null;
+  return {
+    landfillPercent: obj.landfillPercent as number,
+    incinerationPercent: (obj.incinerationPercent as number) || 0,
+    recycledPercent: (obj.recycledPercent as number) || 0,
+  };
+};
+
 // Helper to transform raw DB row to Project
 const transformProject = (row: any): Project => ({
   ...row,
   legacy_transportation: parseTransportationConfig(row.legacy_transportation),
   proposed_transportation: parseTransportationConfig(row.proposed_transportation),
+  legacy_use_phase: parseUsePhaseConfig(row.legacy_use_phase),
+  proposed_use_phase: parseUsePhaseConfig(row.proposed_use_phase),
+  legacy_end_of_life: parseEndOfLifeConfig(row.legacy_end_of_life),
+  proposed_end_of_life: parseEndOfLifeConfig(row.proposed_end_of_life),
 });
 
 export interface ProjectMaterial {
@@ -147,13 +191,25 @@ export const useUpdateProject = () => {
   
   return useMutation({
     mutationFn: async ({ id, ...updates }: Partial<Project> & { id: string }) => {
-      // Convert TransportationConfig to JSON for Supabase
+      // Convert config objects to JSON for Supabase
       const dbUpdates: Record<string, unknown> = { ...updates };
       if ('legacy_transportation' in updates) {
         dbUpdates.legacy_transportation = updates.legacy_transportation as unknown as Json;
       }
       if ('proposed_transportation' in updates) {
         dbUpdates.proposed_transportation = updates.proposed_transportation as unknown as Json;
+      }
+      if ('legacy_use_phase' in updates) {
+        dbUpdates.legacy_use_phase = updates.legacy_use_phase as unknown as Json;
+      }
+      if ('proposed_use_phase' in updates) {
+        dbUpdates.proposed_use_phase = updates.proposed_use_phase as unknown as Json;
+      }
+      if ('legacy_end_of_life' in updates) {
+        dbUpdates.legacy_end_of_life = updates.legacy_end_of_life as unknown as Json;
+      }
+      if ('proposed_end_of_life' in updates) {
+        dbUpdates.proposed_end_of_life = updates.proposed_end_of_life as unknown as Json;
       }
       const { data, error } = await supabase
         .from('projects')
