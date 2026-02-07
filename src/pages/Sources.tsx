@@ -67,14 +67,11 @@ const Sources = () => {
         canonicalPath="/sources"
       />
       <div className="min-h-screen bg-background relative">
-        {/* Full page background with image and green overlay */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50"
-            style={{ backgroundImage: 'url(/sources-background.png)' }}
-          />
-          <div className="absolute inset-0 bg-primary/50" />
-        </div>
+        {/* Full page background image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50 pointer-events-none"
+          style={{ backgroundImage: 'url(/sources-background.png)' }}
+        />
         
       <main className="container max-w-5xl px-4 py-12 space-y-6 animate-fade-in relative z-10">
         
@@ -581,7 +578,7 @@ const Sources = () => {
         {/* Disclaimer */}
         <div className="bento-box border-warning/30 bg-warning/5">
           <div className="flex gap-4">
-            <div className="rounded-xl bg-warning/20 p-3 h-fit">
+            <div className="h-fit">
               <AlertTriangle className="h-6 w-6 text-warning" />
             </div>
             <div>
