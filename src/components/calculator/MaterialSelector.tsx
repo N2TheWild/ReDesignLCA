@@ -137,7 +137,7 @@ export function MaterialSelector({ value, onValueChange }: MaterialSelectorProps
                             <span className="truncate">{material.name}</span>
                           </div>
                           {value === material.id && (
-                            <Check className="h-4 w-4 text-primary" />
+                            <Check className="h-8 w-8 text-primary" />
                           )}
                         </CommandItem>
                       );
