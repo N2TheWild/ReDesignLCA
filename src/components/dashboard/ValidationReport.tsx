@@ -232,9 +232,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
               className={`bento-box ${isPositive ? 'bg-primary/5 border-primary/20' : improvement < 0 ? 'bg-destructive/5 border-destructive/20' : ''}`}
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className={`rounded-xl p-2.5 ${metric.bgClass}/20`}>
-                  <Icon className={`h-5 w-5 ${metric.colorClass}`} />
-                </div>
+                <Icon className={`h-5 w-5 ${metric.colorClass}`} />
                 <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
                   {metric.label}
                 </span>
