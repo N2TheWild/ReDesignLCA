@@ -277,35 +277,86 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
       {/* Tabs */}
       <Tabs defaultValue="legacy" className="w-full">
-        <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
-          <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-            <FileText className="h-4 w-4" />
-            Legacy Product
-          </TabsTrigger>
-          <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-            <Lightbulb className="h-4 w-4" />
-            Proposed Redesign
-          </TabsTrigger>
-          <TabsTrigger 
-            value="validation" 
-            className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
-            disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
-          >
-            <ClipboardCheck className="h-4 w-4" />
-            Validation Report
-          </TabsTrigger>
-        </TabsList>
+        {/* Header with Tabs and Image */}
+        <div className="flex items-start justify-between gap-6">
+          <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
+            <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+              <FileText className="h-4 w-4" />
+              Legacy Product
+            </TabsTrigger>
+            <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+              <Lightbulb className="h-4 w-4" />
+              Proposed Redesign
+            </TabsTrigger>
+            <TabsTrigger 
+              value="validation" 
+              className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
+              disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
+            >
+              <ClipboardCheck className="h-4 w-4" />
+              Validation Report
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Design Images in Header - show based on active tab via CSS */}
+          <div className="flex-shrink-0 w-32">
+            <Tabs defaultValue="legacy" className="hidden">
+              {/* This is a workaround - we'll use data attributes instead */}
+            </Tabs>
+            {/* Legacy Image - shown when legacy tab active */}
+            <div className="[.w-full:has([data-state=active][value=legacy])_&]:block hidden">
+              <DesignImageUploader
+                projectId={projectId}
+                tabType="legacy"
+                currentImageUrl={currentLegacyImage}
+                onImageUpdate={(url) => {
+                  setLegacyImage(url);
+                  refetchProject();
+                }}
+                compact
+              />
+            </div>
+            {/* Proposed Image - shown when proposed tab active */}
+            <div className="[.w-full:has([data-state=active][value=proposed])_&]:block hidden">
+              <DesignImageUploader
+                projectId={projectId}
+                tabType="proposed"
+                currentImageUrl={currentProposedImage}
+                onImageUpdate={(url) => {
+                  setProposedImage(url);
+                  refetchProject();
+                }}
+                compact
+              />
+            </div>
+          </div>
+        </div>
 
         <TabsContent value="legacy" className="mt-6">
           <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
-                  Legacy Product BOM
-                </h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Current material composition and environmental impact
-                </p>
+              <div className="flex items-center gap-4">
+                {/* Image moved to header area */}
+                <div className="flex-shrink-0 w-24">
+                  <DesignImageUploader
+                    projectId={projectId}
+                    tabType="legacy"
+                    currentImageUrl={currentLegacyImage}
+                    onImageUpdate={(url) => {
+                      setLegacyImage(url);
+                      refetchProject();
+                    }}
+                    compact
+                  />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
+                    Legacy Product BOM
+                  </h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Current material composition and environmental impact
+                  </p>
+                </div>
               </div>
               {legacyMaterials.length > 0 && (
                 <AlertDialog>
@@ -343,82 +394,57 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               )}
             </div>
             
-            {/* Image + Table Layout */}
-            <div className="flex gap-6">
-              {/* Square Image on Left */}
-              <div className="flex-shrink-0 w-48">
-                <DesignImageUploader
-                  projectId={projectId}
-                  tabType="legacy"
-                  currentImageUrl={currentLegacyImage}
-                  onImageUpdate={(url) => {
-                    setLegacyImage(url);
-                    refetchProject();
-                  }}
-                  compact
-                />
-              </div>
-              
-              {/* Table on Right */}
-              <div className="flex-1 min-w-0">
-                <MaterialBOMTable
-                  projectId={projectId}
-                  tabType="legacy"
-                  materials={legacyMaterials}
-                  isLoading={legacyLoading}
-                  lifeExpectancy={project?.legacy_life_expectancy}
-                  onLifeExpectancyChange={(years) => handleLifeExpectancyChange('legacy', years)}
-                  transportation={project?.legacy_transportation}
-                  onTransportationChange={(config) => handleTransportationChange('legacy', config)}
-                />
-              </div>
-            </div>
+            <MaterialBOMTable
+              projectId={projectId}
+              tabType="legacy"
+              materials={legacyMaterials}
+              isLoading={legacyLoading}
+              lifeExpectancy={project?.legacy_life_expectancy}
+              onLifeExpectancyChange={(years) => handleLifeExpectancyChange('legacy', years)}
+              transportation={project?.legacy_transportation}
+              onTransportationChange={(config) => handleTransportationChange('legacy', config)}
+            />
           </div>
         </TabsContent>
 
         <TabsContent value="proposed" className="mt-6">
           <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
-                  Proposed Redesign BOM
-                </h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  New material choices and projected improvements
-                </p>
+              <div className="flex items-center gap-4">
+                {/* Image in header */}
+                <div className="flex-shrink-0 w-24">
+                  <DesignImageUploader
+                    projectId={projectId}
+                    tabType="proposed"
+                    currentImageUrl={currentProposedImage}
+                    onImageUpdate={(url) => {
+                      setProposedImage(url);
+                      refetchProject();
+                    }}
+                    compact
+                  />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
+                    Proposed Redesign BOM
+                  </h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    New material choices and projected improvements
+                  </p>
+                </div>
               </div>
             </div>
             
-            {/* Image + Table Layout */}
-            <div className="flex gap-6">
-              {/* Square Image on Left */}
-              <div className="flex-shrink-0 w-48">
-                <DesignImageUploader
-                  projectId={projectId}
-                  tabType="proposed"
-                  currentImageUrl={currentProposedImage}
-                  onImageUpdate={(url) => {
-                    setProposedImage(url);
-                    refetchProject();
-                  }}
-                  compact
-                />
-              </div>
-              
-              {/* Table on Right */}
-              <div className="flex-1 min-w-0">
-                <MaterialBOMTable
-                  projectId={projectId}
-                  tabType="proposed"
-                  materials={proposedMaterials}
-                  isLoading={proposedLoading}
-                  lifeExpectancy={project?.proposed_life_expectancy}
-                  onLifeExpectancyChange={(years) => handleLifeExpectancyChange('proposed', years)}
-                  transportation={project?.proposed_transportation}
-                  onTransportationChange={(config) => handleTransportationChange('proposed', config)}
-                />
-              </div>
-            </div>
+            <MaterialBOMTable
+              projectId={projectId}
+              tabType="proposed"
+              materials={proposedMaterials}
+              isLoading={proposedLoading}
+              lifeExpectancy={project?.proposed_life_expectancy}
+              onLifeExpectancyChange={(years) => handleLifeExpectancyChange('proposed', years)}
+              transportation={project?.proposed_transportation}
+              onTransportationChange={(config) => handleTransportationChange('proposed', config)}
+            />
           </div>
         </TabsContent>
 
