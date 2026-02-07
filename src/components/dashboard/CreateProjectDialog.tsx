@@ -92,7 +92,7 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
             </DialogHeader>
             <div className="grid gap-4 py-6">
               <div className="grid gap-2">
-                <Label htmlFor="name" className="code-label text-foreground">PROJECT_NAME</Label>
+                <Label htmlFor="name" className="code-label !text-foreground">PROJECT_NAME</Label>
                 <Input
                   id="name"
                   value={name}
@@ -102,7 +102,7 @@ export const CreateProjectDialog = ({ trigger, onProjectCreated }: CreateProject
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="description" className="code-label text-foreground">DESCRIPTION (OPTIONAL)</Label>
+                <Label htmlFor="description" className="code-label !text-foreground">DESCRIPTION (OPTIONAL)</Label>
                 <Textarea
                   id="description"
                   value={description}
