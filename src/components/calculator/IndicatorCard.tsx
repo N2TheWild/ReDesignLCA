@@ -88,12 +88,7 @@ export function IndicatorCard({
       <div className="flex flex-col h-full">
         {/* Icon and Title */}
         <div className="flex items-center gap-3 mb-4">
-          <div className={cn(
-            'rounded-xl p-2.5',
-            `bg-${variant === 'gwp' ? 'impact-gwp' : variant === 'energy' ? 'impact-energy' : variant === 'water' ? 'impact-water' : 'impact-toxicity'}/10`
-          )}>
-            <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
-          </div>
+          <Icon className={cn('h-5 w-5', iconStyles[variant])} strokeWidth={1.5} />
           <p className="text-sm font-medium text-muted-foreground">{title}</p>
         </div>
         
