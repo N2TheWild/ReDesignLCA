@@ -242,22 +242,19 @@ export const ValidationReport = ({
       </div>
 
       {/* Bento Grid: Metrics + Images */}
-      <div className="grid gap-4 lg:grid-cols-12 auto-rows-auto">
-        {/* Metric Cards - Asymmetric Bento Layout */}
-        {metrics.map((metric, index) => {
+      <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+        {/* Metric Cards - Equal sizing for vertical alignment */}
+        {metrics.map((metric) => {
           const improvement = improvements[metric.key as keyof typeof improvements];
           const legacy = legacyTotals[metric.key as keyof typeof legacyTotals];
           const proposed = proposedTotals[metric.key as keyof typeof proposedTotals];
           const isPositive = improvement > 0;
           const Icon = metric.icon;
-          
-          // Asymmetric sizing: first two are larger
-          const colSpan = index < 2 ? 'lg:col-span-6' : 'lg:col-span-3';
 
           return (
             <div 
               key={metric.key} 
-              className={`bento-box ${colSpan} ${isPositive ? 'bg-primary/5 border-primary/20' : improvement < 0 ? 'bg-destructive/5 border-destructive/20' : ''}`}
+              className={`bento-box ${isPositive ? 'bg-primary/5 border-primary/20' : improvement < 0 ? 'bg-destructive/5 border-destructive/20' : ''}`}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className={`rounded-xl p-2.5 ${metric.bgClass}/20`}>
