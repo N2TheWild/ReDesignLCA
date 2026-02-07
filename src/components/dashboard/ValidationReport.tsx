@@ -231,7 +231,7 @@ export const ValidationReport = ({
           </span>
         </div>
         
-        <p className="text-xl text-muted-foreground max-w-lg mx-auto">
+        <p className="text-2xl text-muted-foreground max-w-lg mx-auto">
           This design change {isValidated ? 'validates' : 'shows'} a{' '}
           <span className="text-foreground font-semibold">{Math.abs(overallImprovement).toFixed(1)}%</span>{' '}
           {isValidated ? 'reduction' : 'increase'} in environmental impact.
