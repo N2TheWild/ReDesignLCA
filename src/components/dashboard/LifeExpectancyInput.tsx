@@ -61,24 +61,29 @@
           </Button>
         </CollapsibleTrigger>
  
-       <CollapsibleContent className="mt-4">
-         <div className="border border-border bg-card p-6 space-y-4">
-           <div className="flex items-center gap-2 mb-2">
-             <Clock className="h-5 w-5 text-primary" />
-             <Label className="text-sm font-medium text-foreground">
-               Expected Product Lifespan
-             </Label>
-             <TooltipProvider>
-               <Tooltip>
-                 <TooltipTrigger asChild>
-                   <Info className="h-4 w-4 text-muted-foreground cursor-help" />
-                 </TooltipTrigger>
-                 <TooltipContent className="max-w-xs">
-                   <p>Enter how many years this product is expected to last. This calculates the annual environmental impact, helping you understand the value of designing for longevity.</p>
-                 </TooltipContent>
-               </Tooltip>
-             </TooltipProvider>
-           </div>
+        <CollapsibleContent className="mt-4">
+          <div className="border border-border bg-card p-6 space-y-4">
+            <div className="text-sm text-muted-foreground space-y-2">
+              <p>Life Expectancy defines how long your product is designed to last. Products built for durability spread their manufacturing impact over more years, resulting in lower annual environmental cost.</p>
+              <p><strong className="text-foreground">Key Insight:</strong> Doubling a product's lifespan effectively halves its annual carbon footprint.</p>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2">
+              <Clock className="h-5 w-5 text-primary" />
+              <Label className="text-sm font-medium text-foreground">
+                Expected Product Lifespan
+              </Label>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Info className="h-4 w-4 text-muted-foreground cursor-help" />
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    <p>Enter how many years this product is expected to last. This calculates the annual environmental impact, helping you understand the value of designing for longevity.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
            
            <div className="flex items-center gap-3">
              <Input

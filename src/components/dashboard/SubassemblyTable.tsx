@@ -153,6 +153,11 @@ export const SubassemblyTable = ({ projectId, tabType }: SubassemblyTableProps) 
       </CollapsibleTrigger>
       
       <CollapsibleContent className="mt-4 border border-border bg-card p-4">
+        <div className="text-sm text-muted-foreground space-y-2 mb-4">
+          <p>Subassemblies are pre-manufactured components like motors, batteries, and PCBs with pre-calculated environmental impacts. Adding these captures the "hidden" footprint of electronics and mechanical systems.</p>
+          <p><strong className="text-foreground">Key Insight:</strong> A single lithium battery pack can represent 30-50% of a product's total embodied carbon.</p>
+        </div>
+
         {/* Add Subassembly Form */}
         <div className="flex gap-3 mb-4">
           <Popover open={selectorOpen} onOpenChange={setSelectorOpen}>
