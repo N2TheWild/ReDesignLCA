@@ -37,10 +37,10 @@ const Index = () => {
                 Compare environmental impacts side-by-side
               </p>
             </div>
-            <div className="text-right">
-              <span className="text-primary-foreground/70 text-sm block">Available</span>
-              <span className="text-3xl font-bold text-primary-foreground">{materials.length}</span>
-              <span className="text-primary-foreground/70 text-sm block">materials</span>
+            <div className="bg-card rounded-lg p-4 text-center shadow-sm">
+              <span className="text-muted-foreground text-sm block">Available</span>
+              <span className="text-3xl font-bold text-foreground">{materials.length}</span>
+              <span className="text-muted-foreground text-sm block">materials</span>
             </div>
           </div>
         </div>
