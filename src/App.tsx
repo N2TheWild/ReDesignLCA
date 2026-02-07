@@ -13,6 +13,7 @@ import Pricing from "./pages/Pricing";
 import MaterialLibrary from "./pages/MaterialLibrary";
 import CoatingsLibrary from "./pages/CoatingsLibrary";
 import ManufacturingLibrary from "./pages/ManufacturingLibrary";
+import SubassemblyLibrary from "./pages/SubassemblyLibrary";
 import Questions from "./pages/Questions";
 import Profile from "./pages/Profile";
 import Auth from "./pages/Auth";
@@ -80,6 +81,11 @@ const AppRoutes = () => (
     <Route path="/processes" element={
       <ProtectedRoute>
         <ManufacturingLibrary />
+      </ProtectedRoute>
+    } />
+    <Route path="/subassemblies" element={
+      <ProtectedRoute>
+        <SubassemblyLibrary />
       </ProtectedRoute>
     } />
     <Route path="/calculator" element={
