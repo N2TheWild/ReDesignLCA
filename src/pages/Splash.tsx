@@ -98,10 +98,10 @@ const Splash = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Background Image */}
+    <div className="min-h-screen relative overflow-hidden bg-accent">
+      {/* Background Image with fallback color */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-accent"
         style={{ backgroundImage: `url(${splashHero})` }}
       />
       
