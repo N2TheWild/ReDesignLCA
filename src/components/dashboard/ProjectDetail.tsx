@@ -40,6 +40,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
   const [proposedImage, setProposedImage] = useState<string | null>(null);
   const [isEditingName, setIsEditingName] = useState(false);
   const [editedName, setEditedName] = useState('');
+  const [activeTab, setActiveTab] = useState<'legacy' | 'proposed' | 'validation'>('legacy');
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   // Sync local state with project data
@@ -224,9 +225,9 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Header */}
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl">
+      {/* Header with Project Name and Image */}
+      <div className="flex items-start gap-4">
+        <Button variant="ghost" size="icon" onClick={onBack} className="rounded-xl mt-1">
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex-1">
@@ -273,90 +274,59 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
             <p className="text-sm text-muted-foreground">{project.description}</p>
           )}
         </div>
+        
+        {/* Design Image - top right, shows based on active tab */}
+        {activeTab !== 'validation' && (
+          <div className="flex-shrink-0 w-28">
+            <DesignImageUploader
+              projectId={projectId}
+              tabType={activeTab}
+              currentImageUrl={activeTab === 'legacy' ? currentLegacyImage : currentProposedImage}
+              onImageUpdate={(url) => {
+                if (activeTab === 'legacy') {
+                  setLegacyImage(url);
+                } else {
+                  setProposedImage(url);
+                }
+                refetchProject();
+              }}
+              compact
+            />
+          </div>
+        )}
       </div>
 
       {/* Tabs */}
-      <Tabs defaultValue="legacy" className="w-full">
-        {/* Header with Tabs and Image */}
-        <div className="flex items-start justify-between gap-6">
-          <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
-            <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-              <FileText className="h-4 w-4" />
-              Legacy Product
-            </TabsTrigger>
-            <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
-              <Lightbulb className="h-4 w-4" />
-              Proposed Redesign
-            </TabsTrigger>
-            <TabsTrigger 
-              value="validation" 
-              className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
-              disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
-            >
-              <ClipboardCheck className="h-4 w-4" />
-              Validation Report
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Design Images in Header - show based on active tab via CSS */}
-          <div className="flex-shrink-0 w-32">
-            <Tabs defaultValue="legacy" className="hidden">
-              {/* This is a workaround - we'll use data attributes instead */}
-            </Tabs>
-            {/* Legacy Image - shown when legacy tab active */}
-            <div className="[.w-full:has([data-state=active][value=legacy])_&]:block hidden">
-              <DesignImageUploader
-                projectId={projectId}
-                tabType="legacy"
-                currentImageUrl={currentLegacyImage}
-                onImageUpdate={(url) => {
-                  setLegacyImage(url);
-                  refetchProject();
-                }}
-                compact
-              />
-            </div>
-            {/* Proposed Image - shown when proposed tab active */}
-            <div className="[.w-full:has([data-state=active][value=proposed])_&]:block hidden">
-              <DesignImageUploader
-                projectId={projectId}
-                tabType="proposed"
-                currentImageUrl={currentProposedImage}
-                onImageUpdate={(url) => {
-                  setProposedImage(url);
-                  refetchProject();
-                }}
-                compact
-              />
-            </div>
-          </div>
-        </div>
+      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="w-full">
+        <TabsList className="grid w-full max-w-xl grid-cols-3 bg-card border border-border/50 rounded-2xl p-1.5 h-auto">
+          <TabsTrigger value="legacy" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+            <FileText className="h-4 w-4" />
+            Legacy Product
+          </TabsTrigger>
+          <TabsTrigger value="proposed" className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted">
+            <Lightbulb className="h-4 w-4" />
+            Proposed Redesign
+          </TabsTrigger>
+          <TabsTrigger 
+            value="validation" 
+            className="flex items-center gap-2 rounded-xl py-3 data-[state=active]:bg-muted"
+            disabled={legacyMaterials.length === 0 || proposedMaterials.length === 0}
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            Validation Report
+          </TabsTrigger>
+        </TabsList>
 
         <TabsContent value="legacy" className="mt-6">
           <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-4">
-                {/* Image moved to header area */}
-                <div className="flex-shrink-0 w-24">
-                  <DesignImageUploader
-                    projectId={projectId}
-                    tabType="legacy"
-                    currentImageUrl={currentLegacyImage}
-                    onImageUpdate={(url) => {
-                      setLegacyImage(url);
-                      refetchProject();
-                    }}
-                    compact
-                  />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
-                    Legacy Product BOM
-                  </h2>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Current material composition and environmental impact
-                  </p>
-                </div>
+              <div>
+                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
+                  Legacy Product BOM
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Current material composition and environmental impact
+                </p>
               </div>
               {legacyMaterials.length > 0 && (
                 <AlertDialog>
@@ -410,28 +380,13 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
         <TabsContent value="proposed" className="mt-6">
           <div className="bento-box glass-strong">
             <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-4">
-                {/* Image in header */}
-                <div className="flex-shrink-0 w-24">
-                  <DesignImageUploader
-                    projectId={projectId}
-                    tabType="proposed"
-                    currentImageUrl={currentProposedImage}
-                    onImageUpdate={(url) => {
-                      setProposedImage(url);
-                      refetchProject();
-                    }}
-                    compact
-                  />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
-                    Proposed Redesign BOM
-                  </h2>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    New material choices and projected improvements
-                  </p>
-                </div>
+              <div>
+                <h2 className="text-lg font-bold text-foreground uppercase tracking-wide">
+                  Proposed Redesign BOM
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  New material choices and projected improvements
+                </p>
               </div>
             </div>
             
