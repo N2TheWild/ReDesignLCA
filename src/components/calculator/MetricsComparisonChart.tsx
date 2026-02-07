@@ -99,14 +99,7 @@ export function MetricsComparisonChart({
   const hasBothMaterials = materialAId && materialBId;
 
   if (!hasBothMaterials) {
-    return (
-      <div className="rounded-xl bg-card/90 backdrop-blur-xl p-8">
-        <div className="text-center text-muted-foreground">
-          <p className="text-lg font-medium mb-2">Select both materials to compare</p>
-          <p className="text-sm">Choose Material A and Material B above to see the comparison chart</p>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (
