@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Sparkles, Loader2, Leaf, Zap, Droplet, Skull, Crown, ArrowRight } from 'lucide-react';
+import { Sparkles, Loader2, Leaf, Zap, Droplet, Skull, Crown, ArrowRight, Check, ChevronsUpDown, Search } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
 import { materials } from '@/data/materials';
 import { categoryLabels, categoryOrder, type MaterialCategory } from '@/data/materials/types';
 import { supabase } from '@/integrations/supabase/client';
@@ -48,6 +61,7 @@ const productTypes = [
 
 const MaterialAdvisor = () => {
   const [selectedMaterialId, setSelectedMaterialId] = useState('');
+  const [materialOpen, setMaterialOpen] = useState(false);
   const [productType, setProductType] = useState('');
   const [useCase, setUseCase] = useState('');
   const [lifespan, setLifespan] = useState('');
@@ -165,28 +179,49 @@ const MaterialAdvisor = () => {
             <div className="grid gap-6 md:grid-cols-2">
               {/* Current Material */}
               <div className="space-y-2">
-                <Label htmlFor="material" className="font-semibold">Current Material</Label>
-                <Select value={selectedMaterialId} onValueChange={setSelectedMaterialId}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a material" />
-                  </SelectTrigger>
-                  <SelectContent className="max-h-[300px]">
-                    {categoryOrder.map(category => {
-                      const catMaterials = materialsByCategory[category];
-                      if (!catMaterials) return null;
-                      return (
-                        <div key={category}>
-                          <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                            {categoryLabels[category]}
-                          </div>
-                          {catMaterials.map(m => (
-                            <SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>
-                          ))}
-                        </div>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+                <Label className="font-semibold">Current Material</Label>
+                <Popover open={materialOpen} onOpenChange={setMaterialOpen}>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      aria-expanded={materialOpen}
+                      className="w-full justify-between font-normal"
+                    >
+                      {selectedMaterial ? selectedMaterial.name : "Search materials..."}
+                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+                    <Command>
+                      <CommandInput placeholder="Search materials..." />
+                      <CommandList className="max-h-[300px]">
+                        <CommandEmpty>No material found.</CommandEmpty>
+                        {categoryOrder.map(category => {
+                          const catMaterials = materialsByCategory[category];
+                          if (!catMaterials) return null;
+                          return (
+                            <CommandGroup key={category} heading={categoryLabels[category]}>
+                              {catMaterials.map(m => (
+                                <CommandItem
+                                  key={m.id}
+                                  value={m.name}
+                                  onSelect={() => {
+                                    setSelectedMaterialId(m.id);
+                                    setMaterialOpen(false);
+                                  }}
+                                >
+                                  <Check className={cn("mr-2 h-4 w-4", selectedMaterialId === m.id ? "opacity-100" : "opacity-0")} />
+                                  {m.name}
+                                </CommandItem>
+                              ))}
+                            </CommandGroup>
+                          );
+                        })}
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
               </div>
 
               {/* Product Type */}
