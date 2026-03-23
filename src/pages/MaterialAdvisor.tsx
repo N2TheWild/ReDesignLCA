@@ -33,6 +33,18 @@ import { PremiumUpgradeModal } from '@/components/dashboard/PremiumUpgradeModal'
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { getMaterialImage } from '@/data/materialImages';
+import { cn } from '@/lib/utils';
+
+// Find the closest matching material by name for image lookup
+const findMaterialImage = (name: string): string | undefined => {
+  const lower = name.toLowerCase();
+  const match = materials.find(m => 
+    m.name.toLowerCase() === lower || 
+    lower.includes(m.name.toLowerCase()) || 
+    m.name.toLowerCase().includes(lower)
+  );
+  return match ? getMaterialImage(match.id) : undefined;
+};
 
 interface Suggestion {
   materialName: string;
