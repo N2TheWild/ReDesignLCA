@@ -146,7 +146,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Carbon dioxide equivalent measures greenhouse gas emissions contributing to climate change.
+                <span className="font-bold text-foreground">Carbon dioxide equivalent</span> measures greenhouse gas emissions contributing to climate change.
               </p>
               <div className="p-4 rounded-xl bg-impact-gwp/5 border border-impact-gwp/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
