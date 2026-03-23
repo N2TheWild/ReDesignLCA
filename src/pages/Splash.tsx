@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { lovable } from '@/integrations/lovable/index';
 import { SEO } from '@/components/SEO';
+import SliderCaptcha from '@/components/auth/SliderCaptcha';
 import splashHero from '@/assets/splash-hero.png';
 
 const authSchema = z.object({
