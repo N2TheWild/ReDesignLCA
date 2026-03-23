@@ -135,7 +135,7 @@ const Index = () => {
           
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {/* CO2 Equivalent */}
-            <div className="p-6 rounded-xl border border-border bg-background">
+            <div className="p-6 rounded-xl border border-border bg-background flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2.5 rounded-xl bg-impact-gwp/10">
                   <Leaf className="h-5 w-5 text-impact-gwp" />
@@ -145,10 +145,10 @@ const Index = () => {
                   <p className="text-xs text-muted-foreground">Global Warming Potential</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-muted-foreground mb-4 min-h-[3rem]">
                 <span className="font-bold text-foreground">Carbon dioxide equivalent</span> measures greenhouse gas emissions contributing to climate change.
               </p>
-              <div className="p-4 rounded-xl bg-impact-gwp/5 border border-impact-gwp/20">
+              <div className="p-4 rounded-xl bg-impact-gwp/5 border border-impact-gwp/20 mt-auto">
                 <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl font-bold text-impact-gwp">1</span>
@@ -175,7 +175,7 @@ const Index = () => {
             </div>
 
             {/* Energy */}
-            <div className="p-6 rounded-xl border border-border bg-background">
+            <div className="p-6 rounded-xl border border-border bg-background flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2.5 rounded-xl bg-impact-energy/10">
                   <Zap className="h-5 w-5 text-impact-energy" />
@@ -185,11 +185,11 @@ const Index = () => {
                   <p className="text-xs text-muted-foreground">Energy Consumption</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-muted-foreground mb-4 min-h-[3rem]">
                 <span className="font-bold text-foreground">Megajoules</span> measure the total energy required to produce a material, from extraction to processing.
               </p>
-              <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20">
-                <div className="flex items-center justify-center gap-3 mb-1">
+              <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20 mt-auto">
+                <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl font-bold text-impact-energy">1</span>
                     <span className="text-xs text-muted-foreground">MJ</span>
@@ -200,7 +200,7 @@ const Index = () => {
                     <span className="text-xs text-muted-foreground text-center">28 hrs</span>
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground text-center mb-3">10W LED bulb</p>
+                <p className="text-xs text-muted-foreground text-center mb-1">10W LED bulb</p>
                 <div className="border-t border-impact-energy/20 pt-3 mt-2">
                   <div className="flex items-center justify-center gap-2">
                     <span className="text-xs text-muted-foreground">or</span>
@@ -216,7 +216,7 @@ const Index = () => {
             </div>
 
             {/* Water */}
-            <div className="p-6 rounded-xl border border-border bg-background">
+            <div className="p-6 rounded-xl border border-border bg-background flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2.5 rounded-xl bg-impact-water/10">
                   <Droplet className="h-5 w-5 text-impact-water" />
@@ -226,10 +226,10 @@ const Index = () => {
                   <p className="text-xs text-muted-foreground">Water Usage</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-muted-foreground mb-4 min-h-[3rem]">
                 <span className="font-bold text-foreground">Liters of water</span> consumed or polluted during the material's production lifecycle.
               </p>
-              <div className="p-4 rounded-xl bg-impact-water/5 border border-impact-water/20">
+              <div className="p-4 rounded-xl bg-impact-water/5 border border-impact-water/20 mt-auto">
                 <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl font-bold text-impact-water">10</span>
@@ -256,7 +256,7 @@ const Index = () => {
             </div>
 
             {/* Toxicity */}
-            <div className="p-6 rounded-xl border border-border bg-background">
+            <div className="p-6 rounded-xl border border-border bg-background flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2.5 rounded-xl bg-impact-toxicity/10">
                   <Skull className="h-5 w-5 text-impact-toxicity" />
@@ -266,11 +266,11 @@ const Index = () => {
                   <p className="text-xs text-muted-foreground">Human Toxicity</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-muted-foreground mb-4 min-h-[3rem]">
                 <span className="font-bold text-foreground">Comparative Toxic Units for humans</span> measure potential health impacts from toxic substance exposure.
               </p>
-              <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20">
-                <div className="flex items-center justify-center gap-3 mb-1">
+              <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20 mt-auto">
+                <div className="flex items-center justify-center gap-3 mb-3">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl font-bold text-impact-toxicity">1</span>
                     <span className="text-xs text-muted-foreground">CTUh</span>
@@ -281,7 +281,7 @@ const Index = () => {
                     <span className="text-xs text-muted-foreground text-center">1 person</span>
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground text-center mb-3">affected by disease</p>
+                <p className="text-xs text-muted-foreground text-center mb-1">affected by disease</p>
                 <div className="border-t border-impact-toxicity/20 pt-3 mt-2">
                   <p className="text-xs text-muted-foreground text-center">
                     Most materials score far below 1 — typical values are in the millionths
