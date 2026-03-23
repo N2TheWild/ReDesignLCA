@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Recycle, LayoutDashboard, ArrowLeftRight, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle, UserCircle, Factory, Box, Sparkles, Lock } from 'lucide-react';
+import { Recycle, LayoutDashboard, ArrowLeftRight, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle, UserCircle, Factory, Box, Sparkles, Lock, Info } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -27,6 +27,7 @@ const navItems = [
   { title: 'Compare Materials', url: '/calculator', icon: ArrowLeftRight },
   { title: 'Material Advisor', url: '/advisor', icon: Sparkles, proOnly: true },
   { title: 'Sources', url: '/sources', icon: BookOpen },
+  { title: 'About This Tool', url: '/about', icon: Info },
   { title: 'Pricing', url: '/pricing', icon: CreditCard },
 ];
 

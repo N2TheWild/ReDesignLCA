@@ -21,6 +21,7 @@ import Splash from "./pages/Splash";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import MaterialAdvisor from "./pages/MaterialAdvisor";
+import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -97,6 +98,11 @@ const AppRoutes = () => (
     <Route path="/sources" element={
       <ProtectedRoute>
         <Sources />
+      </ProtectedRoute>
+    } />
+    <Route path="/about" element={
+      <ProtectedRoute>
+        <About />
       </ProtectedRoute>
     } />
     <Route path="/advisor" element={
