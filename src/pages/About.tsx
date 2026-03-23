@@ -4,7 +4,7 @@ import { Separator } from '@/components/ui/separator';
 import {
   Package, Search, Factory, Truck, Recycle, BarChart3,
   ArrowDown, Lightbulb, Leaf, FlaskConical, Droplets, Zap,
-  CheckCircle2, ArrowRight
+  CheckCircle2, ArrowRight, Clock, Target, Sparkles, ShieldCheck, Layers, Wrench
 } from 'lucide-react';
 
 const steps = [
