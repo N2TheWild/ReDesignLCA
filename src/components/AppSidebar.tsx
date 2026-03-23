@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Recycle, LayoutDashboard, ArrowLeftRight, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle, UserCircle, Factory, Box } from 'lucide-react';
+import { Recycle, LayoutDashboard, ArrowLeftRight, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle, UserCircle, Factory, Box, Sparkles, Lock } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -15,6 +15,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUserStore } from '@/stores/userStore';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
 const navItems = [
   { title: 'Dashboard', url: '/', icon: LayoutDashboard },
@@ -23,6 +25,7 @@ const navItems = [
   { title: 'Process Library', url: '/processes', icon: Factory },
   { title: 'Subassembly Library', url: '/subassemblies', icon: Box },
   { title: 'Compare Materials', url: '/calculator', icon: ArrowLeftRight },
+  { title: 'Material Advisor', url: '/advisor', icon: Sparkles, proOnly: true },
   { title: 'Sources', url: '/sources', icon: BookOpen },
   { title: 'Pricing', url: '/pricing', icon: CreditCard },
 ];
@@ -62,6 +65,27 @@ export function AppSidebar() {
             <SidebarMenu>
               {navItems.map((item) => {
                 const isActive = location.pathname === item.url;
+                const isLocked = item.proOnly && !isPremium;
+                
+                if (isLocked) {
+                  return (
+                    <SidebarMenuItem key={item.title}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <div className="flex items-center gap-3 px-3 py-2 rounded-md opacity-40 cursor-not-allowed select-none">
+                            <item.icon className="h-4 w-4" />
+                            <span className="flex-1">{item.title}</span>
+                            <Lock className="h-3 w-3" />
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent side="right">
+                          <p className="text-xs">Pro feature — upgrade to unlock</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </SidebarMenuItem>
+                  );
+                }
+
                 return (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton asChild isActive={isActive}>
