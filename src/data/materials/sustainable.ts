@@ -211,18 +211,6 @@ export const sustainableMaterials: Material[] = [
   // 🧪 NEXT-GEN TEXTILES / LEATHER ALTERNATIVES
   // ═══════════════════════════════════════════
   {
-    id: 'pinatex',
-    name: 'Piñatex (Pineapple Leather)',
-    category: 'bio-based',
-    gwp: 2.5,
-    energy: 40,
-    water: 35,
-    toxicity: 0.0008,
-    impactLevel: 'neutral',
-    dataQuality: 'low',
-    alternative: 'mycelium-leather',
-  },
-  {
     id: 'apple-leather',
     name: 'Apple Leather',
     category: 'bio-based',
