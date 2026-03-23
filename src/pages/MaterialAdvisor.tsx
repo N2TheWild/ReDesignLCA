@@ -32,7 +32,7 @@ import { useUserStore } from '@/stores/userStore';
 import { PremiumUpgradeModal } from '@/components/dashboard/PremiumUpgradeModal';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
-import { cn } from '@/lib/utils';
+import { getMaterialImage } from '@/data/materialImages';
 
 interface Suggestion {
   materialName: string;
