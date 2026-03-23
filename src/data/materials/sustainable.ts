@@ -82,17 +82,6 @@ export const sustainableMaterials: Material[] = [
     dataQuality: 'low',
   },
   {
-    id: 'algae-foam',
-    name: 'Algae Foam',
-    category: 'bio-based',
-    gwp: -1.0,
-    energy: 25,
-    water: 15,
-    toxicity: 0.0001,
-    impactLevel: 'low-impact',
-    dataQuality: 'low',
-  },
-  {
     id: 'alginate',
     name: 'Alginate Materials',
     category: 'bio-based',
@@ -221,30 +210,6 @@ export const sustainableMaterials: Material[] = [
   // ═══════════════════════════════════════════
   // 🧪 NEXT-GEN TEXTILES / LEATHER ALTERNATIVES
   // ═══════════════════════════════════════════
-  {
-    id: 'pinatex',
-    name: 'Piñatex (Pineapple Leather)',
-    category: 'bio-based',
-    gwp: 2.5,
-    energy: 40,
-    water: 35,
-    toxicity: 0.0008,
-    impactLevel: 'neutral',
-    dataQuality: 'low',
-    alternative: 'mycelium-leather',
-  },
-  {
-    id: 'apple-leather',
-    name: 'Apple Leather',
-    category: 'bio-based',
-    gwp: 2.0,
-    energy: 35,
-    water: 25,
-    toxicity: 0.0006,
-    impactLevel: 'neutral',
-    dataQuality: 'low',
-    alternative: 'mycelium-leather',
-  },
   {
     id: 'cactus-leather',
     name: 'Cactus Leather',
