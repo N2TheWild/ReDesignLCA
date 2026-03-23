@@ -27,6 +27,7 @@ const Splash = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<'signin' | 'signup'>('signup');
+  const [captchaVerified, setCaptchaVerified] = useState(false);
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
 
