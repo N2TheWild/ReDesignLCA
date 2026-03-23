@@ -61,6 +61,7 @@ const productTypes = [
 
 const MaterialAdvisor = () => {
   const [selectedMaterialId, setSelectedMaterialId] = useState('');
+  const [materialOpen, setMaterialOpen] = useState(false);
   const [productType, setProductType] = useState('');
   const [useCase, setUseCase] = useState('');
   const [lifespan, setLifespan] = useState('');
