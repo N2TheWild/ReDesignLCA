@@ -270,20 +270,21 @@ const Index = () => {
                 <span className="font-bold text-foreground">Comparative Toxic Units for humans</span> measure potential health impacts from toxic substance exposure.
               </p>
               <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20">
-                <div className="flex items-center justify-center gap-3 mb-3">
+                <div className="flex items-center justify-center gap-3 mb-1">
                   <div className="flex flex-col items-center">
-                    <span className="text-lg font-bold text-impact-toxicity">10⁻⁶</span>
+                    <span className="text-2xl font-bold text-impact-toxicity">1</span>
                     <span className="text-xs text-muted-foreground">CTUh</span>
                   </div>
                   <Equal className="h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col items-center gap-1">
                     <Cigarette className="h-8 w-8 text-impact-toxicity" />
-                    <span className="text-xs text-muted-foreground text-center">0.1×</span>
+                    <span className="text-xs text-muted-foreground text-center">1 person</span>
                   </div>
                 </div>
+                <p className="text-xs text-muted-foreground text-center mb-3">affected by disease</p>
                 <div className="border-t border-impact-toxicity/20 pt-3 mt-2">
                   <p className="text-xs text-muted-foreground text-center">
-                    Statistical health risk equivalent
+                    Most materials score far below 1 — typical values are in the millionths
                   </p>
                 </div>
               </div>
