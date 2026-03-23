@@ -20,6 +20,7 @@ import Auth from "./pages/Auth";
 import Splash from "./pages/Splash";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import MaterialAdvisor from "./pages/MaterialAdvisor";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
