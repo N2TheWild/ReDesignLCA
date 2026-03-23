@@ -395,11 +395,11 @@ const MaterialAdvisor = () => {
                           <img
                             src={getMaterialImage(s.materialId)}
                             alt={s.materialName}
-                            className="w-24 h-24 rounded-xl object-cover border border-border"
+                            className="w-48 h-48 rounded-xl object-cover border border-border"
                           />
                         ) : (
-                          <div className="w-24 h-24 rounded-xl bg-muted/50 border border-border flex items-center justify-center">
-                            <Leaf className="h-8 w-8 text-muted-foreground/30" />
+                          <div className="w-48 h-48 rounded-xl bg-muted/50 border border-border flex items-center justify-center">
+                            <Leaf className="h-12 w-12 text-muted-foreground/30" />
                           </div>
                         )}
                       </div>
