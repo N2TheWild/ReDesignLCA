@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Sparkles, Loader2, Leaf, Zap, Droplet, Skull, Crown, ArrowRight } from 'lucide-react';
+import { Sparkles, Loader2, Leaf, Zap, Droplet, Skull, Crown, ArrowRight, Check, ChevronsUpDown, Search } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
 import { materials } from '@/data/materials';
 import { categoryLabels, categoryOrder, type MaterialCategory } from '@/data/materials/types';
 import { supabase } from '@/integrations/supabase/client';
