@@ -71,7 +71,7 @@
 
     /* Muted surfaces */
     --muted: 210 11% 93%;
-    --muted-foreground: 210 11% 45%;
+    --muted-foreground: 0 0% 0%;
 
     /* Dark Teal/Navy accent for contrast sections */
     --accent: 180 25% 20%;
