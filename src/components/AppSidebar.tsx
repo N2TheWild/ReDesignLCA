@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Recycle, LayoutDashboard, ArrowLeftRight, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle, UserCircle, Factory, Box, Sparkles, Lock } from 'lucide-react';
+import { Recycle, LayoutDashboard, ArrowLeftRight, BookOpen, CreditCard, LogOut, Crown, Library, Paintbrush, HelpCircle, UserCircle, Factory, Box, Sparkles, Lock, Info } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
