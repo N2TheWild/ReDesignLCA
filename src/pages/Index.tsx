@@ -268,7 +268,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Comparative Toxic Units measure potential health impacts from toxic substance exposure.
+                <span className="font-bold text-foreground">Comparative Toxic Units for humans</span> measure potential health impacts from toxic substance exposure.
               </p>
               <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
