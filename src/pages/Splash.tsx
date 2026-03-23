@@ -161,7 +161,7 @@ const Splash = () => {
           {/* Tab Toggle */}
           <div className="flex gap-2 p-1 bg-secondary rounded-full mb-4">
             <button
-              onClick={() => setActiveTab('signin')}
+              onClick={() => { setActiveTab('signin'); setCaptchaVerified(false); }}
               className={`flex-1 py-2 px-4 rounded-full text-sm font-medium transition-colors ${
                 activeTab === 'signin' 
                   ? 'bg-foreground text-background' 
