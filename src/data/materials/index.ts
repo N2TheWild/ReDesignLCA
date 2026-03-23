@@ -6,6 +6,7 @@ import { metalMaterials } from './metals';
 import { plasticMaterials } from './plastics';
 import { bioBased } from './bio-based';
 import { ceramicsGlassMaterials } from './ceramics-glass';
+import { sustainableMaterials } from './sustainable';
 import { electronicsMaterials } from './electronics';
 import { coatingsMaterials } from './coatings';
 import { footwearMaterials, footwearMaterialIds } from './footwear';
@@ -23,6 +24,7 @@ export const materials: Material[] = [
   ...electronicsMaterials,
   ...coatingsMaterials,
   ...footwearMaterials,
+  ...sustainableMaterials,
 ];
 
 // Calculate industry averages from all materials
