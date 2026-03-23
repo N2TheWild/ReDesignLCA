@@ -82,17 +82,6 @@ export const sustainableMaterials: Material[] = [
     dataQuality: 'low',
   },
   {
-    id: 'algae-foam',
-    name: 'Algae Foam',
-    category: 'bio-based',
-    gwp: -1.0,
-    energy: 25,
-    water: 15,
-    toxicity: 0.0001,
-    impactLevel: 'low-impact',
-    dataQuality: 'low',
-  },
-  {
     id: 'alginate',
     name: 'Alginate Materials',
     category: 'bio-based',
