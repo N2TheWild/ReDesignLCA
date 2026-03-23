@@ -27,6 +27,7 @@ const navItems = [
   { title: 'Compare Materials', url: '/calculator', icon: ArrowLeftRight },
   { title: 'Material Advisor', url: '/advisor', icon: Sparkles, proOnly: true },
   { title: 'Sources', url: '/sources', icon: BookOpen },
+  { title: 'About This Tool', url: '/about', icon: Info },
   { title: 'Pricing', url: '/pricing', icon: CreditCard },
 ];
 
