@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, Loader2, X } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { lovable } from '@/integrations/lovable/index';
 import { SEO } from '@/components/SEO';
+import SliderCaptcha from '@/components/auth/SliderCaptcha';
 import splashHero from '@/assets/splash-hero.png';
 
 const authSchema = z.object({
@@ -26,6 +27,7 @@ const Splash = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<'signin' | 'signup'>('signup');
+  const [captchaVerified, setCaptchaVerified] = useState(false);
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
 
@@ -61,8 +63,11 @@ const Splash = () => {
   };
 
   const onSubmit = async (data: AuthFormData) => {
+    if (activeTab === 'signup' && !captchaVerified) {
+      toast.error('Please complete the captcha verification');
+      return;
+    }
     setIsLoading(true);
-    
     try {
       if (activeTab === 'signin') {
         const { error } = await signIn(data.email, data.password);
@@ -156,7 +161,7 @@ const Splash = () => {
           {/* Tab Toggle */}
           <div className="flex gap-2 p-1 bg-secondary rounded-full mb-4">
             <button
-              onClick={() => setActiveTab('signin')}
+              onClick={() => { setActiveTab('signin'); setCaptchaVerified(false); }}
               className={`flex-1 py-2 px-4 rounded-full text-sm font-medium transition-colors ${
                 activeTab === 'signin' 
                   ? 'bg-foreground text-background' 
@@ -218,6 +223,10 @@ const Splash = () => {
                   </FormItem>
                 )}
               />
+
+              {activeTab === 'signup' && (
+                <SliderCaptcha onVerified={() => setCaptchaVerified(true)} />
+              )}
 
               <Button 
                 type="submit" 
