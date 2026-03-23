@@ -63,6 +63,26 @@ import silkImg from '@/assets/materials/silk.jpg';
 import myceliumImg from '@/assets/materials/mycelium.jpg';
 import coconutFiberImg from '@/assets/materials/coconut-fiber.jpg';
 
+// Sustainable & Emerging
+import phaImg from '@/assets/materials/pha.jpg';
+import seaweedImg from '@/assets/materials/seaweed-biopolymer.jpg';
+import myceliumLeatherImg from '@/assets/materials/mycelium-leather.jpg';
+import cactusLeatherImg from '@/assets/materials/cactus-leather.jpg';
+import coffeeGroundsImg from '@/assets/materials/coffee-grounds.jpg';
+import flaxCompositeImg from '@/assets/materials/flax-composite.jpg';
+import geopolymerImg from '@/assets/materials/geopolymer.jpg';
+import compressedEarthImg from '@/assets/materials/compressed-earth.jpg';
+import oceanPlasticImg from '@/assets/materials/ocean-plastic.jpg';
+import moldedPulpImg from '@/assets/materials/molded-pulp.jpg';
+import shellacImg from '@/assets/materials/shellac.jpg';
+import juteImg from '@/assets/materials/jute.jpg';
+import bacterialCelluloseImg from '@/assets/materials/bacterial-cellulose.jpg';
+import spiderSilkImg from '@/assets/materials/spider-silk.jpg';
+import ligninResinImg from '@/assets/materials/lignin-resin.jpg';
+import riceHuskImg from '@/assets/materials/rice-husk.jpg';
+import aircarbonImg from '@/assets/materials/aircarbon.jpg';
+import econylImg from '@/assets/materials/econyl.jpg';
+
 // Ceramics & Glass
 import glassImg from '@/assets/materials/glass.jpg';
 import ceramicImg from '@/assets/materials/ceramic.jpg';
@@ -179,7 +199,41 @@ export const materialImages: Record<string, string> = {
   'leather-bovine': leatherImg,
   'wool': woolImg,
   
-  // Ceramics & Glass
+  // Sustainable & Emerging Materials
+  'pha': phaImg,
+  'pef': phaImg,
+  'bio-pe': phaImg,
+  'bio-pet': phaImg,
+  'pbs': phaImg,
+  'seaweed-biopolymer': seaweedImg,
+  'algae-foam': seaweedImg,
+  'alginate': seaweedImg,
+  'mycelium-composite': myceliumImg,
+  'mycelium-leather': myceliumLeatherImg,
+  'bagasse-fiber': hempImg,
+  'rice-husk-composite': riceHuskImg,
+  'wheat-straw-plastic': riceHuskImg,
+  'coffee-grounds-composite': coffeeGroundsImg,
+  'flax-fiber-composite': flaxCompositeImg,
+  'hemp-fiber-composite': hempImg,
+  'jute-composite': juteImg,
+  'pinatex': myceliumLeatherImg,
+  'apple-leather': myceliumLeatherImg,
+  'cactus-leather': cactusLeatherImg,
+  'bacterial-cellulose': bacterialCelluloseImg,
+  'geopolymer-concrete': geopolymerImg,
+  'lc3-cement': geopolymerImg,
+  'compressed-earth-blocks': compressedEarthImg,
+  'ocean-plastic': oceanPlasticImg,
+  'econyl-nylon': econylImg,
+  'dry-molded-fiber': moldedPulpImg,
+  'molded-pulp': moldedPulpImg,
+  'lignin-resin': ligninResinImg,
+  'soy-resin': ligninResinImg,
+  'shellac': shellacImg,
+  'aircarbon-phb': aircarbonImg,
+  'protein-plastics': bacterialCelluloseImg,
+  'spider-silk-synthetic': spiderSilkImg,
   'glass-soda-lime': glassImg,
   'glass-borosilicate': glassImg,
   'glass-lead': glassImg,
@@ -236,11 +290,8 @@ export const materialImages: Record<string, string> = {
   'synthetic-rubber': rubberImg,
   'carbon-rubber': rubberImg,
   'recycled-rubber': rubberImg,
-  'pinatex': myceliumImg,
-  'apple-leather': myceliumImg,
   'recycled-cotton': cardboardImg,
   'recycled-wool': woolImg,
-  'algae-foam': plaImg,
 };
 
 export const getMaterialImage = (materialId: string): string | undefined => {
