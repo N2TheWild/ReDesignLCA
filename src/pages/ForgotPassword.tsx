@@ -54,14 +54,16 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
-      {/* Decorative geometric icons */}
-      <div className="absolute inset-0 pointer-events-none">
-        <SpiralIcon className="absolute top-[10%] left-[8%] text-foreground/10" size={64} />
-        <DotGridIcon className="absolute top-[15%] right-[12%] text-foreground/8" size={56} />
-        <WaveIcon className="absolute bottom-[20%] left-[5%] text-foreground/10" size={72} />
-        <HexagonIcon className="absolute bottom-[15%] right-[8%] text-foreground/8" size={60} />
-      </div>
+    <div className="min-h-screen relative overflow-hidden bg-accent">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-accent"
+        style={{ backgroundImage: `url(${splashHero})` }}
+      />
+      {/* Black Tint Overlay */}
+      <div className="absolute inset-0 bg-black/30" />
+
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
 
       <div className="w-full max-w-sm relative z-10">
         {/* Header */}
