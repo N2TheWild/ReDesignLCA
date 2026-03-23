@@ -146,7 +146,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Carbon dioxide equivalent measures greenhouse gas emissions contributing to climate change.
+                <span className="font-bold text-foreground">Carbon dioxide equivalent</span> measures greenhouse gas emissions contributing to climate change.
               </p>
               <div className="p-4 rounded-xl bg-impact-gwp/5 border border-impact-gwp/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
@@ -186,10 +186,10 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Megajoules measure the total energy required to produce a material, from extraction to processing.
+                <span className="font-bold text-foreground">Megajoules</span> measure the total energy required to produce a material, from extraction to processing.
               </p>
               <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20">
-                <div className="flex items-center justify-center gap-3 mb-3">
+                <div className="flex items-center justify-center gap-3 mb-1">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl font-bold text-impact-energy">1</span>
                     <span className="text-xs text-muted-foreground">MJ</span>
@@ -197,9 +197,10 @@ const Index = () => {
                   <Equal className="h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col items-center gap-1">
                     <Lightbulb className="h-8 w-8 text-impact-energy" />
-                    <span className="text-xs text-muted-foreground text-center">3 hours</span>
+                    <span className="text-xs text-muted-foreground text-center">28 hrs</span>
                   </div>
                 </div>
+                <p className="text-xs text-muted-foreground text-center mb-3">10W LED bulb</p>
                 <div className="border-t border-impact-energy/20 pt-3 mt-2">
                   <div className="flex items-center justify-center gap-2">
                     <span className="text-xs text-muted-foreground">or</span>
@@ -226,7 +227,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Liters of water consumed or polluted during the material's production lifecycle.
+                <span className="font-bold text-foreground">Liters of water</span> consumed or polluted during the material's production lifecycle.
               </p>
               <div className="p-4 rounded-xl bg-impact-water/5 border border-impact-water/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
@@ -266,7 +267,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Comparative Toxic Units measure potential health impacts from toxic substance exposure.
+                <span className="font-bold text-foreground">Comparative Toxic Units for humans</span> measure potential health impacts from toxic substance exposure.
               </p>
               <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
