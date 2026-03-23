@@ -290,11 +290,8 @@ export const materialImages: Record<string, string> = {
   'synthetic-rubber': rubberImg,
   'carbon-rubber': rubberImg,
   'recycled-rubber': rubberImg,
-  'pinatex': myceliumImg,
-  'apple-leather': myceliumImg,
   'recycled-cotton': cardboardImg,
   'recycled-wool': woolImg,
-  'algae-foam': plaImg,
 };
 
 export const getMaterialImage = (materialId: string): string | undefined => {
