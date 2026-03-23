@@ -63,8 +63,11 @@ const Splash = () => {
   };
 
   const onSubmit = async (data: AuthFormData) => {
+    if (activeTab === 'signup' && !captchaVerified) {
+      toast.error('Please complete the captcha verification');
+      return;
+    }
     setIsLoading(true);
-    
     try {
       if (activeTab === 'signin') {
         const { error } = await signIn(data.email, data.password);
