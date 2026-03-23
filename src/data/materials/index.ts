@@ -24,6 +24,7 @@ export const materials: Material[] = [
   ...electronicsMaterials,
   ...coatingsMaterials,
   ...footwearMaterials,
+  ...sustainableMaterials,
 ];
 
 // Calculate industry averages from all materials
