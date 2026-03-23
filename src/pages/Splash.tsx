@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -265,16 +265,28 @@ const Splash = () => {
             </form>
           </Form>
 
-          {/* Toggle link */}
-          <p className="text-center text-sm text-muted-foreground mt-4">
-            {activeTab === 'signup' ? 'Already have an account? ' : "Don't have an account? "}
-            <button 
-              onClick={() => setActiveTab(activeTab === 'signup' ? 'signin' : 'signup')}
-              className="text-primary font-medium hover:underline"
-            >
-              {activeTab === 'signup' ? 'Sign In' : 'Register'}
-            </button>
-          </p>
+          <div className="mt-4 space-y-3 text-center">
+            {activeTab === 'signin' && (
+              <div>
+                <Link
+                  to="/forgot-password"
+                  className="text-sm text-primary font-medium hover:underline transition-colors"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+            )}
+
+            <p className="text-sm text-muted-foreground">
+              {activeTab === 'signup' ? 'Already have an account? ' : "Don't have an account? "}
+              <button 
+                onClick={() => setActiveTab(activeTab === 'signup' ? 'signin' : 'signup')}
+                className="text-primary font-medium hover:underline"
+              >
+                {activeTab === 'signup' ? 'Sign In' : 'Register'}
+              </button>
+            </p>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
