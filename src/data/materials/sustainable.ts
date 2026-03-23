@@ -211,18 +211,6 @@ export const sustainableMaterials: Material[] = [
   // 🧪 NEXT-GEN TEXTILES / LEATHER ALTERNATIVES
   // ═══════════════════════════════════════════
   {
-    id: 'apple-leather',
-    name: 'Apple Leather',
-    category: 'bio-based',
-    gwp: 2.0,
-    energy: 35,
-    water: 25,
-    toxicity: 0.0006,
-    impactLevel: 'neutral',
-    dataQuality: 'low',
-    alternative: 'mycelium-leather',
-  },
-  {
     id: 'cactus-leather',
     name: 'Cactus Leather',
     category: 'bio-based',
