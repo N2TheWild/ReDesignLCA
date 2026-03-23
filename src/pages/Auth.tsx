@@ -201,14 +201,6 @@ const Auth = () => {
                     )}
                   />
 
-                  <div className="text-right">
-                    <Link 
-                      to="/forgot-password" 
-                      className="text-sm text-primary font-medium hover:underline transition-colors"
-                    >
-                      Forgot password?
-                    </Link>
-                  </div>
                 </TabsContent>
 
                 <TabsContent value="signup" className="space-y-4 mt-0">
@@ -320,8 +312,19 @@ const Auth = () => {
           </Tabs>
         </div>
 
-        {/* Bottom toggle */}
-        <div className="mt-6 text-center">
+        {/* Bottom links */}
+        <div className="mt-6 space-y-3 text-center">
+          {activeTab === 'signin' && (
+            <div>
+              <Link
+                to="/forgot-password"
+                className="text-sm text-primary font-medium hover:underline transition-colors"
+              >
+                Forgot password?
+              </Link>
+            </div>
+          )}
+
           <span className="text-sm text-muted-foreground">
             {activeTab === 'signin' ? "Don't have an account? " : 'Already have an account? '}
             <button 
