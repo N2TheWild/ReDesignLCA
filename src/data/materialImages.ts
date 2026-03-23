@@ -63,6 +63,26 @@ import silkImg from '@/assets/materials/silk.jpg';
 import myceliumImg from '@/assets/materials/mycelium.jpg';
 import coconutFiberImg from '@/assets/materials/coconut-fiber.jpg';
 
+// Sustainable & Emerging
+import phaImg from '@/assets/materials/pha.jpg';
+import seaweedImg from '@/assets/materials/seaweed-biopolymer.jpg';
+import myceliumLeatherImg from '@/assets/materials/mycelium-leather.jpg';
+import cactusLeatherImg from '@/assets/materials/cactus-leather.jpg';
+import coffeeGroundsImg from '@/assets/materials/coffee-grounds.jpg';
+import flaxCompositeImg from '@/assets/materials/flax-composite.jpg';
+import geopolymerImg from '@/assets/materials/geopolymer.jpg';
+import compressedEarthImg from '@/assets/materials/compressed-earth.jpg';
+import oceanPlasticImg from '@/assets/materials/ocean-plastic.jpg';
+import moldedPulpImg from '@/assets/materials/molded-pulp.jpg';
+import shellacImg from '@/assets/materials/shellac.jpg';
+import juteImg from '@/assets/materials/jute.jpg';
+import bacterialCelluloseImg from '@/assets/materials/bacterial-cellulose.jpg';
+import spiderSilkImg from '@/assets/materials/spider-silk.jpg';
+import ligninResinImg from '@/assets/materials/lignin-resin.jpg';
+import riceHuskImg from '@/assets/materials/rice-husk.jpg';
+import aircarbonImg from '@/assets/materials/aircarbon.jpg';
+import econylImg from '@/assets/materials/econyl.jpg';
+
 // Ceramics & Glass
 import glassImg from '@/assets/materials/glass.jpg';
 import ceramicImg from '@/assets/materials/ceramic.jpg';
