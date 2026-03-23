@@ -32,7 +32,19 @@ import { useUserStore } from '@/stores/userStore';
 import { PremiumUpgradeModal } from '@/components/dashboard/PremiumUpgradeModal';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
+
+// Find the closest matching material by name for image lookup
+const findMaterialImage = (name: string): string | undefined => {
+  const lower = name.toLowerCase();
+  const match = materials.find(m => 
+    m.name.toLowerCase() === lower || 
+    lower.includes(m.name.toLowerCase()) || 
+    m.name.toLowerCase().includes(lower)
+  );
+  return match ? getMaterialImage(match.id) : undefined;
+};
 
 interface Suggestion {
   materialName: string;
@@ -379,6 +391,21 @@ const MaterialAdvisor = () => {
                           <div className="mt-4 p-3 rounded-lg bg-muted/50 border border-border/50">
                             <p className="text-xs font-semibold text-foreground mb-1">⚠️ Trade-offs</p>
                             <p className="text-xs text-muted-foreground">{s.tradeoffs}</p>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Material Image */}
+                      <div className="hidden sm:block shrink-0">
+                        {findMaterialImage(s.materialName) ? (
+                          <img
+                            src={findMaterialImage(s.materialName)}
+                            alt={s.materialName}
+                            className="w-24 h-24 rounded-xl object-cover border border-border"
+                          />
+                        ) : (
+                          <div className="w-24 h-24 rounded-xl bg-muted/50 border border-border flex items-center justify-center">
+                            <Leaf className="h-8 w-8 text-muted-foreground/30" />
                           </div>
                         )}
                       </div>
