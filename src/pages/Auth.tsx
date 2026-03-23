@@ -204,7 +204,7 @@ const Auth = () => {
                   <div className="text-right">
                     <Link 
                       to="/forgot-password" 
-                      className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-sm text-primary font-medium hover:underline transition-colors"
                     >
                       Forgot password?
                     </Link>
