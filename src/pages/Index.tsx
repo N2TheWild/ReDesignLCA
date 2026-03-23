@@ -194,11 +194,13 @@ const Index = () => {
                     <span className="text-2xl font-bold text-impact-energy">1</span>
                     <span className="text-xs text-muted-foreground">MJ</span>
                   </div>
-                  <Equal className="h-4 w-4 text-muted-foreground" />
-                  <div className="flex flex-col items-center gap-1">
-                    <Lightbulb className="h-8 w-8 text-impact-energy" />
-                    <span className="text-xs text-muted-foreground text-center">3 hours</span>
-                  </div>
+                   <Equal className="h-4 w-4 text-muted-foreground" />
+                   <div className="flex flex-col items-center gap-1">
+                     <Lightbulb className="h-8 w-8 text-impact-energy" />
+                     <span className="text-xs text-muted-foreground text-center">28 hrs</span>
+                   </div>
+                 </div>
+                 <p className="text-xs text-muted-foreground text-center mt-1">10W LED bulb</p>
                 </div>
                 <div className="border-t border-impact-energy/20 pt-3 mt-2">
                   <div className="flex items-center justify-center gap-2">
