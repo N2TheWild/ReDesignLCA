@@ -224,6 +224,10 @@ const Splash = () => {
                 )}
               />
 
+              {activeTab === 'signup' && (
+                <SliderCaptcha onVerified={() => setCaptchaVerified(true)} />
+              )}
+
               <Button 
                 type="submit" 
                 className="w-full h-11 bg-primary text-primary-foreground font-medium"
