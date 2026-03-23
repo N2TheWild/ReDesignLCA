@@ -40,6 +40,7 @@ const materialCatalog = materials.map(m => `${m.id}|${m.name}`).join('\n');
 
 interface Suggestion {
   materialName: string;
+  materialId: string;
   reason: string;
   gwpReduction: string;
   energyReduction: string;
