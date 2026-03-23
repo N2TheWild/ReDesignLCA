@@ -99,6 +99,11 @@ const AppRoutes = () => (
         <Sources />
       </ProtectedRoute>
     } />
+    <Route path="/advisor" element={
+      <ProtectedRoute>
+        <MaterialAdvisor />
+      </ProtectedRoute>
+    } />
     <Route path="/pricing" element={
       <ProtectedRoute>
         <Pricing />
