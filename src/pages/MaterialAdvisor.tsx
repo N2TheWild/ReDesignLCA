@@ -35,19 +35,12 @@ import { toast } from 'sonner';
 import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
 
-// Find the closest matching material by name for image lookup
-const findMaterialImage = (name: string): string | undefined => {
-  const lower = name.toLowerCase();
-  const match = materials.find(m => 
-    m.name.toLowerCase() === lower || 
-    lower.includes(m.name.toLowerCase()) || 
-    m.name.toLowerCase().includes(lower)
-  );
-  return match ? getMaterialImage(match.id) : undefined;
-};
+// Build a compact material catalog for the AI to reference
+const materialCatalog = materials.map(m => `${m.id}|${m.name}`).join('\n');
 
 interface Suggestion {
   materialName: string;
+  materialId: string;
   reason: string;
   gwpReduction: string;
   energyReduction: string;
@@ -124,6 +117,7 @@ const MaterialAdvisor = () => {
           lifespan,
           priority,
           additionalNotes,
+          materialCatalog,
         },
       });
 
@@ -397,9 +391,9 @@ const MaterialAdvisor = () => {
 
                       {/* Material Image */}
                       <div className="hidden sm:block shrink-0">
-                        {findMaterialImage(s.materialName) ? (
+                        {getMaterialImage(s.materialId) ? (
                           <img
-                            src={findMaterialImage(s.materialName)}
+                            src={getMaterialImage(s.materialId)}
                             alt={s.materialName}
                             className="w-24 h-24 rounded-xl object-cover border border-border"
                           />

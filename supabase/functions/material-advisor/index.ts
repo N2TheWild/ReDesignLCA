@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 serve(async (req) => {
@@ -11,7 +11,7 @@ serve(async (req) => {
   }
 
   try {
-    const { materialName, materialCategory, productType, useCase, lifespan, priority, additionalNotes } = await req.json();
+    const { materialName, materialCategory, productType, useCase, lifespan, priority, additionalNotes, materialCatalog } = await req.json();
 
     if (!materialName || !productType || !useCase || !lifespan || !priority) {
       return new Response(JSON.stringify({ error: "Missing required fields" }), {
@@ -34,8 +34,16 @@ Expected lifespan: ${lifespan}
 Sustainability priority: ${priority}
 ${additionalNotes ? `Additional requirements: ${additionalNotes}` : ""}
 
-Suggest exactly 3 alternative materials that are more environmentally friendly while meeting the functional requirements. For each suggestion, provide:
-- materialName: The name of the alternative material
+Here is the complete list of materials in our database (format: id|name):
+${materialCatalog}
+
+Suggest exactly 3 alternative materials that are more environmentally friendly while meeting the functional requirements. 
+
+IMPORTANT: For each suggestion, you MUST pick the closest matching material from the database list above and return its exact "id" as "materialId". If your suggestion doesn't have an exact match, pick the closest related material ID from the list. Never invent IDs — only use IDs from the list above.
+
+For each suggestion, provide:
+- materialName: The name of the alternative material (use the database name if it matches, otherwise use a descriptive name)
+- materialId: The exact ID from the database list above for the closest matching material
 - reason: A 1-2 sentence explanation of why this is a good alternative (performance + sustainability)
 - gwpReduction: Approximate carbon reduction vs the current material (e.g. "~40% lower CO₂")
 - energyReduction: Approximate energy reduction (e.g. "~30% less energy")
