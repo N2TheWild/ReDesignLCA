@@ -228,7 +228,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Liters of water consumed or polluted during the material's production lifecycle.
+                <span className="font-bold text-foreground">Liters of water</span> consumed or polluted during the material's production lifecycle.
               </p>
               <div className="p-4 rounded-xl bg-impact-water/5 border border-impact-water/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
