@@ -189,19 +189,18 @@ const Index = () => {
                 <span className="font-bold text-foreground">Megajoules</span> measure the total energy required to produce a material, from extraction to processing.
               </p>
               <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20">
-                <div className="flex items-center justify-center gap-3 mb-3">
+                <div className="flex items-center justify-center gap-3 mb-1">
                   <div className="flex flex-col items-center">
                     <span className="text-2xl font-bold text-impact-energy">1</span>
                     <span className="text-xs text-muted-foreground">MJ</span>
                   </div>
-                   <Equal className="h-4 w-4 text-muted-foreground" />
-                   <div className="flex flex-col items-center gap-1">
-                     <Lightbulb className="h-8 w-8 text-impact-energy" />
-                     <span className="text-xs text-muted-foreground text-center">28 hrs</span>
-                   </div>
-                 </div>
-                 <p className="text-xs text-muted-foreground text-center mt-1">10W LED bulb</p>
+                  <Equal className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-col items-center gap-1">
+                    <Lightbulb className="h-8 w-8 text-impact-energy" />
+                    <span className="text-xs text-muted-foreground text-center">28 hrs</span>
+                  </div>
                 </div>
+                <p className="text-xs text-muted-foreground text-center mb-3">10W LED bulb</p>
                 <div className="border-t border-impact-energy/20 pt-3 mt-2">
                   <div className="flex items-center justify-center gap-2">
                     <span className="text-xs text-muted-foreground">or</span>
