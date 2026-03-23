@@ -241,6 +241,100 @@ const About = () => {
             </div>
           </div>
 
+          {/* Why We're Better */}
+          <div className="mb-16">
+            <div className="mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
+                Why ReDesign LCA Is Different
+              </h2>
+              <p className="text-muted-foreground max-w-2xl leading-relaxed">
+                Most LCA tools stop at measuring impact. We go further — giving designers the thinking tools to actually <strong className="text-foreground">reduce</strong> it.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              {/* Life Expectancy */}
+              <Card className="border-2 border-primary/20">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-xl bg-primary/10 p-3 shrink-0">
+                      <Clock className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground mb-1">Life Expectancy Analysis</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        We factor in <strong className="text-foreground">how long your product lasts</strong>. A product that survives 10 years has half the annual footprint of one that lasts 5. This forces you to think about durability as a sustainability strategy — not just material swaps.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Stretch Goal Design */}
+              <Card className="border-2 border-warning/20">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-xl bg-warning/10 p-3 shrink-0">
+                      <Target className="h-6 w-6 text-warning" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground mb-1">Stretch Goal Design</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Go beyond materials. Our <strong className="text-foreground">Use Phase</strong> tracking calculates operational energy over the product's lifetime, and <strong className="text-foreground">End-of-Life</strong> sliders let you model circularity — recycling, composting, or landfill — to see how design-for-disassembly changes total impact.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* AI Material Advisor */}
+              <Card className="border-2 border-accent/40">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-xl bg-accent/30 p-3 shrink-0">
+                      <Sparkles className="h-6 w-6 text-accent-foreground" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground mb-1">AI Material Advisor</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Stuck on what material to use? Tell us your product, use case, and constraints — our AI suggests <strong className="text-foreground">greener alternatives</strong> pulled directly from our database, complete with impact data so you can compare instantly.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Side-by-Side Comparison */}
+              <Card className="border-2 border-info/20">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-xl bg-info/10 p-3 shrink-0">
+                      <Layers className="h-6 w-6 text-info" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground mb-1">Legacy vs. Proposed</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Every project compares your <strong className="text-foreground">current design against a redesign</strong> — side by side. You don't just learn how bad something is; you prove how much better your new version can be, with real numbers to back it up.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Summary callout */}
+            <Card className="border border-border bg-muted/30">
+              <CardContent className="p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    <strong className="text-foreground">Bottom line:</strong> Other tools tell you the score. ReDesign LCA helps you <strong className="text-foreground">change</strong> the score — by building longevity thinking, circularity modeling, and smarter material choices directly into your design workflow.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
           <Separator className="mb-12" />
 
           {/* Data Integrity */}
