@@ -117,6 +117,7 @@ const MaterialAdvisor = () => {
           lifespan,
           priority,
           additionalNotes,
+          materialCatalog,
         },
       });
 
