@@ -391,9 +391,9 @@ const MaterialAdvisor = () => {
 
                       {/* Material Image */}
                       <div className="hidden sm:block shrink-0">
-                        {findMaterialImage(s.materialName) ? (
+                        {getMaterialImage(s.materialId) ? (
                           <img
-                            src={findMaterialImage(s.materialName)}
+                            src={getMaterialImage(s.materialId)}
                             alt={s.materialName}
                             className="w-24 h-24 rounded-xl object-cover border border-border"
                           />
