@@ -186,7 +186,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
-                Megajoules measure the total energy required to produce a material, from extraction to processing.
+                <span className="font-bold text-foreground">Megajoules</span> measure the total energy required to produce a material, from extraction to processing.
               </p>
               <div className="p-4 rounded-xl bg-impact-energy/5 border border-impact-energy/20">
                 <div className="flex items-center justify-center gap-3 mb-3">
