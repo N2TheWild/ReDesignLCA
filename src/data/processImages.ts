@@ -117,6 +117,7 @@ export const processImages: Record<string, string> = {
   // Thin & Hollow
   'blow-molding': blowMoldingImg,
   'injection-blow-molding': injectionBlowMoldingImg,
+  'stretch-blow-molding': injectionBlowMoldingImg,
   'extrusion-blow-molding': extrusionBlowMoldingImg,
   'rotational-molding': rotationalMoldingImg,
   'dip-molding': dipMoldingImg,
