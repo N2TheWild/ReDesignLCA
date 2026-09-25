@@ -120,7 +120,13 @@ export const ProcessSelector = ({
 
       {/* Add process button */}
       {!disabled && (
-        <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <Popover
+          open={isOpen}
+          onOpenChange={(open) => {
+            setIsOpen(open);
+            if (!open) setSearch('');
+          }}
+        >
           <PopoverTrigger asChild>
             <Button variant="ghost" size="sm" className="h-7 text-xs">
               <Plus className="h-3 w-3 mr-1" />
