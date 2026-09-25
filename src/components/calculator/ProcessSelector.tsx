@@ -154,9 +154,7 @@ export const ProcessSelector = ({
                     <Collapsible
                       key={categoryId}
                       open={isExpanded}
-                      onOpenChange={(open) =>
-                        setExpandedCategory(open ? categoryId : null)
-                      }
+                      onOpenChange={toggleCategory}
                     >
                       <CollapsibleTrigger className="w-full flex items-center justify-between px-2 py-1.5 text-sm font-medium hover:bg-muted rounded-md">
                         <span>{category.name}</span>
