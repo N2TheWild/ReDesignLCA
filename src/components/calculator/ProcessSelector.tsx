@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, X, Wrench, Percent, ChevronRight } from 'lucide-react';
+import { Plus, X, Wrench, Percent, ChevronRight, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -52,6 +52,17 @@ export const ProcessSelector = ({
 }: ProcessSelectorProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState<ProcessCategory | null>('complex');
+  const [search, setSearch] = useState('');
+
+  const normalizedSearch = search.trim().toLowerCase();
+  const filterProcesses = (list: ManufacturingProcess[]) =>
+    normalizedSearch
+      ? list.filter(
+          (p) =>
+            p.name.toLowerCase().includes(normalizedSearch) ||
+            p.category.toLowerCase().includes(normalizedSearch)
+        )
+      : list;
 
   const addProcess = (process: ManufacturingProcess) => {
     onProcessesChange([...processes, { processId: process.id }]);
@@ -109,7 +120,13 @@ export const ProcessSelector = ({
 
       {/* Add process button */}
       {!disabled && (
-        <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <Popover
+          open={isOpen}
+          onOpenChange={(open) => {
+            setIsOpen(open);
+            if (!open) setSearch('');
+          }}
+        >
           <PopoverTrigger asChild>
             <Button variant="ghost" size="sm" className="h-7 text-xs">
               <Plus className="h-3 w-3 mr-1" />
@@ -117,20 +134,33 @@ export const ProcessSelector = ({
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-96 p-0" align="start">
+            <div className="relative">
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search processes..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="h-10 pl-8 pr-3 border-0 border-b rounded-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+            </div>
             <ScrollArea className="h-80">
               <div className="p-2 space-y-1">
                 {categoryOrder.map((categoryId) => {
                   const category = processCategories[categoryId];
-                  const categoryProcesses = getProcessesByCategory(categoryId);
-                  const isExpanded = expandedCategory === categoryId;
+                  const categoryProcesses = filterProcesses(
+                    getProcessesByCategory(categoryId)
+                  );
+                  if (categoryProcesses.length === 0) return null;
+                  const isExpanded =
+                    normalizedSearch.length > 0 || expandedCategory === categoryId;
+                  const toggleCategory = (open: boolean) =>
+                    setExpandedCategory(open ? categoryId : null);
 
                   return (
                     <Collapsible
                       key={categoryId}
                       open={isExpanded}
-                      onOpenChange={(open) =>
-                        setExpandedCategory(open ? categoryId : null)
-                      }
+                      onOpenChange={toggleCategory}
                     >
                       <CollapsibleTrigger className="w-full flex items-center justify-between px-2 py-1.5 text-sm font-medium hover:bg-muted rounded-md">
                         <span>{category.name}</span>
