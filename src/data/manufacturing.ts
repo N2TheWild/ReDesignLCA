@@ -443,15 +443,26 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     source: 'Ecoinvent v3.10',
   },
   {
-    id: 'extrusion-blow-molding',
-    name: 'Extrusion Blow Molding',
+    id: 'stretch-blow-molding',
+    name: 'Stretch Blow Molding (SBM)',
     category: 'thin-hollow',
-    energy: 4.5, // MJ/kg
+    energy: 4.7, // MJ/kg (~1.1-1.5 kWh/kg preform reheat, stretch & blow)
     gwpFactor: ENERGY_TO_CARBON,
-    description: 'Extruded parison blown into mold',
-    useCases: 'Milk jugs, detergent bottles, automotive ducting, toys',
+    description: 'Injection-molded preform is reheated, stretched axially by a rod and blown radially into a mold, giving biaxial orientation for strength, clarity and gas barrier',
+    useCases: 'Materials: PET, rPET, PP, PEN, PLA. Products: carbonated soft drink & water bottles, edible oil, household cleaner and cosmetic bottles',
     dataQuality: 2,
-    source: 'Ecoinvent v3.10',
+    source: 'Ecoinvent v3.10 (stretch blow moulding, RER); PlasticsEurope Eco-profiles',
+  },
+  {
+    id: 'extrusion-blow-molding',
+    name: 'Extrusion Blow Molding (EBM)',
+    category: 'thin-hollow',
+    energy: 5.4, // MJ/kg (~1.5 kWh/kg incl. extrusion of parison)
+    gwpFactor: ENERGY_TO_CARBON,
+    description: 'Continuously or intermittently extruded tubular parison is clamped in a mold and inflated; produces flash trim that is typically reground and recycled',
+    useCases: 'Materials: HDPE, LDPE, PP, PVC, PETG, rHDPE. Products: milk jugs, detergent bottles, fuel tanks, automotive ducting, drums, toys',
+    dataQuality: 2,
+    source: 'Ecoinvent v3.10 (blow moulding, RER); PlasticsEurope Eco-profiles',
   },
   {
     id: 'rotational-molding',
