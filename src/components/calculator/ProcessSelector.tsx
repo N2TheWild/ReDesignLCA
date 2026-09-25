@@ -128,12 +128,27 @@ export const ProcessSelector = ({
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-96 p-0" align="start">
+            <div className="relative">
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search processes..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="h-10 pl-8 pr-3 border-0 border-b rounded-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+            </div>
             <ScrollArea className="h-80">
               <div className="p-2 space-y-1">
                 {categoryOrder.map((categoryId) => {
                   const category = processCategories[categoryId];
-                  const categoryProcesses = getProcessesByCategory(categoryId);
-                  const isExpanded = expandedCategory === categoryId;
+                  const categoryProcesses = filterProcesses(
+                    getProcessesByCategory(categoryId)
+                  );
+                  if (categoryProcesses.length === 0) return null;
+                  const isExpanded =
+                    normalizedSearch.length > 0 || expandedCategory === categoryId;
+                  const toggleCategory = (open: boolean) =>
+                    setExpandedCategory(open ? categoryId : null);
 
                   return (
                     <Collapsible
