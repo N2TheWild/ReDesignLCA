@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, X, Wrench, Percent, ChevronRight } from 'lucide-react';
+import { Plus, X, Wrench, Percent, ChevronRight, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -52,6 +52,17 @@ export const ProcessSelector = ({
 }: ProcessSelectorProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState<ProcessCategory | null>('complex');
+  const [search, setSearch] = useState('');
+
+  const normalizedSearch = search.trim().toLowerCase();
+  const filterProcesses = (list: ManufacturingProcess[]) =>
+    normalizedSearch
+      ? list.filter(
+          (p) =>
+            p.name.toLowerCase().includes(normalizedSearch) ||
+            p.category.toLowerCase().includes(normalizedSearch)
+        )
+      : list;
 
   const addProcess = (process: ManufacturingProcess) => {
     onProcessesChange([...processes, { processId: process.id }]);
