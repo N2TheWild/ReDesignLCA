@@ -10,7 +10,7 @@ interface SEOProps {
   noIndex?: boolean;
 }
 
-const BASE_URL = 'https://redesignlca.lovable.app';
+const BASE_URL = import.meta.env.VITE_SITE_URL || window.location.origin;
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 const SITE_NAME = 'ReDesign LCA';
 

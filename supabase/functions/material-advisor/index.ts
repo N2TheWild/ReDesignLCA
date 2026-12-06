@@ -20,9 +20,12 @@ serve(async (req) => {
       });
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY not configured");
+    // Any OpenAI-compatible chat-completions endpoint (set as Supabase function secrets).
+    const AI_API_URL = Deno.env.get("AI_API_URL");
+    const AI_API_KEY = Deno.env.get("AI_API_KEY");
+    const AI_MODEL = Deno.env.get("AI_MODEL");
+    if (!AI_API_URL || !AI_API_KEY || !AI_MODEL) {
+      throw new Error("AI_API_URL, AI_API_KEY and AI_MODEL must be configured");
     }
 
     const prompt = `You are a sustainable materials engineering expert. A user is looking for a greener alternative to their current material choice.
@@ -52,14 +55,14 @@ For each suggestion, provide:
 
 Respond ONLY with a valid JSON array of 3 objects. No markdown, no explanation outside the JSON.`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(AI_API_URL, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
+        "Authorization": `Bearer ${AI_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: AI_MODEL,
         messages: [{ role: "user", content: prompt }],
         temperature: 0.7,
         max_tokens: 1500,

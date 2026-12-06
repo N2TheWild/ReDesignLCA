@@ -1,4 +1,4 @@
-project_id = "ycoajixlsjpsnzvzxbuw"
+project_id = "redesignlca"
 
 [functions.stripe-webhook]
 verify_jwt = false

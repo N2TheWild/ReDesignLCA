@@ -3,15 +3,8 @@ import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
 // Allowed origins for CORS - restrict to your application domains only
-const allowedOrigins = [
-  "https://redesignlca.lovable.app",
-  "https://id-preview--65e04d71-bc09-4f95-a44d-cacdba08f146.lovable.app",
-];
+import { allowedOrigins } from "../_shared/origins.ts";
 
-// For local development, also allow localhost
-if (Deno.env.get("ENVIRONMENT") === "development") {
-  allowedOrigins.push("http://localhost:5173", "http://localhost:3000");
-}
 
 const getCorsHeaders = (origin: string | null) => {
   const allowedOrigin = origin && allowedOrigins.includes(origin) 

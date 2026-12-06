@@ -3,10 +3,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
 // Allowed origins for CORS
-const allowedOrigins = [
-  "https://redesignlca.lovable.app",
-  "https://id-preview--65e04d71-bc09-4f95-a44d-cacdba08f146.lovable.app",
-];
+import { allowedOrigins, siteUrl } from "../_shared/origins.ts";
 
 const getCorsHeaders = (origin: string | null) => {
   const allowedOrigin = origin && allowedOrigins.includes(origin) 
@@ -63,7 +60,7 @@ serve(async (req) => {
     const customerId = customers.data[0].id;
     logStep("Found Stripe customer", { customerId });
 
-    const origin = req.headers.get("origin") || "https://redesignlca.lovable.app";
+    const origin = req.headers.get("origin") || siteUrl;
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: customerId,
       return_url: `${origin}/profile`,

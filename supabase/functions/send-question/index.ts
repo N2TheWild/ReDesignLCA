@@ -5,10 +5,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 // Allowed origins for CORS - restrict to known domains
-const allowedOrigins = [
-  "https://redesignlca.lovable.app",
-  "https://id-preview--65e04d71-bc09-4f95-a44d-cacdba08f146.lovable.app",
-];
+import { allowedOrigins } from "../_shared/origins.ts";
 
 const getCorsHeaders = (origin: string | null) => {
   const allowedOrigin = origin && allowedOrigins.includes(origin)
