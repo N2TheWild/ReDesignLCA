@@ -34,6 +34,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { getMaterialImage } from '@/data/materialImages';
 import { cn } from '@/lib/utils';
+import { serverFunctionsEnabled, notAvailableYet } from '@/lib/features';
 
 // Build a compact material catalog for the AI to reference
 const materialCatalog = materials.map(m => `${m.id}|${m.name}`).join('\n');
@@ -103,6 +104,11 @@ const MaterialAdvisor = () => {
     }
 
     if (!canSubmit || !session?.access_token) return;
+
+    if (!serverFunctionsEnabled) {
+      toast.info(notAvailableYet('The Material Advisor'));
+      return;
+    }
 
     setIsLoading(true);
     setSuggestions(null);

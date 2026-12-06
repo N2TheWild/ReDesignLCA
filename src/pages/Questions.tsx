@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { serverFunctionsEnabled, notAvailableYet } from '@/lib/features';
 
 const formSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
@@ -36,6 +37,10 @@ export default function Questions() {
   const messageLength = form.watch('message')?.length || 0;
 
   const onSubmit = async (data: FormValues) => {
+    if (!serverFunctionsEnabled) {
+      toast.info(notAvailableYet('Sending questions'));
+      return;
+    }
     setIsSubmitting(true);
     try {
       const { error } = await supabase.functions.invoke('send-question', {

@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { serverFunctionsEnabled, notAvailableYet } from '@/lib/features';
 
 export const useCustomerPortal = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const openCustomerPortal = async () => {
+    if (!serverFunctionsEnabled) {
+      toast.info(notAvailableYet('Billing management'));
+      return;
+    }
     setIsLoading(true);
     
     try {

@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { serverFunctionsEnabled, notAvailableYet } from '@/lib/features';
 
 export const useCheckout = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const initiateCheckout = async (plan: 'monthly' | 'annual') => {
+    if (!serverFunctionsEnabled) {
+      toast.info(notAvailableYet('Upgrading'));
+      return;
+    }
     setIsLoading(true);
     
     try {
