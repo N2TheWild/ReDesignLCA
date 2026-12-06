@@ -5,8 +5,10 @@ verify_jwt = false
 
 [auth]
 # Where sign-in emails and Google sign-in return to. localhost stays allowed for local development.
-site_url = "https://redesignlca.vercel.app"
+site_url = "https://redesignlca.com"
 additional_redirect_urls = [
+  "https://redesignlca.com",
+  "https://redesignlca.com/reset-password",
   "https://redesignlca.vercel.app",
   "https://redesignlca.vercel.app/reset-password",
   "http://localhost:8080",
