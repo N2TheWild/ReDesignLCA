@@ -1,56 +1,38 @@
 # ReDesign LCA
 
-Role: You are an expert Sustainable Product Design Engineer.
+Environmental impact assessment tool for designers and engineers: material, coating, process and subassembly
+libraries, a product bill-of-materials dashboard, and side-by-side material comparison.
 
-Goal: Build a "Material LCA Calculator" for product designers to validate the environmental impact of their material choices.
+**Live:** https://redesignlca.com
 
-1. Data Library: Use this initial dataset for calculations (sourced from ICE and IDEMAT 2026):
+Originally built with Lovable; the last Lovable version is kept on the `lovable-final` branch.
 
-Aluminum (Primary): GWP: 12.5 kg CO2e/kg | Energy: 155 MJ/kg | Water: 85 L/kg | Toxicity: 0.004 CTUh
+## Stack
+- React 18 + Vite + TypeScript, Tailwind CSS and shadcn/ui
+- Supabase (project `pxlzqabtjwwhkrdizeir`): auth, Postgres database, file storage
+- Hosted on Vercel (team N2TheWild, project `redesignlca`); pushes to `main` deploy to production
 
-Aluminum (Recycled): GWP: 0.6 kg CO2e/kg | Energy: 12 MJ/kg | Water: 10 L/kg | Toxicity: 0.0005 CTUh
+## Where things live
+- `src/pages/`: one file per page (Dashboard, libraries, Compare Materials, Advisor, Pricing, ...)
+- `src/data/`: material, coating, process, finishing, transport, grid-intensity and end-of-life data
+- `supabase/migrations/`: database tables and security rules
+- `supabase/seed.sql`: the subassembly library (77 records, also in `supabase/data/subassemblies.csv`)
+- `supabase/functions/`: server functions, kept but **not deployed yet** (see the README there)
 
-Steel (Stainless): GWP: 4.5 kg CO2e/kg | Energy: 75 MJ/kg | Water: 50 L/kg | Toxicity: 0.002 CTUh
-
-PET Plastic (Virgin): GWP: 2.3 kg CO2e/kg | Energy: 80 MJ/kg | Water: 40 L/kg | Toxicity: 0.001 CTUh
-
-Bamboo: GWP: -1.2 kg CO2e/kg (Carbon Negative) | Energy: 5 MJ/kg | Water: 25 L/kg | Toxicity: 0.0001 CTUh
-
-2. Core Features:
-
-Input Form: Allow users to select a material from a dropdown and enter its weight in kilograms (kg).
-
-Live Dashboard: As they enter weight, show 4 visual "Indicator Cards" for GHG (Global Warming), Energy, Water, and Toxicity.
-
-Comparison Tool: Include a "What If?" feature. If they select a high-impact material (like Primary Aluminum), suggest a low-impact alternative (Recycled Aluminum) and show the % savings.
-
-Visuals: Use Recharts to show a bar chart comparing the chosen material's impact vs. an industry average.
-
-3. Design Vibe:
-
-Clean, minimalist "Industrial Design" aesthetic. Use a "Sage Green" and "Slate Gray" color palette.
-
-Use Lucide-React icons for the indicators (Leaf for GHG, Bolt for Energy, Droplet for Water).
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://redesignlca.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/65e04d71-bc09-4f95-a44d-cacdba08f146).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
+## Run locally
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev -- --port 8080     # http://localhost:8080
 ```
+`.env` holds the public Supabase URL and publishable key. `VITE_ENABLE_SERVER_FUNCTIONS=true` turns on checkout,
+billing portal, Material Advisor and Questions once the functions are deployed. `.env.example` lists every setting.
+
+## Database changes
+```sh
+npx supabase migration new <name>     # write SQL in the new file
+npx supabase db push --remote         # apply to the live project
+```
+
+## Plans
+Free accounts are limited to 10 project edits; any `subscription_plan` other than `free` is premium.
+Stripe (via `supabase/functions/stripe-webhook`) will set plans once payments are turned on.
