@@ -2,3 +2,11 @@ project_id = "redesignlca"
 
 [functions.stripe-webhook]
 verify_jwt = false
+
+[auth]
+# Where sign-in emails and Google sign-in return to. Switch to the real domain when the site is hosted.
+site_url = "http://localhost:8080"
+additional_redirect_urls = ["http://localhost:8080", "http://localhost:8080/reset-password"]
+
+[auth.email]
+enable_confirmations = true
