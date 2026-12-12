@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { getGridRegionsByRegion, getGridRegionById } from '@/data/gridIntensity';
+import { calculateEndOfLifeImpact, calculateUsePhaseImpact, GRID_LOSSES } from '@/lib/lifecycle';
 import type { UsePhaseConfig, EndOfLifeConfig } from '@/hooks/useProjects';
 
 export type { UsePhaseConfig, EndOfLifeConfig };
@@ -33,39 +34,17 @@ interface StretchGoalDesignProps {
   usePhase: UsePhaseConfig | null;
   endOfLife: EndOfLifeConfig | null;
   lifeExpectancy: number | null;
+  massKg: number; // weighed material in the product, for end of life
   onUsePhaseChange: (config: UsePhaseConfig | null) => void;
   onEndOfLifeChange: (config: EndOfLifeConfig | null) => void;
   isLoading?: boolean;
 }
 
-const LOSSES_FACTOR = 0.05; // 5% grid losses
-
-/**
- * Calculate Use Phase impacts
- * E_use = (Power (kW) × Hours/Day × 365 × Lifespan) × (1 + Losses_factor)
- * C_use = E_use × Grid Intensity (gCO2e/kWh)
- */
-export const calculateUsePhaseImpact = (
-  config: UsePhaseConfig,
-  lifeExpectancy: number
-): { energyKwh: number; carbonKg: number } => {
-  const powerKw = config.powerWatts / 1000;
-  const gridRegion = getGridRegionById(config.gridIntensityId);
-  const gridIntensity = gridRegion?.intensity || 436; // Default to world average
-
-  const lifetimeEnergy = powerKw * config.hoursPerDay * 365 * lifeExpectancy * (1 + LOSSES_FACTOR);
-  const lifetimeCarbon = (lifetimeEnergy * gridIntensity) / 1000; // Convert g to kg
-
-  return {
-    energyKwh: lifetimeEnergy,
-    carbonKg: lifetimeCarbon,
-  };
-};
-
 export const StretchGoalDesign = ({
   usePhase,
   endOfLife,
   lifeExpectancy,
+  massKg,
   onUsePhaseChange,
   onEndOfLifeChange,
   isLoading = false,
@@ -324,8 +303,24 @@ export const StretchGoalDesign = ({
 
             {selectedGridRegion && (
               <p className="text-xs text-muted-foreground">
-                Source: {selectedGridRegion.source} • Grid intensity includes transmission losses ({(LOSSES_FACTOR * 100).toFixed(0)}%)
+                Source: {selectedGridRegion.source} • Grid intensity includes transmission losses ({(GRID_LOSSES * 100).toFixed(0)}%)
               </p>
+            )}
+
+            {usePhase && usePhase.powerWatts > 0 && usePhase.hoursPerDay > 0 && (
+              <div className="rounded-md bg-muted/40 px-4 py-3 text-sm">
+                {lifeExpectancy && lifeExpectancy > 0 ? (() => {
+                  const u = calculateUsePhaseImpact(usePhase, lifeExpectancy);
+                  return (
+                    <>
+                      <span className="font-semibold text-foreground">Lifetime use: {u.carbonKg.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg CO₂e</span>
+                      <span className="text-muted-foreground"> · {u.energyKwh.toLocaleString(undefined, { maximumFractionDigits: 0 })} kWh over {lifeExpectancy} {lifeExpectancy === 1 ? 'year' : 'years'}. Included in the Proof of Improvement.</span>
+                    </>
+                  );
+                })() : (
+                  <span className="text-muted-foreground">Set the product&apos;s life expectancy above to calculate lifetime use. Until then it isn&apos;t counted.</span>
+                )}
+              </div>
             )}
           </div>
         </div>
@@ -407,6 +402,22 @@ export const StretchGoalDesign = ({
             <p className="text-xs text-muted-foreground">
               Impact factors based on EPA WARM Model and Ecoinvent 3.8. Recycling provides carbon credits from avoided virgin material production.
             </p>
+
+            <div className="rounded-md bg-muted/40 px-4 py-3 text-sm">
+              {!endOfLife ? (
+                <span className="text-muted-foreground">Adjust the split above to include end of life in the Proof of Improvement.</span>
+              ) : massKg > 0 ? (() => {
+                const c = calculateEndOfLifeImpact(endOfLife, massKg);
+                return (
+                  <>
+                    <span className="font-semibold text-foreground">End of life: {c < 0 ? '−' : ''}{Math.abs(c).toLocaleString(undefined, { maximumFractionDigits: 2 })} kg CO₂e{c < 0 ? ' (net credit)' : ''}</span>
+                    <span className="text-muted-foreground"> for {massKg.toLocaleString(undefined, { maximumFractionDigits: 2 })} kg of material. Included in the Proof of Improvement.</span>
+                  </>
+                );
+              })() : (
+                <span className="text-muted-foreground">Add materials with a weight to calculate end of life.</span>
+              )}
+            </div>
           </div>
         </div>
       </CollapsibleContent>

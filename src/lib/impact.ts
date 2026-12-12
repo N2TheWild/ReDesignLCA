@@ -124,3 +124,7 @@ export const toDisplayQuantity = (stored: number, material: Material | undefined
 /** The number the user typed (in the unit shown) → stored quantity (kg or L). */
 export const fromDisplayQuantity = (shown: number, material: Material | undefined, weightUnit: WeightUnit, volumeUnit: VolumeUnit): number =>
   isPerLiter(material) ? shown / volumeConversions[volumeUnit].fromL : convertWeightToKg(shown, weightUnit);
+
+/** Mass of the product's materials in kg (paints converted from liters at ~1.3 kg/L), for end of life. */
+export const productMassKg = (lines: ImpactLine[]): number =>
+  lines.reduce((sum, line) => sum + (isPerLiter(getMaterialById(line.material_id)) ? line.weight * PAINT_KG_PER_LITER : line.weight), 0);

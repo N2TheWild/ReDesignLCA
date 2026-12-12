@@ -12,6 +12,7 @@ import {
   PieChart,
   Pie,
 } from 'recharts';
+import { compareLifecycle, type LifecycleInput } from '@/lib/lifecycle';
 import { SignedImage } from './SignedImage';
 import { Button } from '@/components/ui/button';
 import html2canvas from 'html2canvas';
@@ -61,6 +62,9 @@ interface ValidationReportProps {
   proposedTransportation?: TransportationData | null;
   legacyLifeExpectancy?: number | null;
   proposedLifeExpectancy?: number | null;
+  /** Whole lifecycle (embodied + use phase + end of life) for the Proof of Improvement. */
+  legacyLifecycle: LifecycleInput;
+  proposedLifecycle: LifecycleInput;
 }
 
 export interface ValidationReportHandle {
@@ -81,6 +85,8 @@ const getTransportIcon = (iconName: string, className?: string) => {
 export const ValidationReport = forwardRef<ValidationReportHandle, ValidationReportProps>(({ 
   legacyTotals, 
   proposedTotals,
+  legacyLifecycle,
+  proposedLifecycle,
   legacyImageUrl,
   proposedImageUrl,
   legacyTransportation,
@@ -97,15 +103,21 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
     return ((legacy - proposed) / Math.abs(legacy)) * 100;
   };
 
+  // The whole lifecycle: embodied + use phase + end of life, per year of service when both lifespans are known.
+  const lifecycle = compareLifecycle(legacyLifecycle, proposedLifecycle);
   const improvements = {
-    gwp: calculateImprovement(legacyTotals.gwp, proposedTotals.gwp),
-    energy: calculateImprovement(legacyTotals.energy, proposedTotals.energy),
-    water: calculateImprovement(legacyTotals.water, proposedTotals.water),
+    ...lifecycle.improvements,
+    // Toxicity covers materials and finishes only (no use-phase or end-of-life data).
     toxicity: calculateImprovement(legacyTotals.toxicity, proposedTotals.toxicity),
   };
+  const comparedValues = {
+    legacy: { ...lifecycle.compared.legacy, toxicity: legacyTotals.toxicity },
+    proposed: { ...lifecycle.compared.proposed, toxicity: proposedTotals.toxicity },
+  };
+  const basisLabel = lifecycle.basis === 'per-year' ? 'per year of service' : 'over the whole life';
 
-  // Calculate overall weighted improvement (average of the three main metrics)
-  const overallImprovement = (improvements.gwp + improvements.energy + improvements.water) / 3;
+  // Overall: average of the carbon, energy and water changes across the lifecycle.
+  const overallImprovement = lifecycle.overall;
   const isValidated = overallImprovement > 0;
 
   const handleExportPDF = async () => {
@@ -212,8 +224,55 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
           {isValidated ? 'reduction' : 'increase'} in environmental impact.
         </p>
         <p className="text-sm text-muted-foreground mt-4">
-          Based on averaged Carbon, Energy, and Water metrics
+          Based on averaged Carbon, Energy and Water across the lifecycle (materials, manufacturing, use and end of life), {basisLabel}
         </p>
+      </div>
+
+      {/* Lifecycle breakdown: what the headline is made of */}
+      <div className="bento-box">
+        <h3 className="text-lg font-bold text-foreground uppercase tracking-wide mb-4">Lifecycle Carbon</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-muted-foreground text-left">
+                <th className="py-2 font-medium">Stage (kg CO₂e)</th>
+                <th className="py-2 font-medium text-right">Legacy</th>
+                <th className="py-2 font-medium text-right">Redesign</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([
+                ['Materials, manufacturing & components', lifecycle.legacy.embodiedGwp, lifecycle.proposed.embodiedGwp],
+                ['Use phase (electricity over life)', lifecycle.legacy.usePhaseGwp, lifecycle.proposed.usePhaseGwp],
+                ['End of life (credit if negative)', lifecycle.legacy.endOfLifeGwp, lifecycle.proposed.endOfLifeGwp],
+              ] as const).map(([label, a, b]) => (
+                <tr key={label} className="border-t border-border/50">
+                  <td className="py-2">{label}</td>
+                  <td className="py-2 text-right">{formatValue(a)}</td>
+                  <td className="py-2 text-right">{formatValue(b)}</td>
+                </tr>
+              ))}
+              <tr className="border-t border-border font-semibold">
+                <td className="py-2">Whole life</td>
+                <td className="py-2 text-right">{formatValue(lifecycle.legacy.gwp)}</td>
+                <td className="py-2 text-right">{formatValue(lifecycle.proposed.gwp)}</td>
+              </tr>
+              {lifecycle.basis === 'per-year' && (
+                <tr className="font-semibold text-foreground">
+                  <td className="py-2">Per year of service ({lifecycle.legacy.lifeYears} vs {lifecycle.proposed.lifeYears} years)</td>
+                  <td className="py-2 text-right">{formatValue(lifecycle.compared.legacy.gwp)}</td>
+                  <td className="py-2 text-right">{formatValue(lifecycle.compared.proposed.gwp)}</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        {lifecycle.notes.length > 0 && (
+          <ul className="mt-3 space-y-1 text-xs text-muted-foreground list-disc pl-4">
+            {lifecycle.notes.map((n) => <li key={n}>{n}</li>)}
+          </ul>
+        )}
+        <p className="mt-3 text-xs text-muted-foreground">Transportation is shown separately below and isn&apos;t included in these totals.</p>
       </div>
 
       {/* Bento Grid: Metrics + Images */}
@@ -221,8 +280,8 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
         {/* Metric Cards - Equal sizing for vertical alignment */}
         {metrics.map((metric) => {
           const improvement = improvements[metric.key as keyof typeof improvements];
-          const legacy = legacyTotals[metric.key as keyof typeof legacyTotals];
-          const proposed = proposedTotals[metric.key as keyof typeof proposedTotals];
+          const legacy = comparedValues.legacy[metric.key as keyof typeof comparedValues.legacy];
+          const proposed = comparedValues.proposed[metric.key as keyof typeof comparedValues.proposed];
           const isPositive = improvement > 0;
           const Icon = metric.icon;
 
@@ -251,6 +310,9 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
               
               <p className="text-sm text-muted-foreground">
                 {formatValue(legacy, metric.key === 'toxicity')} → {formatValue(proposed, metric.key === 'toxicity')} {metric.unit}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {metric.key === 'toxicity' || metric.key === 'water' ? 'Materials & finishing' : 'Whole lifecycle'}{metric.key !== 'toxicity' ? `, ${basisLabel}` : ''}
               </p>
             </div>
           );
@@ -499,13 +561,13 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <p className="text-lg font-bold text-foreground">
-                        {formatValue(legacyTotals.gwp / legacyLifeExpectancy)}
+                        {formatValue(lifecycle.legacy.gwp / legacyLifeExpectancy)}
                       </p>
                       <p className="text-xs text-muted-foreground">kg CO₂e/year</p>
                     </div>
                     <div>
                       <p className="text-lg font-bold text-foreground">
-                        {formatValue(legacyTotals.energy / legacyLifeExpectancy)}
+                        {formatValue(lifecycle.legacy.energy / legacyLifeExpectancy)}
                       </p>
                       <p className="text-xs text-muted-foreground">MJ/year</p>
                     </div>
@@ -541,8 +603,8 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                   <div className="grid grid-cols-2 gap-3">
                     <div className="relative">
                       {legacyLifeExpectancy && legacyLifeExpectancy > 0 && (() => {
-                        const legacyAnnualGwp = legacyTotals.gwp / legacyLifeExpectancy;
-                        const proposedAnnualGwp = proposedTotals.gwp / proposedLifeExpectancy;
+                        const legacyAnnualGwp = lifecycle.legacy.gwp / legacyLifeExpectancy;
+                        const proposedAnnualGwp = lifecycle.proposed.gwp / proposedLifeExpectancy;
                         const improvement = ((legacyAnnualGwp - proposedAnnualGwp) / legacyAnnualGwp) * 100;
                         if (improvement !== 0) {
                           return (
@@ -556,14 +618,14 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                         return null;
                       })()}
                       <p className="text-lg font-extrabold text-muted-foreground">
-                        {formatValue(proposedTotals.gwp / proposedLifeExpectancy)}
+                        {formatValue(lifecycle.proposed.gwp / proposedLifeExpectancy)}
                       </p>
                       <p className="text-xs text-muted-foreground">kg CO₂e/year</p>
                     </div>
                     <div className="relative">
                       {legacyLifeExpectancy && legacyLifeExpectancy > 0 && (() => {
-                        const legacyAnnualEnergy = legacyTotals.energy / legacyLifeExpectancy;
-                        const proposedAnnualEnergy = proposedTotals.energy / proposedLifeExpectancy;
+                        const legacyAnnualEnergy = lifecycle.legacy.energy / legacyLifeExpectancy;
+                        const proposedAnnualEnergy = lifecycle.proposed.energy / proposedLifeExpectancy;
                         const improvement = ((legacyAnnualEnergy - proposedAnnualEnergy) / legacyAnnualEnergy) * 100;
                         if (improvement !== 0) {
                           return (
@@ -577,7 +639,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                         return null;
                       })()}
                       <p className="text-lg font-extrabold text-muted-foreground">
-                        {formatValue(proposedTotals.energy / proposedLifeExpectancy)}
+                        {formatValue(lifecycle.proposed.energy / proposedLifeExpectancy)}
                       </p>
                       <p className="text-xs text-muted-foreground">MJ/year</p>
                     </div>
@@ -593,8 +655,8 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
               <p className="text-sm text-muted-foreground">
                 <span className="font-semibold text-foreground">Longevity Insight:</span>{' '}
                 {(() => {
-                  const legacyAnnualGwp = legacyTotals.gwp / legacyLifeExpectancy;
-                  const proposedAnnualGwp = proposedTotals.gwp / proposedLifeExpectancy;
+                  const legacyAnnualGwp = lifecycle.legacy.gwp / legacyLifeExpectancy;
+                  const proposedAnnualGwp = lifecycle.proposed.gwp / proposedLifeExpectancy;
                   const annualImprovement = ((legacyAnnualGwp - proposedAnnualGwp) / legacyAnnualGwp) * 100;
                   
                   if (annualImprovement > 0) {

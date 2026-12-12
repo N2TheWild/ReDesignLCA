@@ -33,7 +33,7 @@ import { getMaterialById } from '@/data/materials';
 import { getMaterialImage } from '@/data/materialImages';
 import type { TransportationConfig } from '@/hooks/useProjects';
 import { getProcessById } from '@/data/manufacturing';
-import { calculateFullImpact, fromDisplayQuantity, isPerLiter, quantityUnitLabel, toDisplayQuantity } from '@/lib/impact';
+import { calculateFullImpact, fromDisplayQuantity, isPerLiter, productMassKg, quantityUnitLabel, toDisplayQuantity } from '@/lib/impact';
 import {
   ProjectMaterial,
   useAddProjectMaterial,
@@ -635,6 +635,7 @@ export const MaterialBOMTable = ({
           usePhase={usePhase ?? null}
           endOfLife={endOfLife ?? null}
           lifeExpectancy={lifeExpectancy ?? null}
+          massKg={productMassKg(materials)}
           onUsePhaseChange={onUsePhaseChange}
           onEndOfLifeChange={onEndOfLifeChange}
         />

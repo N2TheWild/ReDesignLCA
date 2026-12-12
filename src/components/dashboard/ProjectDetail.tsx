@@ -7,7 +7,8 @@ import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdate
 import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
 import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable } from './MaterialBOMTable';
-import { calculateFullImpact } from '@/lib/impact';
+import { calculateFullImpact, productMassKg } from '@/lib/impact';
+import type { LifecycleInput } from '@/lib/lifecycle';
 import { ValidationReport, ValidationReportHandle } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
 import { FeatureGate, GatedButton } from './FeatureGate';
@@ -213,6 +214,24 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
     componentsGwp: proposedSubTotals.gwp,
     componentsEnergy: proposedSubTotals.energy,
     componentsWater: proposedSubTotals.water,
+  };
+
+  // Whole lifecycle for the Proof of Improvement: embodied + use phase + end of life.
+  const legacyLifecycle: LifecycleInput = {
+    label: 'Legacy',
+    embodied: { gwp: legacyTotals.gwp, energy: legacyTotals.energy, water: legacyTotals.water },
+    usePhase: project?.legacy_use_phase,
+    endOfLife: project?.legacy_end_of_life,
+    lifeYears: project?.legacy_life_expectancy,
+    massKg: productMassKg(legacyMaterials),
+  };
+  const proposedLifecycle: LifecycleInput = {
+    label: 'Redesign',
+    embodied: { gwp: proposedTotals.gwp, energy: proposedTotals.energy, water: proposedTotals.water },
+    usePhase: project?.proposed_use_phase,
+    endOfLife: project?.proposed_end_of_life,
+    lifeYears: project?.proposed_life_expectancy,
+    massKg: productMassKg(proposedMaterials),
   };
 
   const calculateSavings = (legacy: number, proposed: number) => {
@@ -490,6 +509,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               ref={validationReportRef}
               legacyTotals={legacyTotals}
               proposedTotals={proposedTotals}
+              legacyLifecycle={legacyLifecycle}
+              proposedLifecycle={proposedLifecycle}
               legacyImageUrl={currentLegacyImage}
               proposedImageUrl={currentProposedImage}
               legacyLifeExpectancy={project?.legacy_life_expectancy}

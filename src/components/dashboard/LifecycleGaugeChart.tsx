@@ -1,5 +1,5 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
-import { calculateUsePhaseImpact } from './StretchGoalDesign';
+import { calculateUsePhaseImpact } from '@/lib/lifecycle';
 import { calculateEOLCarbon, defaultEOLFactors } from '@/data/endOfLife';
 import { calculateTransportationImpact } from '@/data/transportation';
 import type { TransportationConfig, UsePhaseConfig, EndOfLifeConfig } from '@/hooks/useProjects';
