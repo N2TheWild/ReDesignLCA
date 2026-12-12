@@ -9,6 +9,7 @@ import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable } from './MaterialBOMTable';
 import { calculateFullImpact, productMassKg } from '@/lib/impact';
 import type { LifecycleInput } from '@/lib/lifecycle';
+import { productToxicity } from '@/lib/toxicity';
 import { ValidationReport, ValidationReportHandle } from './ValidationReport';
 import { DesignImageUploader } from './DesignImageUploader';
 import { FeatureGate, GatedButton } from './FeatureGate';
@@ -511,6 +512,8 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
               proposedTotals={proposedTotals}
               legacyLifecycle={legacyLifecycle}
               proposedLifecycle={proposedLifecycle}
+              legacyToxicity={productToxicity(legacyMaterials)}
+              proposedToxicity={productToxicity(proposedMaterials)}
               legacyImageUrl={currentLegacyImage}
               proposedImageUrl={currentProposedImage}
               legacyLifeExpectancy={project?.legacy_life_expectancy}

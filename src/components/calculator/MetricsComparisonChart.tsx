@@ -1,6 +1,5 @@
-import { Leaf, Zap, Droplet, Skull } from 'lucide-react';
+import { Leaf, Zap, Droplet } from 'lucide-react';
 import { getMaterialById, Material } from '@/data/materials';
-import { useUnitStore, weightConversions } from '@/stores/unitStore';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell, Tooltip, Legend } from 'recharts';
 
 interface MetricsComparisonChartProps {
@@ -39,10 +38,8 @@ export function MetricsComparisonChart({
   weightA,
   weightB,
 }: MetricsComparisonChartProps) {
-  const { weightUnit } = useUnitStore();
   const materialA = getMaterialById(materialAId);
   const materialB = getMaterialById(materialBId);
-  const unitLabel = weightConversions[weightUnit].shortLabel;
 
   const calculateImpact = (material: Material | undefined, weight: number) => {
     if (!material) return { gwp: 0, energy: 0, water: 0, toxicity: 0 };
@@ -61,7 +58,7 @@ export function MetricsComparisonChart({
     { 
       key: 'gwp', 
       label: 'Carbon (GWP)', 
-      unit: `kg CO₂e/${unitLabel}`, 
+      unit: 'kg CO₂e', // total for the entered amount 
       icon: Leaf, 
       color: 'hsl(var(--impact-gwp))',
       valueA: impactA.gwp,
@@ -70,7 +67,7 @@ export function MetricsComparisonChart({
     { 
       key: 'energy', 
       label: 'Energy', 
-      unit: `MJ/${unitLabel}`, 
+      unit: 'MJ', 
       icon: Zap, 
       color: 'hsl(var(--impact-energy))',
       valueA: impactA.energy,
@@ -79,20 +76,11 @@ export function MetricsComparisonChart({
     { 
       key: 'water', 
       label: 'Water', 
-      unit: `L/${unitLabel}`, 
+      unit: 'L', 
       icon: Droplet, 
       color: 'hsl(var(--impact-water))',
       valueA: impactA.water,
       valueB: impactB.water,
-    },
-    { 
-      key: 'toxicity', 
-      label: 'Toxicity', 
-      unit: `CTUh/${unitLabel}`, 
-      icon: Skull, 
-      color: 'hsl(var(--impact-toxicity))',
-      valueA: impactA.toxicity,
-      valueB: impactB.toxicity,
     },
   ];
 

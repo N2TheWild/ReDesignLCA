@@ -5,6 +5,8 @@ interface IndicatorCardProps {
   title: string;
   value: number;
   unit: string;
+  text?: string; // shown instead of the number (e.g. a relative level)
+  note?: string; // small line under the value
   icon: LucideIcon;
   variant: 'gwp' | 'energy' | 'water' | 'toxicity';
   isNegative?: boolean;
@@ -73,6 +75,8 @@ export function IndicatorCard({
   isNegative = false,
   size = 'default',
   whiteBackground = false,
+  text,
+  note,
 }: IndicatorCardProps) {
   const formattedValue = formatValue(value, variant);
 
@@ -98,14 +102,14 @@ export function IndicatorCard({
               valueColors[variant],
               size === 'large' ? 'text-5xl md:text-6xl' : 'text-3xl md:text-4xl'
             )}>
-              {isNegative && value !== 0 && '-'}
-              {formattedValue}
+              {text ?? <>{isNegative && value !== 0 && '-'}{formattedValue}</>}
             </span>
             <span className="text-sm text-white/70 font-medium">{unit}</span>
           </div>
           {isNegative && value !== 0 && (
             <p className="text-sm font-semibold text-success mt-2">Carbon Negative ↓</p>
           )}
+          {note && <p className="text-xs text-white/70 mt-2">{note}</p>}
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Cigarette, Equal, ArrowLeftRight } from 'lucide-react';
+import { ToxBadge } from '@/components/ToxBadge';
+import { Leaf, Zap, Droplet, Skull, Recycle, Car, TreeDeciduous, Lightbulb, Smartphone, ShowerHead, GlassWater, Equal, ArrowLeftRight } from 'lucide-react';
 import { materials } from '@/data/materials';
 import { MaterialComparisonInputCard } from '@/components/calculator/MaterialComparisonInputCard';
 import { MetricsComparisonChart } from '@/components/calculator/MetricsComparisonChart';
@@ -262,29 +263,22 @@ const Index = () => {
                   <Skull className="h-5 w-5 text-impact-toxicity" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground">CTUh</h3>
-                  <p className="text-xs text-muted-foreground">Human Toxicity</p>
+                  <h3 className="font-bold text-foreground">Toxicity</h3>
+                  <p className="text-xs text-muted-foreground">Relative indicator</p>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mb-4 min-h-[3rem]">
-                <span className="font-bold text-foreground">Comparative Toxic Units for humans</span> measure potential health impacts from toxic substance exposure.
+                <span className="font-bold text-foreground">How toxic a material&apos;s production is</span>, compared with the other materials in our library.
               </p>
               <div className="p-4 rounded-xl bg-impact-toxicity/5 border border-impact-toxicity/20 mt-auto">
-                <div className="flex items-center justify-center gap-3 mb-3">
-                  <div className="flex flex-col items-center">
-                    <span className="text-2xl font-bold text-impact-toxicity">1</span>
-                    <span className="text-xs text-muted-foreground">CTUh</span>
-                  </div>
-                  <Equal className="h-4 w-4 text-muted-foreground" />
-                  <div className="flex flex-col items-center gap-1">
-                    <Cigarette className="h-8 w-8 text-impact-toxicity" />
-                    <span className="text-xs text-muted-foreground text-center">1 person</span>
-                  </div>
+                <div className="flex items-center justify-center gap-2 mb-3">
+                  <ToxBadge level="Low" className="text-sm" />
+                  <ToxBadge level="Medium" className="text-sm" />
+                  <ToxBadge level="High" className="text-sm" />
                 </div>
-                <p className="text-xs text-muted-foreground text-center mb-1">affected by disease</p>
                 <div className="border-t border-impact-toxicity/20 pt-3 mt-2">
                   <p className="text-xs text-muted-foreground text-center">
-                    Most materials score far below 1 — typical values are in the millionths
+                    A guide for choosing materials, not a measured health impact
                   </p>
                 </div>
               </div>

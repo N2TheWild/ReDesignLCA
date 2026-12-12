@@ -4,6 +4,7 @@ import { getMaterialById, Material } from '@/data/materials';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { WeightInput } from '@/components/calculator/WeightInput';
 import { isPerLiter } from '@/lib/impact';
+import { materialToxLevel } from '@/lib/toxicity';
 import { IndicatorCard } from '@/components/calculator/IndicatorCard';
 import { useUnitStore, weightConversions } from '@/stores/unitStore';
 
@@ -66,7 +67,7 @@ export function MaterialComparisonCard({
         <IndicatorCard
           title="GWP"
           value={impact.gwp}
-          unit={`kg CO₂e/${unitLabel}`}
+          unit="kg CO₂e"
           icon={Leaf}
           variant="gwp"
           isNegative={selectedMaterial?.gwp ? selectedMaterial.gwp < 0 : false}
@@ -76,7 +77,7 @@ export function MaterialComparisonCard({
         <IndicatorCard
           title="Energy"
           value={impact.energy}
-          unit={`MJ/${unitLabel}`}
+          unit="MJ"
           icon={Zap}
           variant="energy"
           size="default"
@@ -85,7 +86,7 @@ export function MaterialComparisonCard({
         <IndicatorCard
           title="Water"
           value={impact.water}
-          unit={`L/${unitLabel}`}
+          unit="L"
           icon={Droplet}
           variant="water"
           size="default"
@@ -94,7 +95,9 @@ export function MaterialComparisonCard({
         <IndicatorCard
           title="Toxicity"
           value={impact.toxicity}
-          unit={`CTUh/${unitLabel}`}
+          unit=""
+          text={materialToxLevel(selectedMaterial) ?? '—'}
+          note="Relative indicator"
           icon={Skull}
           variant="toxicity"
           size="default"

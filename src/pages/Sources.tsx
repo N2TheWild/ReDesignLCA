@@ -385,8 +385,8 @@ const Sources = () => {
                   <span className="text-xs bg-primary/20 text-primary px-3 py-1.5 rounded-full font-semibold">2026</span>
                 </div>
                 <p className="text-muted-foreground">
-                  Developed by <strong className="text-foreground">Delft University of Technology</strong>. Used for specialized industrial materials, 
-                  human toxicity (CTUh), and water consumption indicators.
+                  Developed by <strong className="text-foreground">Delft University of Technology</strong>. Used for specialized industrial materials 
+                  and water consumption indicators. Toxicity is shown as a relative Low / Medium / High indicator.
                 </p>
               </div>
 

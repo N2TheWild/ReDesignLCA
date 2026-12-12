@@ -1,4 +1,6 @@
 import { useState, useMemo } from 'react';
+import { ToxBadge } from '@/components/ToxBadge';
+import { materialToxLevel } from '@/lib/toxicity';
 import { Search, Filter, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 import shoeIcon from '@/assets/icons/shoe-icon.png';
@@ -420,7 +422,6 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
   const convertedGwp = convertWeight(material.gwp, weightUnit);
   const convertedWater = convertWeight(material.water, weightUnit);
   const convertedEnergy = convertWeight(material.energy, weightUnit);
-  const convertedToxicity = convertWeight(material.toxicity, weightUnit);
 
   return (
     <Sheet open={open} onOpenChange={onClose}>
@@ -471,8 +472,8 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
               
               <div className="p-4 bg-secondary/50 border border-foreground/20">
                 <span className="text-xs text-muted-foreground block mb-1">Toxicity</span>
-                <span className="text-xl font-bold text-destructive">{convertedToxicity.toExponential(1)}</span>
-                <span className="text-[10px] text-muted-foreground block">CTUh</span>
+                <ToxBadge level={materialToxLevel(material)} className="text-base" />
+                <span className="text-[10px] text-muted-foreground block mt-1">relative to other materials</span>
               </div>
             </div>
           </div>

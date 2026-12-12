@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, Equal, TrendingDown, TrendingUp } from 'lucide-react';
 import { getMaterialById } from '@/data/materials';
+import { materialToxLevel, TOX_LEVELS } from '@/lib/toxicity';
 
 interface ComparisonSummaryProps {
   materialAId: string;
@@ -50,7 +51,12 @@ export function ComparisonSummary({ materialAId, materialBId, weightA, weightB }
     return ((b - a) / Math.abs(a)) * 100;
   };
 
-  const metrics = [
+  // Toxicity is a relative level (Low/Medium/High), compared by level rather than by percentage.
+  const toxA = materialToxLevel(materialA)!;
+  const toxB = materialToxLevel(materialB)!;
+  const toxDiff = Math.sign(TOX_LEVELS.indexOf(toxB) - TOX_LEVELS.indexOf(toxA));
+
+  const metrics: { label: string; unit: string; valueA: number; valueB: number; diff: number; colorClass: string; bgClass: string; textA?: string; textB?: string; diffText?: string }[] = [
     {
       label: 'GWP',
       unit: 'kg CO₂e',
@@ -79,11 +85,14 @@ export function ComparisonSummary({ materialAId, materialBId, weightA, weightB }
       bgClass: 'bg-impact-water/10',
     },
     {
-      label: 'Toxicity',
-      unit: 'CTUh',
+      label: 'Toxicity (relative)',
+      unit: '',
       valueA: impactA.toxicity,
       valueB: impactB.toxicity,
-      diff: calculateDifference(impactA.toxicity, impactB.toxicity),
+      diff: toxDiff,
+      textA: toxA,
+      textB: toxB,
+      diffText: toxDiff < 0 ? 'Lower' : toxDiff > 0 ? 'Higher' : 'Same level',
       colorClass: 'text-impact-toxicity',
       bgClass: 'bg-impact-toxicity/10',
     },
@@ -126,7 +135,7 @@ export function ComparisonSummary({ materialAId, materialBId, weightA, weightB }
                 <div className="flex items-center justify-between text-sm mb-1">
                   <span className="text-muted-foreground">Material A:</span>
                   <span className="font-mono font-medium text-foreground">
-                    {formatValue(metric.valueA)}
+                    {metric.textA ?? formatValue(metric.valueA)}
                   </span>
                 </div>
 
@@ -134,7 +143,7 @@ export function ComparisonSummary({ materialAId, materialBId, weightA, weightB }
                 <div className="flex items-center justify-between text-sm mb-3">
                   <span className="text-muted-foreground">Material B:</span>
                   <span className="font-mono font-medium text-foreground">
-                    {formatValue(metric.valueB)}
+                    {metric.textB ?? formatValue(metric.valueB)}
                   </span>
                 </div>
 
@@ -151,7 +160,7 @@ export function ComparisonSummary({ materialAId, materialBId, weightA, weightB }
                           : 'text-destructive'
                       }`}
                     >
-                      {formatPercent(metric.diff)}
+                      {metric.diffText ?? formatPercent(metric.diff)}
                     </span>
                   </div>
                 </div>

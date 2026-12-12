@@ -33,6 +33,8 @@ import { getMaterialById } from '@/data/materials';
 import { getMaterialImage } from '@/data/materialImages';
 import type { TransportationConfig } from '@/hooks/useProjects';
 import { getProcessById } from '@/data/manufacturing';
+import { materialToxLevel, productToxicity, TOX_NOTE } from '@/lib/toxicity';
+import { ToxBadge } from '@/components/ToxBadge';
 import { calculateFullImpact, fromDisplayQuantity, isPerLiter, productMassKg, quantityUnitLabel, toDisplayQuantity } from '@/lib/impact';
 import {
   ProjectMaterial,
@@ -371,7 +373,7 @@ export const MaterialBOMTable = ({
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableHead>
-                  <TableHead className="text-right font-semibold">Toxicity (CTUh)</TableHead>
+                  <TableHead className="text-right font-semibold" title={TOX_NOTE}>Toxicity (relative)</TableHead>
                   <TableHead className="w-20"></TableHead>
                 </TableRow>
               </TableHeader>
@@ -507,7 +509,7 @@ export const MaterialBOMTable = ({
                           {formatValue(convertVolume(impact.water, volumeUnit))}
                         </TableCell>
                         <TableCell className="text-right">
-                          {formatValue(impact.toxicity, true)}
+                          <ToxBadge level={materialToxLevel(material)} />
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-1 justify-end">
@@ -595,7 +597,7 @@ export const MaterialBOMTable = ({
                     <TableCell className="text-right">{formatValue(totals.gwp)}</TableCell>
                     <TableCell className="text-right">{formatValue(totals.energy)}</TableCell>
                     <TableCell className="text-right">{formatValue(convertVolume(totals.water, volumeUnit))}</TableCell>
-                    <TableCell className="text-right">{formatValue(totals.toxicity, true)}</TableCell>
+                    <TableCell className="text-right" title="Mass-weighted level of the materials"><ToxBadge level={productToxicity(materials).level} /></TableCell>
                     <TableCell></TableCell>
                   </TableRow>
                 )}

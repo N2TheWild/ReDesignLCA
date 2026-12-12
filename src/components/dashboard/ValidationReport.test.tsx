@@ -14,6 +14,7 @@ const totals = (gwp: number) => ({
   materialEnergy: gwp * 10, materialGwp: gwp, finishingGwp: 0, finishingEnergy: 0, finishingWater: 0, finishingToxicity: 0,
 });
 const eol = { landfillPercent: 50, incinerationPercent: 30, recycledPercent: 20 };
+const tox = (level: 'Low' | 'Medium' | 'High', score: number) => ({ level, score, highMaterials: [], finishes: [] });
 
 describe('Proof of Improvement', () => {
   it('includes the use phase: lighter materials but double the power reads as an increase', () => {
@@ -23,6 +24,8 @@ describe('Proof of Improvement', () => {
         proposedTotals={totals(60)}
         legacyLifeExpectancy={5}
         proposedLifeExpectancy={5}
+        legacyToxicity={tox('High', 2.8)}
+        proposedToxicity={tox('Low', 1.2)}
         legacyLifecycle={{ label: 'Legacy', embodied: { gwp: 100, energy: 1000, water: 50 }, usePhase: { powerWatts: 50, hoursPerDay: 10, gridIntensityId: 'world-avg' }, endOfLife: eol, lifeYears: 5, massKg: 10 }}
         proposedLifecycle={{ label: 'Redesign', embodied: { gwp: 60, energy: 600, water: 30 }, usePhase: { powerWatts: 100, hoursPerDay: 10, gridIntensityId: 'world-avg' }, endOfLife: eol, lifeYears: 5, massKg: 6 }}
       />,
@@ -32,6 +35,10 @@ describe('Proof of Improvement', () => {
     expect(screen.getAllByText(/per year of service/).length).toBeGreaterThan(0);
     // Carbon card shows an increase once the use phase counts.
     expect(document.body.textContent).toMatch(/Improvement Needed|increase/);
+    // Toxicity is a relative level, never a CTUh number.
+    expect(screen.getAllByText('High').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Low').length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/CTUh/);
   });
 
   it('says what is missing', () => {
@@ -39,6 +46,8 @@ describe('Proof of Improvement', () => {
       <ValidationReport
         legacyTotals={totals(100)}
         proposedTotals={totals(80)}
+        legacyToxicity={tox('Medium', 2)}
+        proposedToxicity={tox('Medium', 2)}
         legacyLifecycle={{ label: 'Legacy', embodied: { gwp: 100, energy: 1000, water: 50 }, usePhase: { powerWatts: 50, hoursPerDay: 10, gridIntensityId: 'world-avg' }, endOfLife: null, lifeYears: null, massKg: 10 }}
         proposedLifecycle={{ label: 'Redesign', embodied: { gwp: 80, energy: 800, water: 40 }, usePhase: null, endOfLife: null, lifeYears: null, massKg: 8 }}
       />,

@@ -13,6 +13,8 @@ import {
   Pie,
 } from 'recharts';
 import { compareLifecycle, type LifecycleInput } from '@/lib/lifecycle';
+import type { ProductToxicity } from '@/lib/toxicity';
+import { ToxBadge } from '@/components/ToxBadge';
 import { SignedImage } from './SignedImage';
 import { Button } from '@/components/ui/button';
 import html2canvas from 'html2canvas';
@@ -65,6 +67,9 @@ interface ValidationReportProps {
   /** Whole lifecycle (embodied + use phase + end of life) for the Proof of Improvement. */
   legacyLifecycle: LifecycleInput;
   proposedLifecycle: LifecycleInput;
+  /** Relative toxicity levels (Low/Medium/High); not part of the headline. */
+  legacyToxicity: ProductToxicity;
+  proposedToxicity: ProductToxicity;
 }
 
 export interface ValidationReportHandle {
@@ -87,6 +92,8 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
   proposedTotals,
   legacyLifecycle,
   proposedLifecycle,
+  legacyToxicity,
+  proposedToxicity,
   legacyImageUrl,
   proposedImageUrl,
   legacyTransportation,
@@ -107,8 +114,8 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
   const lifecycle = compareLifecycle(legacyLifecycle, proposedLifecycle);
   const improvements = {
     ...lifecycle.improvements,
-    // Toxicity covers materials and finishes only (no use-phase or end-of-life data).
-    toxicity: calculateImprovement(legacyTotals.toxicity, proposedTotals.toxicity),
+    // Toxicity is a relative level: positive when the redesign's level score is lower (direction only).
+    toxicity: legacyToxicity.score !== null && proposedToxicity.score !== null ? Math.sign(legacyToxicity.score - proposedToxicity.score) : 0,
   };
   const comparedValues = {
     legacy: { ...lifecycle.compared.legacy, toxicity: legacyTotals.toxicity },
@@ -176,10 +183,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
     isExporting,
   }));
 
-  const formatValue = (value: number, isToxicity = false) => {
-    if (isToxicity) {
-      return value < 0.01 ? value.toExponential(2) : value.toFixed(4);
-    }
+  const formatValue = (value: number) => {
     if (Math.abs(value) >= 1000000) {
       return (value / 1000000).toFixed(1) + 'M';
     }
@@ -193,7 +197,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
     { key: 'gwp', label: 'Carbon', unit: 'kg CO₂e', icon: Leaf, colorClass: 'text-impact-gwp', bgClass: 'bg-impact-gwp' },
     { key: 'energy', label: 'Energy', unit: 'MJ', icon: Zap, colorClass: 'text-impact-energy', bgClass: 'bg-impact-energy' },
     { key: 'water', label: 'Water', unit: 'L', icon: Droplet, colorClass: 'text-impact-water', bgClass: 'bg-impact-water' },
-    { key: 'toxicity', label: 'Toxicity', unit: 'CTUh', icon: Skull, colorClass: 'text-impact-toxicity', bgClass: 'bg-impact-toxicity' },
+    { key: 'toxicity', label: 'Toxicity', unit: '', icon: Skull, colorClass: 'text-impact-toxicity', bgClass: 'bg-impact-toxicity' },
   ];
 
   return (
@@ -305,14 +309,18 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
               </div>
               
               <div className="text-3xl md:text-4xl font-extrabold mb-2 text-muted-foreground -ml-[3px]">
-                {isPositive ? '↓' : improvement < 0 ? '↑' : ''}{Math.abs(improvement).toFixed(1)}%
+                {metric.key === 'toxicity'
+                  ? (isPositive ? 'Lower' : improvement < 0 ? 'Higher' : 'Same')
+                  : <>{isPositive ? '↓' : improvement < 0 ? '↑' : ''}{Math.abs(improvement).toFixed(1)}%</>}
               </div>
               
               <p className="text-sm text-muted-foreground">
-                {formatValue(legacy, metric.key === 'toxicity')} → {formatValue(proposed, metric.key === 'toxicity')} {metric.unit}
+                {metric.key === 'toxicity'
+                  ? <><ToxBadge level={legacyToxicity.level} /> → <ToxBadge level={proposedToxicity.level} /></>
+                  : <>{formatValue(legacy)} → {formatValue(proposed)} {metric.unit}</>}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                {metric.key === 'toxicity' || metric.key === 'water' ? 'Materials & finishing' : 'Whole lifecycle'}{metric.key !== 'toxicity' ? `, ${basisLabel}` : ''}
+                {metric.key === 'toxicity' ? 'Relative indicator (materials), not in the headline' : metric.key === 'water' ? `Materials & finishing, ${basisLabel}` : `Whole lifecycle, ${basisLabel}`}
               </p>
             </div>
           );
@@ -342,7 +350,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
             {/* Eco-Indicators */}
             <div className="grid grid-cols-2 gap-3">
               {metrics.map((metric) => {
-                const value = legacyTotals[metric.key as keyof typeof legacyTotals];
+                const value = comparedValues.legacy[metric.key as keyof typeof comparedValues.legacy];
                 const Icon = metric.icon;
                 return (
                   <div key={metric.key} className="rounded-2xl bg-muted/30 p-4">
@@ -353,9 +361,9 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                       </span>
                     </div>
                     <p className="text-2xl font-bold text-foreground">
-                      {formatValue(value, metric.key === 'toxicity')}
+                      {metric.key === 'toxicity' ? <ToxBadge level={legacyToxicity.level} className="text-base" /> : formatValue(value)}
                     </p>
-                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                    <p className="text-xs text-muted-foreground">{metric.key === 'toxicity' ? 'relative' : `${metric.unit} ${basisLabel}`}</p>
                   </div>
                 );
               })}
@@ -428,13 +436,13 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
             {/* Eco-Indicators with improvement badges */}
             <div className="grid grid-cols-2 gap-3">
               {metrics.map((metric) => {
-                const value = proposedTotals[metric.key as keyof typeof proposedTotals];
+                const value = comparedValues.proposed[metric.key as keyof typeof comparedValues.proposed];
                 const improvement = improvements[metric.key as keyof typeof improvements];
                 const isPositive = improvement > 0;
                 const Icon = metric.icon;
                 return (
                   <div key={metric.key} className="rounded-2xl bg-muted/30 p-4 relative">
-                    {improvement !== 0 && (
+                    {improvement !== 0 && metric.key !== 'toxicity' && (
                       <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-bold ${
                         isPositive ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
                       }`}>
@@ -448,9 +456,9 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                       </span>
                     </div>
                     <p className="text-2xl font-extrabold text-muted-foreground">
-                      {formatValue(value, metric.key === 'toxicity')}
+                      {metric.key === 'toxicity' ? <ToxBadge level={proposedToxicity.level} className="text-base" /> : formatValue(value)}
                     </p>
-                    <p className="text-xs text-muted-foreground">{metric.unit}</p>
+                    <p className="text-xs text-muted-foreground">{metric.key === 'toxicity' ? 'relative' : `${metric.unit} ${basisLabel}`}</p>
                   </div>
                 );
               })}
@@ -1035,7 +1043,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Toxicity</span>
-                  <span className="font-medium text-foreground">{formatValue(legacyTotals.finishingToxicity, true)} CTUh</span>
+                  <span className="font-medium text-foreground">{legacyToxicity.finishes.length ? legacyToxicity.finishes.map((f) => <span key={f.name} className="ml-1"><ToxBadge level={f.level} /></span>) : '—'}</span>
                 </div>
               </div>
             </div>
@@ -1070,7 +1078,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Toxicity</span>
-                  <span className="font-medium text-foreground">{formatValue(proposedTotals.finishingToxicity, true)} CTUh</span>
+                  <span className="font-medium text-foreground">{proposedToxicity.finishes.length ? proposedToxicity.finishes.map((f) => <span key={f.name} className="ml-1"><ToxBadge level={f.level} /></span>) : '—'}</span>
                 </div>
               </div>
             </div>

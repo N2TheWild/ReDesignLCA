@@ -67,8 +67,8 @@ const metrics = [
   {
     icon: FlaskConical,
     label: 'Toxicity',
-    unit: 'CTUh',
-    description: 'How harmful the chemicals involved are to human health — some materials are much safer than others.',
+    unit: 'Low / Medium / High',
+    description: 'A relative guide to how harmful the chemicals involved are, compared with other materials in the library. Not a measured health impact.',
   },
 ];
 
