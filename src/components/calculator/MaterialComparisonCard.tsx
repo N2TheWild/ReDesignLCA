@@ -3,6 +3,7 @@ import { Leaf, Zap, Droplet, Skull } from 'lucide-react';
 import { getMaterialById, Material } from '@/data/materials';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { WeightInput } from '@/components/calculator/WeightInput';
+import { isPerLiter } from '@/lib/impact';
 import { IndicatorCard } from '@/components/calculator/IndicatorCard';
 import { useUnitStore, weightConversions } from '@/stores/unitStore';
 
@@ -57,7 +58,7 @@ export function MaterialComparisonCard({
           value={selectedMaterialId}
           onValueChange={onMaterialChange}
         />
-        <WeightInput value={weight} onChange={onWeightChange} />
+        <WeightInput value={weight} onChange={onWeightChange} perLiter={isPerLiter(getMaterialById(selectedMaterialId))} />
       </div>
 
       {/* Impact Indicators */}

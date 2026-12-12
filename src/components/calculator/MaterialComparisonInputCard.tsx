@@ -1,6 +1,7 @@
 import { getMaterialById } from '@/data/materials';
 import { MaterialSelector } from '@/components/calculator/MaterialSelector';
 import { WeightInput } from '@/components/calculator/WeightInput';
+import { isPerLiter } from '@/lib/impact';
 
 interface MaterialComparisonInputCardProps {
   label: string;
@@ -37,7 +38,7 @@ export function MaterialComparisonInputCard({
           value={selectedMaterialId}
           onValueChange={onMaterialChange}
         />
-        <WeightInput value={weight} onChange={onWeightChange} />
+        <WeightInput value={weight} onChange={onWeightChange} perLiter={isPerLiter(getMaterialById(selectedMaterialId))} />
       </div>
     </div>
   );

@@ -1,8 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { getMaterialById } from '@/data/materials';
-import { calculateTotalProcessImpact, getEffectiveWeight } from '@/data/manufacturing';
-import { calculateFinishingImpact } from '@/data/finishing';
+import { sumImpacts } from '@/lib/impact';
 
 interface ProjectMaterialRow {
   id: string;
@@ -25,65 +23,9 @@ interface ProjectMetrics {
 }
 
 /**
- * Calculate full impact for a single material entry
+ * Aggregate totals for a set of materials (same maths as the project BOM: lib/impact).
  */
-const calculateMaterialImpact = (pm: ProjectMaterialRow) => {
-  const material = getMaterialById(pm.material_id);
-  if (!material) return { gwp: 0, energy: 0, water: 0, toxicity: 0 };
-
-  const processes = pm.processes || [];
-  const wasteFactor = pm.waste_factor || 0;
-  const surfaceArea = pm.surface_area || 0;
-  const coatingId = pm.coating_id;
-
-  // Check if any process has waste factor
-  const hasCNC = processes.some(p => p.processId === 'cnc-machining');
-  const wasteMultiplier = hasCNC && wasteFactor > 0 ? wasteFactor / 100 : 0;
-  const effectiveWeight = hasCNC && wasteFactor > 0
-    ? getEffectiveWeight(pm.weight, wasteFactor)
-    : pm.weight;
-
-  // Material impact
-  const materialImpact = {
-    gwp: material.gwp * effectiveWeight,
-    energy: material.energy * effectiveWeight,
-    water: material.water * effectiveWeight,
-    toxicity: material.toxicity * effectiveWeight,
-  };
-
-  // Process impact
-  const processImpact = calculateTotalProcessImpact(processes, pm.weight);
-
-  // Finishing impact
-  const finishingImpact = calculateFinishingImpact(coatingId, surfaceArea);
-
-  // Apply waste factor multiplier
-  const multiplier = 1 + wasteMultiplier;
-
-  return {
-    gwp: (materialImpact.gwp + processImpact.gwp + finishingImpact.gwp) * multiplier,
-    energy: (materialImpact.energy + processImpact.energy + finishingImpact.energy) * multiplier,
-    water: (materialImpact.water + finishingImpact.water) * multiplier,
-    toxicity: (materialImpact.toxicity + finishingImpact.toxicity) * multiplier,
-  };
-};
-
-/**
- * Aggregate totals for a set of materials
- */
-const aggregateTotals = (materials: ProjectMaterialRow[]) => {
-  return materials.reduce(
-    (acc, pm) => {
-      const impact = calculateMaterialImpact(pm);
-      acc.gwp += impact.gwp;
-      acc.energy += impact.energy;
-      acc.water += impact.water;
-      acc.toxicity += impact.toxicity;
-      return acc;
-    },
-    { gwp: 0, energy: 0, water: 0, toxicity: 0 }
-  );
-};
+const aggregateTotals = (materials: ProjectMaterialRow[]) => sumImpacts(materials);
 
 /**
  * Hook to fetch aggregated metrics across all user projects

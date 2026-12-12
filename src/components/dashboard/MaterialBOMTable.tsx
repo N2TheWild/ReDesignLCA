@@ -32,12 +32,8 @@ import { EditLimitReachedModal } from './EditLimitReachedModal';
 import { getMaterialById } from '@/data/materials';
 import { getMaterialImage } from '@/data/materialImages';
 import type { TransportationConfig } from '@/hooks/useProjects';
-import {
-  calculateTotalProcessImpact,
-  getEffectiveWeight,
-  getProcessById,
-} from '@/data/manufacturing';
-import { calculateFinishingImpact } from '@/data/finishing';
+import { getProcessById } from '@/data/manufacturing';
+import { calculateFullImpact, fromDisplayQuantity, isPerLiter, quantityUnitLabel, toDisplayQuantity } from '@/lib/impact';
 import {
   ProjectMaterial,
   useAddProjectMaterial,
@@ -71,60 +67,6 @@ interface MaterialBOMTableProps {
   endOfLife?: EndOfLifeConfig | null;
   onEndOfLifeChange?: (config: EndOfLifeConfig | null) => void;
 }
-
-/**
- * Calculate full impact including materials, processes, finishing, and waste factor
- * Formula: I_total = (I_material + I_manufacturing + I_finishing) × (1 + W_factor)
- */
-export const calculateFullImpact = (pm: ProjectMaterial) => {
-  const material = getMaterialById(pm.material_id);
-  if (!material) return { 
-    gwp: 0, energy: 0, water: 0, toxicity: 0, 
-    processEnergy: 0, processGwp: 0,
-    finishingGwp: 0, finishingEnergy: 0, finishingWater: 0, finishingToxicity: 0
-  };
-
-  // Check if any process has waste factor (CNC)
-  const hasCNC = pm.processes?.some(p => p.processId === 'cnc-machining');
-  const wasteFactor = hasCNC && pm.waste_factor > 0 ? pm.waste_factor / 100 : 0;
-  const effectiveWeight = hasCNC && pm.waste_factor > 0 
-    ? getEffectiveWeight(pm.weight, pm.waste_factor)
-    : pm.weight;
-
-  // Material impact (using effective weight for material calculation)
-  const materialImpact = {
-    gwp: material.gwp * effectiveWeight,
-    energy: material.energy * effectiveWeight,
-    water: material.water * effectiveWeight,
-    toxicity: material.toxicity * effectiveWeight,
-  };
-
-  // Process/Manufacturing impact (based on final part weight, not stock)
-  const processImpact = calculateTotalProcessImpact(pm.processes || [], pm.weight);
-
-  // Finishing impact (based on surface area and coating type)
-  const finishingImpact = calculateFinishingImpact(pm.coating_id, pm.surface_area || 0);
-
-  // Apply waste factor multiplier to the total: (M + P + F) × (1 + W)
-  const multiplier = 1 + wasteFactor;
-
-  return {
-    // Raw impacts before waste multiplier
-    materialGwp: materialImpact.gwp,
-    materialEnergy: materialImpact.energy,
-    processEnergy: processImpact.energy,
-    processGwp: processImpact.gwp,
-    finishingGwp: finishingImpact.gwp,
-    finishingEnergy: finishingImpact.energy,
-    finishingWater: finishingImpact.water,
-    finishingToxicity: finishingImpact.toxicity,
-    // Total impacts with waste multiplier applied
-    gwp: (materialImpact.gwp + processImpact.gwp + finishingImpact.gwp) * multiplier,
-    energy: (materialImpact.energy + processImpact.energy + finishingImpact.energy) * multiplier,
-    water: (materialImpact.water + finishingImpact.water) * multiplier,
-    toxicity: (materialImpact.toxicity + finishingImpact.toxicity) * multiplier,
-  };
-};
 
 export const MaterialBOMTable = ({
   projectId,
@@ -208,7 +150,7 @@ export const MaterialBOMTable = ({
       const result = await addMaterial.mutateAsync({
         project_id: projectId,
         material_id: newMaterialId,
-        weight: newWeight,
+        weight: fromDisplayQuantity(newWeight, getMaterialById(newMaterialId), weightUnit, volumeUnit),
         tab_type: tabType,
       });
       
@@ -233,12 +175,13 @@ export const MaterialBOMTable = ({
   };
 
   const handleUpdate = async (id: string) => {
+    const edited = materials.find((m) => m.id === id);
     try {
       await updateMaterial.mutateAsync({
         id,
         project_id: projectId,
         tab_type: tabType,
-        weight: editWeight,
+        weight: fromDisplayQuantity(editWeight, getMaterialById(edited?.material_id ?? ''), weightUnit, volumeUnit),
       });
       setEditingId(null);
       toast.success('Material updated');
@@ -448,7 +391,9 @@ export const MaterialBOMTable = ({
                         className="w-20 h-8 text-right ml-auto"
                         min={0.01}
                         step={0.1}
+                        aria-label={`Amount in ${quantityUnitLabel(getMaterialById(newMaterialId), weightUnit, volumeUnit)}`}
                       />
+                      <span className="mt-1 block text-xs text-muted-foreground">{quantityUnitLabel(getMaterialById(newMaterialId), weightUnit, volumeUnit)}</span>
                     </TableCell>
                     <TableCell colSpan={4}></TableCell>
                     <TableCell>
@@ -536,7 +481,10 @@ export const MaterialBOMTable = ({
                               step={0.1}
                             />
                           ) : (
-                            formatValue(convertWeightValue(pm.weight, weightUnit))
+                            <>
+                              {formatValue(toDisplayQuantity(pm.weight, material, weightUnit, volumeUnit))}
+                              {isPerLiter(material) && <span className="ml-1 text-xs text-muted-foreground">{quantityUnitLabel(material, weightUnit, volumeUnit)}</span>}
+                            </>
                           )}
                         </TableCell>
                         <TableCell className="text-right">
@@ -590,7 +538,8 @@ export const MaterialBOMTable = ({
                                   className="h-7 w-7"
                                   onClick={() => {
                                     setEditingId(pm.id);
-                                    setEditWeight(pm.weight);
+                                    // Edit in the unit shown, not the stored kg.
+                                    setEditWeight(Number(toDisplayQuantity(pm.weight, material, weightUnit, volumeUnit).toFixed(4)));
                                   }}
                                 >
                                   <Edit2 className="h-4 w-4" />
@@ -640,7 +589,8 @@ export const MaterialBOMTable = ({
                     <TableCell></TableCell>
                     <TableCell>Total</TableCell>
                     <TableCell className="text-right">
-                      {formatValue(convertWeightValue(materials.reduce((sum, pm) => sum + pm.weight, 0), weightUnit))}
+                      {/* Total weight of the weighed materials (paints are measured in volume, so they're not added in). */}
+                      {formatValue(convertWeightValue(materials.filter((pm) => !isPerLiter(getMaterialById(pm.material_id))).reduce((sum, pm) => sum + pm.weight, 0), weightUnit))}
                     </TableCell>
                     <TableCell className="text-right">{formatValue(totals.gwp)}</TableCell>
                     <TableCell className="text-right">{formatValue(totals.energy)}</TableCell>
