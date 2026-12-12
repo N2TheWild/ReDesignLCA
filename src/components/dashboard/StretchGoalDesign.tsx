@@ -35,6 +35,8 @@ interface StretchGoalDesignProps {
   endOfLife: EndOfLifeConfig | null;
   lifeExpectancy: number | null;
   massKg: number; // weighed material in the product, for end of life
+  bioMassKg?: number; // bio-based part of it
+  storedCarbonKg?: number; // biogenic CO2 stored in the bio-based part
   onUsePhaseChange: (config: UsePhaseConfig | null) => void;
   onEndOfLifeChange: (config: EndOfLifeConfig | null) => void;
   isLoading?: boolean;
@@ -45,6 +47,8 @@ export const StretchGoalDesign = ({
   endOfLife,
   lifeExpectancy,
   massKg,
+  bioMassKg = 0,
+  storedCarbonKg = 0,
   onUsePhaseChange,
   onEndOfLifeChange,
   isLoading = false,
@@ -407,11 +411,19 @@ export const StretchGoalDesign = ({
               {!endOfLife ? (
                 <span className="text-muted-foreground">Adjust the split above to include end of life in the Proof of Improvement.</span>
               ) : massKg > 0 ? (() => {
-                const c = calculateEndOfLifeImpact(endOfLife, massKg);
+                const other = Math.max(0, massKg - bioMassKg);
+                const c = other > 0 ? calculateEndOfLifeImpact(endOfLife, other) : 0;
+                const released = storedCarbonKg * ((endOfLife.landfillPercent + endOfLife.incinerationPercent) / 100);
+                const fmt = (v: number) => v.toLocaleString(undefined, { maximumFractionDigits: 2 });
                 return (
                   <>
-                    <span className="font-semibold text-foreground">End of life: {c < 0 ? '−' : ''}{Math.abs(c).toLocaleString(undefined, { maximumFractionDigits: 2 })} kg CO₂e{c < 0 ? ' (net credit)' : ''}</span>
-                    <span className="text-muted-foreground"> for {massKg.toLocaleString(undefined, { maximumFractionDigits: 2 })} kg of material. Included in the Proof of Improvement.</span>
+                    <span className="font-semibold text-foreground">End of life: {c + released < 0 ? '−' : ''}{fmt(Math.abs(c + released))} kg CO₂e{c + released < 0 ? ' (net credit)' : ''}</span>
+                    <span className="text-muted-foreground"> for {fmt(massKg)} kg of material. Included in the Proof of Improvement.</span>
+                    {storedCarbonKg > 0 && (
+                      <span className="block mt-1 text-muted-foreground">
+                        Includes {fmt(released)} kg CO₂ released from the {fmt(storedCarbonKg)} kg stored in bio-based materials (the recycled share stays stored).
+                      </span>
+                    )}
                   </>
                 );
               })() : (

@@ -178,6 +178,7 @@ export const footwearMaterials: Material[] = [
     name: 'Algae Foam (Midsole)',
     category: 'bio-based',
     gwp: -0.5,
+    biogenicCarbon: 0.6, // kg CO2 stored per kg, released at end of life. Rough estimate: an algae/EVA blend of unknown proportions
     energy: 30,
     water: 80,
     toxicity: 0.0005,

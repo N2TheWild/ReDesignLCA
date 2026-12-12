@@ -2,6 +2,12 @@
  * Whole-lifecycle comparison for the Proof of Improvement:
  *   embodied (materials, manufacturing, finishing, subassemblies) + use phase + end of life.
  *
+ * Bio-based materials: their gwp includes CO2 absorbed while growing, so that stored carbon is
+ * released again at end of life for the share landfilled or incinerated ("-1/+1", EN 16449 /
+ * EN 16485) and carried on for the share recycled or reused. With no end-of-life split set, all of
+ * it is assumed released. The mixed-material end-of-life factors apply to the other materials only
+ * (their incineration factor already includes combustion CO2).
+ *
  * Functional unit: when both designs have a life expectancy, impacts are compared per year of
  * service, so a longer-lasting product isn't penalised for using energy over more years.
  * Otherwise whole-life totals are compared.
@@ -33,12 +39,15 @@ export interface LifecycleInput {
   endOfLife: EndOfLifeConfig | null | undefined;
   lifeYears: number | null | undefined;
   massKg: number; // weighed material in the product, for end of life
+  bioMassKg?: number; // part of massKg that is bio-based with stored carbon
+  storedCarbonKg?: number; // biogenic CO2 stored in it
 }
 
 export interface LifecycleTotals {
   embodiedGwp: number;
   usePhaseGwp: number;
-  endOfLifeGwp: number;
+  endOfLifeGwp: number; // disposal and recycling of the non-bio materials
+  storedCarbonReleasedGwp: number; // biogenic carbon released at end of life
   gwp: number;
   embodiedEnergy: number;
   usePhaseEnergy: number; // MJ
@@ -51,7 +60,9 @@ export interface LifecycleTotals {
 export const lifecycleTotals = (x: LifecycleInput): LifecycleTotals => {
   const notes: string[] = [];
   const life = x.lifeYears && x.lifeYears > 0 ? x.lifeYears : null;
-  let usePhaseGwp = 0, usePhaseEnergy = 0, endOfLifeGwp = 0;
+  let usePhaseGwp = 0, usePhaseEnergy = 0, endOfLifeGwp = 0, storedCarbonReleasedGwp = 0;
+  const bioMass = Math.min(x.bioMassKg ?? 0, x.massKg);
+  const stored = x.storedCarbonKg ?? 0;
 
   if (x.usePhase && x.usePhase.powerWatts > 0 && x.usePhase.hoursPerDay > 0) {
     if (life) {
@@ -63,16 +74,22 @@ export const lifecycleTotals = (x: LifecycleInput): LifecycleTotals => {
     }
   }
   if (x.endOfLife) {
-    if (x.massKg > 0) endOfLifeGwp = calculateEndOfLifeImpact(x.endOfLife, x.massKg);
+    if (x.massKg - bioMass > 0) endOfLifeGwp = calculateEndOfLifeImpact(x.endOfLife, x.massKg - bioMass);
+    storedCarbonReleasedGwp = stored * ((x.endOfLife.landfillPercent + x.endOfLife.incinerationPercent) / 100);
   } else {
-    notes.push(`${x.label}: end of life not set, so it isn't counted.`);
+    notes.push(`${x.label}: end of life not set, so disposal and recycling aren't counted.`);
+    if (stored > 0) {
+      storedCarbonReleasedGwp = stored;
+      notes.push(`${x.label}: with no end-of-life split, all carbon stored in bio-based materials is assumed released.`);
+    }
   }
 
   return {
     embodiedGwp: x.embodied.gwp,
     usePhaseGwp,
     endOfLifeGwp,
-    gwp: x.embodied.gwp + usePhaseGwp + endOfLifeGwp,
+    storedCarbonReleasedGwp,
+    gwp: x.embodied.gwp + usePhaseGwp + endOfLifeGwp + storedCarbonReleasedGwp,
     embodiedEnergy: x.embodied.energy,
     usePhaseEnergy,
     energy: x.embodied.energy + usePhaseEnergy,

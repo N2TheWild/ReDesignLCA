@@ -249,6 +249,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
                 ['Materials, manufacturing & components', lifecycle.legacy.embodiedGwp, lifecycle.proposed.embodiedGwp],
                 ['Use phase (electricity over life)', lifecycle.legacy.usePhaseGwp, lifecycle.proposed.usePhaseGwp],
                 ['End of life (credit if negative)', lifecycle.legacy.endOfLifeGwp, lifecycle.proposed.endOfLifeGwp],
+                ['Stored carbon released (bio-based materials)', lifecycle.legacy.storedCarbonReleasedGwp, lifecycle.proposed.storedCarbonReleasedGwp],
               ] as const).map(([label, a, b]) => (
                 <tr key={label} className="border-t border-border/50">
                   <td className="py-2">{label}</td>
@@ -276,7 +277,7 @@ export const ValidationReport = forwardRef<ValidationReportHandle, ValidationRep
             {lifecycle.notes.map((n) => <li key={n}>{n}</li>)}
           </ul>
         )}
-        <p className="mt-3 text-xs text-muted-foreground">Transportation is shown separately below and isn&apos;t included in these totals.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Transportation is shown separately below and isn&apos;t included in these totals. Bio-based materials are credited for the carbon they store; it&apos;s released again when they&apos;re landfilled or burned, and carried on when recycled or reused (EN 16449 / EN 16485).</p>
       </div>
 
       {/* Bento Grid: Metrics + Images */}

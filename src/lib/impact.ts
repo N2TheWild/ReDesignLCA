@@ -128,3 +128,19 @@ export const fromDisplayQuantity = (shown: number, material: Material | undefine
 /** Mass of the product's materials in kg (paints converted from liters at ~1.3 kg/L), for end of life. */
 export const productMassKg = (lines: ImpactLine[]): number =>
   lines.reduce((sum, line) => sum + (isPerLiter(getMaterialById(line.material_id)) ? line.weight * PAINT_KG_PER_LITER : line.weight), 0);
+
+/** Bio-based share of a product and the biogenic carbon stored in it (kg CO2), for end of life. */
+export const productCarbonStorage = (lines: ImpactLine[]): { bioMassKg: number; storedCarbonKg: number } =>
+  lines.reduce((acc, line) => {
+    const m = getMaterialById(line.material_id);
+    if (!m?.biogenicCarbon) return acc;
+    const kg = isPerLiter(m) ? line.weight * PAINT_KG_PER_LITER : line.weight;
+    return { bioMassKg: acc.bioMassKg + kg, storedCarbonKg: acc.storedCarbonKg + kg * m.biogenicCarbon };
+  }, { bioMassKg: 0, storedCarbonKg: 0 });
+
+/**
+ * Carbon per kg over the material's whole life, with any stored biogenic carbon released at end of
+ * life (the conservative case). Use when comparing materials, so stored carbon isn't read as a
+ * permanent removal (no "more than 100% savings").
+ */
+export const wholeLifeGwpPerKg = (m: Material): number => m.gwp + (m.biogenicCarbon ?? 0);

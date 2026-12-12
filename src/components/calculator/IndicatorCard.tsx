@@ -107,7 +107,10 @@ export function IndicatorCard({
             <span className="text-sm text-white/70 font-medium">{unit}</span>
           </div>
           {isNegative && value !== 0 && (
-            <p className="text-sm font-semibold text-success mt-2">Carbon Negative ↓</p>
+            <div className="mt-2">
+              <p className="text-sm font-semibold text-success">Stores carbon ↓</p>
+              <p className="text-xs text-white/70">Released again if landfilled or burned</p>
+            </div>
           )}
           {note && <p className="text-xs text-white/70 mt-2">{note}</p>}
         </div>

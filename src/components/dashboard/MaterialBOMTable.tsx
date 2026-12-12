@@ -35,7 +35,7 @@ import type { TransportationConfig } from '@/hooks/useProjects';
 import { getProcessById } from '@/data/manufacturing';
 import { materialToxLevel, productToxicity, TOX_NOTE } from '@/lib/toxicity';
 import { ToxBadge } from '@/components/ToxBadge';
-import { calculateFullImpact, fromDisplayQuantity, isPerLiter, productMassKg, quantityUnitLabel, toDisplayQuantity } from '@/lib/impact';
+import { calculateFullImpact, fromDisplayQuantity, isPerLiter, productCarbonStorage, productMassKg, quantityUnitLabel, toDisplayQuantity } from '@/lib/impact';
 import {
   ProjectMaterial,
   useAddProjectMaterial,
@@ -638,6 +638,7 @@ export const MaterialBOMTable = ({
           endOfLife={endOfLife ?? null}
           lifeExpectancy={lifeExpectancy ?? null}
           massKg={productMassKg(materials)}
+          {...productCarbonStorage(materials)}
           onUsePhaseChange={onUsePhaseChange}
           onEndOfLifeChange={onEndOfLifeChange}
         />

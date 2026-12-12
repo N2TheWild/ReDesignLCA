@@ -7,7 +7,7 @@ import { useProject, useProjectMaterials, useCloneMaterialsToProposed, useUpdate
 import { useProjectSubassemblies, calculateSubassemblyTotals } from '@/hooks/useSubassemblies';
 import { calculateTransportationImpact } from '@/data/transportation';
 import { MaterialBOMTable } from './MaterialBOMTable';
-import { calculateFullImpact, productMassKg } from '@/lib/impact';
+import { calculateFullImpact, productCarbonStorage, productMassKg } from '@/lib/impact';
 import type { LifecycleInput } from '@/lib/lifecycle';
 import { productToxicity } from '@/lib/toxicity';
 import { ValidationReport, ValidationReportHandle } from './ValidationReport';
@@ -225,6 +225,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
     endOfLife: project?.legacy_end_of_life,
     lifeYears: project?.legacy_life_expectancy,
     massKg: productMassKg(legacyMaterials),
+    ...productCarbonStorage(legacyMaterials),
   };
   const proposedLifecycle: LifecycleInput = {
     label: 'Redesign',
@@ -233,6 +234,7 @@ export const ProjectDetail = ({ projectId, onBack }: ProjectDetailProps) => {
     endOfLife: project?.proposed_end_of_life,
     lifeYears: project?.proposed_life_expectancy,
     massKg: productMassKg(proposedMaterials),
+    ...productCarbonStorage(proposedMaterials),
   };
 
   const calculateSavings = (legacy: number, proposed: number) => {

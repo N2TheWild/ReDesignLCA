@@ -1,4 +1,5 @@
 import { Material, getMaterialById } from '@/data/materials';
+import { wholeLifeGwpPerKg } from '@/lib/impact';
 import { ArrowRight, Lightbulb, TrendingDown } from 'lucide-react';
 
 interface ComparisonPanelProps {
@@ -24,13 +25,11 @@ export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelPro
   const alternative = getMaterialById(selectedMaterial.alternative);
   if (!alternative) return null;
 
-  const currentGWP = selectedMaterial.gwp * weight;
-  const alternativeGWP = alternative.gwp * weight;
-  
-  // Handle carbon negative alternatives
-  const gwpSavings = alternativeGWP < 0 
-    ? 100 + Math.abs(alternativeGWP / currentGWP) * 100
-    : ((currentGWP - alternativeGWP) / currentGWP) * 100;
+  // Whole-life carbon: stored carbon in bio-based materials is released at end of life, so it
+  // isn't counted as a permanent removal (which used to produce "more than 100%" savings).
+  const currentGWP = wholeLifeGwpPerKg(selectedMaterial) * weight;
+  const alternativeGWP = wholeLifeGwpPerKg(alternative) * weight;
+  const gwpSavings = currentGWP > 0 ? ((currentGWP - alternativeGWP) / currentGWP) * 100 : 0;
 
   const currentEnergy = selectedMaterial.energy * weight;
   const alternativeEnergy = alternative.energy * weight;
@@ -70,7 +69,7 @@ export function ComparisonPanel({ selectedMaterial, weight }: ComparisonPanelPro
           </div>
           <p className="text-2xl font-bold text-success">{gwpSavings.toFixed(0)}%</p>
           <p className="text-xs text-muted-foreground mt-1">
-            {formatValue(currentGWP - alternativeGWP)} kg CO₂e saved
+            {formatValue(currentGWP - alternativeGWP)} kg CO₂e saved over its life
           </p>
         </div>
         <div className="rounded-lg bg-card p-4 shadow-sm">

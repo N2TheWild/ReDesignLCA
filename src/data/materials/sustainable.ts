@@ -37,6 +37,7 @@ export const sustainableMaterials: Material[] = [
     name: 'Bio-PE (Bio-Polyethylene)',
     category: 'bio-based',
     gwp: -0.5,
+    biogenicCarbon: 3.14, // kg CO2 stored per kg, released at end of life
     energy: 68,
     water: 25,
     toxicity: 0.001,
@@ -128,6 +129,7 @@ export const sustainableMaterials: Material[] = [
     name: 'Bagasse Fiber',
     category: 'bio-based',
     gwp: -0.3,
+    biogenicCarbon: 1.5, // kg CO2 stored per kg, released at end of life
     energy: 7,
     water: 12,
     toxicity: 0.0001,
@@ -368,6 +370,7 @@ export const sustainableMaterials: Material[] = [
     name: 'AirCarbon (PHB)',
     category: 'bio-based',
     gwp: -2.0,
+    biogenicCarbon: 2.05, // kg CO2 stored per kg, released at end of life
     energy: 30,
     water: 10,
     toxicity: 0.0003,

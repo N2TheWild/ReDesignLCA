@@ -17,6 +17,13 @@ export interface Material {
   name: string;
   category: MaterialCategory;
   gwp: number; // kg CO2e/kg
+  /**
+   * Biogenic carbon stored in the material (kg CO2 per kg), for bio-based materials whose gwp
+   * includes the CO2 absorbed while growing. Released at end of life for the share landfilled or
+   * incinerated ("-1/+1", EN 16449 / EN 16485); carried on for the share recycled or reused.
+   * From carbon content: 44/12 x carbon fraction / (1 + moisture).
+   */
+  biogenicCarbon?: number;
   energy: number; // MJ/kg
   water: number; // L/kg
   toxicity: number; // CTUh

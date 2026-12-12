@@ -8,6 +8,7 @@ export const bioBased: Material[] = [
     name: 'Softwood (Pine)',
     category: 'bio-based',
     gwp: -1.3,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 10,
     water: 30,
     toxicity: 0.0002,
@@ -19,6 +20,7 @@ export const bioBased: Material[] = [
     name: 'Red Cedar',
     category: 'bio-based',
     gwp: -1.2,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 12,
     water: 35,
     toxicity: 0.0002,
@@ -30,6 +32,7 @@ export const bioBased: Material[] = [
     name: 'Douglas Fir',
     category: 'bio-based',
     gwp: -1.4,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 11,
     water: 32,
     toxicity: 0.0002,
@@ -41,6 +44,7 @@ export const bioBased: Material[] = [
     name: 'Poplar',
     category: 'bio-based',
     gwp: -1.2,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 9,
     water: 28,
     toxicity: 0.0002,
@@ -52,6 +56,7 @@ export const bioBased: Material[] = [
     name: 'Yew',
     category: 'bio-based',
     gwp: -1.1,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 14,
     water: 38,
     toxicity: 0.0002,
@@ -64,6 +69,7 @@ export const bioBased: Material[] = [
     name: 'Hardwood (Oak/Maple)',
     category: 'bio-based',
     gwp: -1.1,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 15,
     water: 40,
     toxicity: 0.0002,
@@ -75,6 +81,7 @@ export const bioBased: Material[] = [
     name: 'Oak',
     category: 'bio-based',
     gwp: -1.0,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 16,
     water: 42,
     toxicity: 0.0002,
@@ -86,6 +93,7 @@ export const bioBased: Material[] = [
     name: 'European Beech',
     category: 'bio-based',
     gwp: -1.1,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 15,
     water: 40,
     toxicity: 0.0002,
@@ -97,6 +105,7 @@ export const bioBased: Material[] = [
     name: 'Rock Maple',
     category: 'bio-based',
     gwp: -1.0,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 16,
     water: 42,
     toxicity: 0.0002,
@@ -108,6 +117,7 @@ export const bioBased: Material[] = [
     name: 'Teak',
     category: 'bio-based',
     gwp: -0.9,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 18,
     water: 50,
     toxicity: 0.0003,
@@ -119,6 +129,7 @@ export const bioBased: Material[] = [
     name: 'European Walnut',
     category: 'bio-based',
     gwp: -1.0,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 17,
     water: 45,
     toxicity: 0.0002,
@@ -130,6 +141,7 @@ export const bioBased: Material[] = [
     name: 'European Birch',
     category: 'bio-based',
     gwp: -1.2,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 14,
     water: 38,
     toxicity: 0.0002,
@@ -141,6 +153,7 @@ export const bioBased: Material[] = [
     name: 'European Ash',
     category: 'bio-based',
     gwp: -1.1,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 15,
     water: 40,
     toxicity: 0.0002,
@@ -152,6 +165,7 @@ export const bioBased: Material[] = [
     name: 'Aspen',
     category: 'bio-based',
     gwp: -1.3,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 10,
     water: 30,
     toxicity: 0.0002,
@@ -163,6 +177,7 @@ export const bioBased: Material[] = [
     name: 'Willow',
     category: 'bio-based',
     gwp: -1.4,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 9,
     water: 28,
     toxicity: 0.0002,
@@ -174,6 +189,7 @@ export const bioBased: Material[] = [
     name: 'Balsa',
     category: 'bio-based',
     gwp: -1.5,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 6,
     water: 20,
     toxicity: 0.0001,
@@ -185,6 +201,7 @@ export const bioBased: Material[] = [
     name: 'Hickory',
     category: 'bio-based',
     gwp: -1.0,
+    biogenicCarbon: 1.64, // kg CO2 stored per kg, released at end of life
     energy: 17,
     water: 44,
     toxicity: 0.0002,
@@ -197,6 +214,7 @@ export const bioBased: Material[] = [
     name: 'Plywood',
     category: 'bio-based',
     gwp: -0.7,
+    biogenicCarbon: 1.55, // kg CO2 stored per kg, released at end of life
     energy: 25,
     water: 45,
     toxicity: 0.001,
@@ -208,6 +226,7 @@ export const bioBased: Material[] = [
     name: 'MDF',
     category: 'bio-based',
     gwp: -0.5,
+    biogenicCarbon: 1.5, // kg CO2 stored per kg, released at end of life
     energy: 30,
     water: 50,
     toxicity: 0.0015,
@@ -231,6 +250,7 @@ export const bioBased: Material[] = [
     name: 'Bamboo',
     category: 'bio-based',
     gwp: -1.2,
+    biogenicCarbon: 1.54, // kg CO2 stored per kg, released at end of life
     energy: 5,
     water: 20,
     toxicity: 0.0001,
@@ -242,6 +262,7 @@ export const bioBased: Material[] = [
     name: 'Cork',
     category: 'bio-based',
     gwp: -0.8,
+    biogenicCarbon: 1.6, // kg CO2 stored per kg, released at end of life
     energy: 4,
     water: 10,
     toxicity: 0.0001,
@@ -253,6 +274,7 @@ export const bioBased: Material[] = [
     name: 'Hemp Fiber',
     category: 'bio-based',
     gwp: -0.5,
+    biogenicCarbon: 1.5, // kg CO2 stored per kg, released at end of life
     energy: 10,
     water: 30,
     toxicity: 0.0002,
@@ -264,6 +286,7 @@ export const bioBased: Material[] = [
     name: 'Rattan',
     category: 'bio-based',
     gwp: -0.9,
+    biogenicCarbon: 1.57, // kg CO2 stored per kg, released at end of life
     energy: 8,
     water: 25,
     toxicity: 0.0001,
@@ -275,6 +298,7 @@ export const bioBased: Material[] = [
     name: 'Wheat Straw',
     category: 'bio-based',
     gwp: -0.3,
+    biogenicCarbon: 1.43, // kg CO2 stored per kg, released at end of life
     energy: 5,
     water: 12,
     toxicity: 0.0001,
@@ -286,6 +310,7 @@ export const bioBased: Material[] = [
     name: 'Sugarcane Bagasse',
     category: 'bio-based',
     gwp: -0.4,
+    biogenicCarbon: 1.5, // kg CO2 stored per kg, released at end of life
     energy: 6,
     water: 15,
     toxicity: 0.0001,
@@ -297,6 +322,7 @@ export const bioBased: Material[] = [
     name: 'Algae-Based Material',
     category: 'bio-based',
     gwp: -2.0,
+    biogenicCarbon: 1.65, // kg CO2 stored per kg, released at end of life
     energy: 20,
     water: 100,
     toxicity: 0.0001,

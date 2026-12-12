@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { ToxBadge } from '@/components/ToxBadge';
+import { wholeLifeGwpPerKg } from '@/lib/impact';
 import { materialToxLevel } from '@/lib/toxicity';
 import { Search, Filter, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { SEO } from '@/components/SEO';
@@ -61,7 +62,7 @@ const getCharacteristics = (material: Material): string[] => {
   
   if (material.category === 'electronics') chars.push('High Tech', 'Specialized');
   if (material.impactLevel === 'low-impact') chars.push('Eco Friendly');
-  if (material.gwp < 0) chars.push('Carbon Negative');
+  if (material.biogenicCarbon) chars.push('Stores Carbon');
   
   return chars;
 };
@@ -511,7 +512,7 @@ function MaterialDetailSheet({ material, open, onClose }: { material: Material |
                   <div>
                     <p className="font-bold text-sm">{alternativeMaterial.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {((1 - alternativeMaterial.gwp / material.gwp) * 100).toFixed(0)}% lower carbon
+                      {((1 - wholeLifeGwpPerKg(alternativeMaterial) / wholeLifeGwpPerKg(material)) * 100).toFixed(0)}% lower carbon over its life
                     </p>
                   </div>
                   <Badge className="bg-success text-success-foreground text-xs">
